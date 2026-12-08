@@ -225,9 +225,9 @@ const info={
 };
 const flowNames=['Venous return','Atrioventricular passage','Pulmonary outflow','Pulmonary venous return','Left AV passage','Systemic outflow'];
 let THREE=null,renderer=null,scene=null,camera=null,heart=null,bodyGroup=null,insideGroup=null,coronaryGroup=null,conductionGroup=null,flowGroup=null;
-let particles=[],labelPoints=[],labelEls=[],partMeshes=[],flowIndex=0,flowOn=true,showLabels=true,cutaway=false,eco=mobile,selectedPart='overview',rotX=-.08,rotY=-.16,zoom=1,drag=null,lastFrame=0,elapsed=0,frame=0,animationId=0;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width: 700px)').matches;
+let particles=[],labelPoints=[],labelEls=[],partMeshes=[],flowIndex=0,flowOn=true,showLabels=true,cutaway=false,eco=mobile,selectedPart='overview',rotX=-.08,rotY=-.16,zoom=1,drag=null,lastFrame=0,elapsed=0,frame=0,animationId=0;
 function setStatus(t){document.querySelector('#runtimeStatus').textContent=t;document.querySelector('#renderStatus').textContent=t}
 function selectPart(part){
  const d=info[part]||info.overview;selectedPart=part;
@@ -366,11 +366,12 @@ function projectLabels(){
  for(const item of labelPoints){const v=item.point.clone();heart.localToWorld(v);v.project(camera);const visible=v.z<1&&v.z>-1&&Math.abs(v.x)<1.12&&Math.abs(v.y)<1.1;item.el.style.display=visible?'block':'none';if(visible){item.el.style.left=((v.x*.5+.5)*width)+'px';item.el.style.top=((-v.y*.5+.5)*height)+'px'}}
 }
 function renderLoop(now){
- animationId=requestAnimationFrame(renderLoop);if(document.hidden)return;
- if(now-lastFrame<(eco||reducedMotion?32:18))return;const dt=Math.min(.06,(now-lastFrame)/1000||.016);lastFrame=now;elapsed+=dt;frame++;
+ if(document.hidden)return;
+ if(now-lastFrame<(eco||reducedMotion?32:18)){animationId=requestAnimationFrame(renderLoop);return}const dt=Math.min(.06,(now-lastFrame)/1000||.016);lastFrame=now;elapsed+=dt;frame++;
  if(heart){heart.rotation.y=rotY;heart.rotation.x=rotX;heart.rotation.z=-.08;const beat=reducedMotion?1:1+Math.sin(elapsed*5.2)*.008;heart.scale.set(zoom*beat,zoom*beat,zoom*beat)}
  if(flowOn&&flowGroup&&!reducedMotion){for(const p of particles){p.t=(p.t+dt*p.speed)%1;p.mesh.position.copy(p.curve.getPoint(p.t))}const next=Math.floor(elapsed/2.4)%6;if(next!==flowIndex)setFlowStep(next)}
  renderer.render(scene,camera);if(frame%2===0)projectLabels();
+ animationId=requestAnimationFrame(renderLoop);
 }
 function startControls(){
  const canvas=renderer.domElement;const pointers=new Map();let initialPinch=0,initialZoom=zoom;
