@@ -441,6 +441,7 @@ export default function App(): JSX.Element {
   );
   const selected = selectedId ? ANATOMY_CATALOG[selectedId] : null;
   const visibleCount = STRUCTURES.length - hidden.size;
+  const male3DSystem = bodySex === "male" ? ({ Skeletal: "skeletal", Respiratory: "respiratory", Endocrine: "endocrine", Urinary: "renal" } as Record<string, MaleSystemId>)[bodySystem] : undefined;
 
   function chooseStructure(id: StructureId) {
     setSelectedId(id);
@@ -664,7 +665,7 @@ export default function App(): JSX.Element {
           <div className="viewer-panel">
             <div className="viewer-heading"><div><span className="eyebrow">FULL-BODY ANATOMY LAB</span><h2>{bodySex === "male" ? "Male" : "Female"} anatomy · {bodyRegion}</h2><p>Educational overview. Select a system or region to explore the available anatomy.</p></div></div>
             <div className="model-stage body-stage">
-              {!(bodySex === "male" && bodySystem === "Skeletal") && (
+              {!male3DSystem && (
               <svg viewBox="0 0 360 560" role="group" aria-label={`${bodySex} body-region selector schematic`} aria-describedby="body-region-help" className="body-schematic">
                 <g fill="#b9c9d8" stroke="#e3edf5" strokeWidth="2">
                   <circle cx="180" cy="52" r="34"/><path d="M151 91 Q125 105 119 145 L103 244 Q100 260 113 264 Q125 267 130 250 L145 165 L148 256 L138 389 Q137 405 151 407 Q164 408 166 391 L180 283 L194 391 Q196 408 209 407 Q223 405 222 389 L212 256 L215 165 L230 250 Q235 267 247 264 Q260 260 257 244 L241 145 Q235 105 209 91 Z"/>
@@ -697,16 +698,17 @@ export default function App(): JSX.Element {
                 </g>
               </svg>
               )}
-              {bodySex === "male" && bodySystem === "Skeletal" && (
-                <MaleSkeletalViewer
+              {male3DSystem && (
+                <MaleSystemViewer
                   selectedNode={selectedBodyStructure}
                   onSelect={setSelectedBodyStructure}
                   lowMemory={lowMemory}
                   retryKey={bodyModelRetry}
                   onRetry={() => setBodyModelRetry(value => value + 1)}
+                  system={male3DSystem}
                 />
               )}
-              <p className="body-region-help" id="body-region-help">{bodySex === "male" && bodySystem === "Skeletal" ? "The 3D viewer shows the male skeletal system. Select a structure from the list or directly on the model." : "Choose a highlighted region with a pointer, or focus a region and press Enter or Space. The system selector changes illustrative emphasis; it does not load organ-level anatomy."}</p>
+              <p className="body-region-help" id="body-region-help">{male3DSystem ? "The 3D viewer shows the selected male anatomy system. Select a structure from the list or directly on the model." : "Choose a highlighted region with a pointer, or focus a region and press Enter or Space. The system selector changes illustrative emphasis; it does not load organ-level anatomy."}</p>
               {!(bodySex === "male" && bodySystem === "Skeletal") && (
               <div className="body-legend" aria-label="Schematic highlight legend">
                 <span><i className="legend-system" aria-hidden="true" /> System emphasis (illustrated systems only)</span>
@@ -715,12 +717,12 @@ export default function App(): JSX.Element {
               </div>
               )}
               <div className="body-controls">
-                <label>Profile schematic <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
-                <label>Anatomical system <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>Profile <select value={bodySex} onChange={event => { setBodySex(event.target.value as "male" | "female"); setSelectedBodyStructure(null); }}><option value="male">Male</option><option value="female">Female</option></select></label>
+                <label>Anatomical system <select value={bodySystem} onChange={event => { setBodySystem(event.target.value); setSelectedBodyStructure(null); }}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
                 <label>Body region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
-                <button type="button" className="body-reset" onClick={() => { setBodySex("male"); setBodySystem("Cardiovascular"); setBodyRegion("Whole body"); }}>Reset body view</button>
+                <button type="button" className="body-reset" onClick={() => { setBodySex("male"); setBodySystem("Cardiovascular"); setBodyRegion("Whole body"); setSelectedBodyStructure(null); }}>Reset body view</button>
               </div>
-              <p className="body-system-availability" aria-live="polite">{bodySex === "female" ? "Female profile: the reference dataset covers the trunk only (264 structures); it does not include a complete female head or limbs, and no female 3D asset is connected yet." : bodySystem === "Skeletal" ? "Male skeletal system: interactive 3D asset connected (335 structures). The remaining male systems are not imported." : "Male profile: the reference atlas contains a whole-body dataset, but only the skeletal system is currently imported and connected."}</p>\n              <div className="body-context" aria-live="polite"><strong>{bodySystem}</strong><p>{bodySystemDescriptions[bodySystem]}</p><p className="body-system-availability">{bodySex === "male" && bodySystem === "Skeletal" ? "Interactive 3D male skeletal atlas loaded from the separately licensed Anatria3D asset. Other systems remain illustrative or text-only." : ["Cardiovascular", "Respiratory", "Digestive", "Urinary", "Nervous"].includes(bodySystem) ? "This system has a simplified illustrative highlight in the schematic; it is not a complete organ or tissue representation." : "This system is currently a text-only catalogue entry. Its structures are not drawn or selectable in this schematic."}</p><strong>{bodyRegion}</strong><p>{bodyRegionDescriptions[bodyRegion]}</p><p className="body-disclaimer">{bodySex === "male" && bodySystem === "Skeletal" ? "This is the skeletal system only, not a complete 3D body. The female reference asset has not been imported; the female profile remains a schematic." : "This panel is a schematic navigation preview—not a realistic, selectable 3D body. Only the male skeletal system currently has a connected 3D asset."}</p></div>
+              <p className="body-system-availability" aria-live="polite">{bodySex === "female" ? "Female profile: the reference dataset covers the trunk only (264 structures); it does not include a complete female head or limbs, and no female 3D asset is connected yet." : bodySystem === "Skeletal" ? "Male skeletal system: interactive 3D asset connected (335 structures). The remaining male systems are not imported." : "Male profile: the reference atlas contains a whole-body dataset, but only the skeletal system is currently imported and connected."}</p>\n              <div className="body-context" aria-live="polite"><strong>{bodySystem}</strong><p>{bodySystemDescriptions[bodySystem]}</p><p className="body-system-availability">{male3DSystem ? "This male system has a connected, lazily loaded 3D model. It is a selected subset of the upstream atlas, not a complete representation of every structure in the system." : ["Cardiovascular", "Respiratory", "Digestive", "Urinary", "Nervous"].includes(bodySystem) ? "This system has a simplified illustrative highlight in the schematic; it is not a complete organ or tissue representation." : "This system is currently a text-only catalogue entry. Its structures are not drawn or selectable in this schematic."}</p><strong>{bodyRegion}</strong><p>{bodyRegionDescriptions[bodyRegion]}</p><p className="body-disclaimer">{male3DSystem ? "This is one male system only, not a complete 3D body. The female reference asset has not been imported; the female profile remains a schematic." : "This panel is a schematic navigation preview—not a realistic, selectable 3D body. A limited set of male systems has connected 3D assets."}</p></div>
             </div>
           </div>
         </section>
