@@ -209,6 +209,28 @@ export default function App(): JSX.Element {
   const [bodySex, setBodySex] = useState<"male" | "female">("male");
   const [bodySystem, setBodySystem] = useState("Cardiovascular");
   const [bodyRegion, setBodyRegion] = useState("Whole body");
+  const bodySystemDescriptions: Record<string, string> = {
+    Cardiovascular: "Heart and blood vessels transport blood through pulmonary and systemic circuits.",
+    Respiratory: "Airways and lungs support ventilation and gas exchange.",
+    Digestive: "The gastrointestinal tract and accessory organs process food and absorb nutrients.",
+    Urinary: "Kidneys, ureters, bladder and urethra support filtration and urine transport.",
+    Nervous: "The brain, spinal cord and peripheral nerves coordinate sensation and response.",
+    Skeletal: "Bones, cartilage and joints provide support, protection and movement leverage.",
+    Muscular: "Skeletal, smooth and cardiac muscle generate movement and internal force.",
+    Endocrine: "Hormone-secreting glands regulate growth, metabolism and homeostasis.",
+    Reproductive: "Reproductive organs differ by anatomy and contribute to reproductive function.",
+    Lymphatic: "Lymphatic vessels, nodes and associated organs support fluid return and immune function.",
+    Integumentary: "Skin and its appendages form the body's protective external barrier."
+  };
+  const bodyRegionDescriptions: Record<string, string> = {
+    "Whole body": "The whole-body view includes all major anatomical regions.",
+    "Head & neck": "Includes the cranial, facial and cervical regions.",
+    Thorax: "Includes the chest cavity and its major organs.",
+    Abdomen: "Includes abdominal organs between the diaphragm and pelvis.",
+    Pelvis: "Includes pelvic organs and the pelvic girdle.",
+    "Upper limbs": "Includes the shoulder, arm, forearm, wrist and hand.",
+    "Lower limbs": "Includes the hip, thigh, leg, ankle and foot."
+  };
   useEffect(() => {
     const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     const compactScreen = window.matchMedia("(max-width: 680px)").matches;
@@ -463,10 +485,10 @@ export default function App(): JSX.Element {
               </svg>
               <div className="body-controls">
                 <label>Body model <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
-                <label>System <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>System <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
                 <label>Region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
               </div>
-              <p className="body-disclaimer">This is a schematic navigation preview, not a complete anatomical 3D model. Sex selection currently changes the model label only; anatomical variants and organ detail are not yet implemented.</p>
+              <div className="body-context" aria-live="polite"><strong>{bodySystem}</strong><p>{bodySystemDescriptions[bodySystem]}</p><strong>{bodyRegion}</strong><p>{bodyRegionDescriptions[bodyRegion]}</p><p className="body-disclaimer">This panel is still a schematic navigation preview—not a realistic, selectable 3D body. Sex-specific models and organ-level selection are not yet connected.</p></div>
             </div>
           </div>
         </section>
