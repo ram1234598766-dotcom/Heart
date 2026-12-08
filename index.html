@@ -57,7 +57,7 @@ a:hover{text-decoration:underline}
 .fallback svg{width:min(100%,380px);height:100%;max-height:440px;filter:drop-shadow(0 20px 35px #0008)}
 .labels{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
 .model-label{position:absolute;transform:translate(-50%,-50%);padding:4px 8px;border-radius:7px;background:#071421d9;border:1px solid #5b748b;color:#e4f3fc;font-size:10px;white-space:nowrap;pointer-events:auto;box-shadow:0 3px 12px #0005}
-.model-label:hover,.model-label:focus-visible{border-color:var(--cyan);background:#17364b}
+.model-label:hover,.model-label:focus-visible,.model-label.selected{border-color:var(--cyan);background:#17364b;color:#fff}
 .label-hidden{display:none}
 .side{display:grid;gap:13px;align-content:start;min-width:0}
 .panel{padding:16px}
@@ -251,7 +251,7 @@ document.querySelector('#focusBtn').addEventListener('click',()=>{if(!heart)retu
 document.querySelector('#cutawayHintBtn').addEventListener('click',()=>setCutaway(!cutaway));
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.layer;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));toggleLayer(key,on);if(key==='labels')setLabels(on);if(key==='flow'){flowOn=on;setButton('flowBtn',on,on?'▶ Flow':'Ⅱ Paused')}}));
 document.querySelector('#quizChoices').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const ok=b.dataset.answer==='Right ventricle';document.querySelector('#quizFeedback').textContent=ok?'Correct — the right ventricle pumps blood toward the lungs.':'Not quite. Follow the blue pathway from the right side to the pulmonary trunk.';document.querySelector('#quizFeedback').style.color=ok?'#91e6bd':'#f5c879'});
-function setCutaway(v){cutaway=v;setButton('cutBtn',v);if(insideGroup)insideGroup.visible=v;if(bodyGroup)bodyGroup.visible=!v;document.querySelector('#cutawayHintBtn').textContent=v?'Show outer view':'View inside'}
+function setCutaway(v){cutaway=v;setButton('cutBtn',v);if(insideGroup)insideGroup.visible=v;if(bodyGroup){bodyGroup.visible=true;if(bodyGroup.children[0])bodyGroup.children[0].visible=!v}document.querySelector('#cutawayHintBtn').textContent=v?'Show outer view':'View inside'}
 function setLabels(v){showLabels=v;setButton('labelsBtn',v);document.querySelector('#legend').style.display=v?'grid':'none';document.querySelector('#modelLabels').classList.toggle('label-hidden',!v);const b=document.querySelector('[data-layer="labels"]');if(b)b.setAttribute('aria-pressed',String(v))}
 function toggleLayer(k,v){if(k==='coronary'&&coronaryGroup)coronaryGroup.visible=v;if(k==='conduction'&&conductionGroup)conductionGroup.visible=v;if(k==='flow'&&flowGroup)flowGroup.visible=v}
 function setEco(v){eco=v;setButton('powerBtn',v,'Eco mode: '+(v?'On':'Off'));if(renderer){renderer.setPixelRatio(v?Math.min(devicePixelRatio||1,1):Math.min(devicePixelRatio||1,1.25));renderer.setSize(stage.clientWidth,stage.clientHeight,false)}}
