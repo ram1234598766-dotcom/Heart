@@ -232,17 +232,17 @@ export default function App(): JSX.Element {
   const [bodySystem, setBodySystem] = useState("Cardiovascular");
   const [bodyRegion, setBodyRegion] = useState("Whole body");
   const bodySystemDescriptions: Record<string, string> = {
-    Cardiovascular: "Heart and blood vessels transport blood through pulmonary and systemic circuits.",
-    Respiratory: "Airways and lungs support ventilation and gas exchange.",
-    Digestive: "The gastrointestinal tract and accessory organs process food and absorb nutrients.",
-    Urinary: "Kidneys, ureters, bladder and urethra support filtration and urine transport.",
-    Nervous: "The brain, spinal cord and peripheral nerves coordinate sensation and response.",
-    Skeletal: "Bones, cartilage and joints provide support, protection and movement leverage.",
-    Muscular: "Skeletal, smooth and cardiac muscle generate movement and internal force.",
-    Endocrine: "Hormone-secreting glands regulate growth, metabolism and homeostasis.",
-    Reproductive: "Reproductive organs differ by anatomy and contribute to reproductive function.",
-    Lymphatic: "Lymphatic vessels, nodes and associated organs support fluid return and immune function.",
-    Integumentary: "Skin and its appendages form the body's protective external barrier."
+    Cardiovascular: "The heart's right side sends blood through the pulmonary circuit to the lungs; the left side drives the systemic circuit. Arteries carry blood away from the heart, veins return it, and capillaries allow exchange with tissues.",
+    Respiratory: "The nose, pharynx, larynx, trachea, bronchi and lungs conduct air. Gas exchange occurs across the thin alveolar-capillary membrane, where oxygen enters blood and carbon dioxide leaves it.",
+    Digestive: "The mouth, oesophagus, stomach and intestines move and break down food. The liver, gallbladder and pancreas support digestion; most nutrient absorption occurs in the small intestine, while the large intestine absorbs water and forms stool.",
+    Urinary: "The kidneys filter blood and regulate water, electrolytes and acid-base balance while producing urine. Ureters carry urine to the bladder, which stores it before it leaves through the urethra.",
+    Nervous: "The brain and spinal cord form the central nervous system; peripheral nerves connect them to the rest of the body. Sensory pathways carry information inward and motor pathways help coordinate responses.",
+    Skeletal: "Bones, cartilage, ligaments and joints support the body, protect organs and provide levers for movement. Bone marrow forms blood cells, while bone tissue stores minerals such as calcium and phosphate.",
+    Muscular: "Skeletal muscles move the skeleton and help maintain posture; smooth muscle moves material through organs and controls vessel diameter; cardiac muscle contracts to pump blood.",
+    Endocrine: "The hypothalamus, pituitary, thyroid, parathyroids, adrenal glands, pancreatic islets and gonads release hormones. These chemical signals help regulate growth, energy use, stress responses and reproduction.",
+    Reproductive: "Reproductive anatomy includes internal and external organs that produce gametes and support reproductive processes. Structures and functions vary with the individual's anatomy and developmental stage.",
+    Lymphatic: "Lymphatic capillaries and vessels return excess tissue fluid to the bloodstream. Lymph nodes filter lymph, while the spleen, thymus and other lymphoid tissues support immune-cell development and responses.",
+    Integumentary: "The skin, hair, nails and associated glands form a protective barrier. The system helps limit water loss, detect environmental stimuli and regulate body temperature."
   };
   const bodyRegionDescriptions: Record<string, string> = {
     "Whole body": "The whole-body view includes all major anatomical regions.",
