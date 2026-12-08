@@ -105,6 +105,55 @@ kbd{font:inherit;border:1px solid #496075;border-radius:5px;padding:1px 5px;colo
 @media(max-width:820px){.layout{grid-template-columns:1fr}.viewer{height:650px;min-height:540px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .anatomy-panel{grid-row:span 2}.parts{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.app{padding:10px 10px 22px}.top{align-items:flex-start}.brand{gap:9px}.logo{width:39px;height:39px}.brand h1{font-size:18px}.brand-sub{font-size:10px}.topmeta{gap:5px}.pill{font-size:9px;padding:6px 8px}.topmeta .pill:last-child{display:none}.viewer{height:590px;min-height:510px}.view-title{left:13px;top:14px;max-width:58%}.view-title h2{font-size:16px}.view-title p{font-size:9px}.render-status{right:10px;top:12px;font-size:9px;padding:6px 8px}.legend{right:9px;bottom:103px;padding:8px 9px;font-size:9px}.controls{left:9px;right:9px;bottom:9px;gap:6px}.controls button{font-size:9px;padding:7px 8px}.control-group{gap:5px}.control-group:last-child{margin-left:auto}.side{grid-template-columns:1fr}.side .anatomy-panel{grid-row:auto}.parts{grid-template-columns:1fr 1fr}.panel{padding:13px}.footer{font-size:9px}.model-label{font-size:8px;padding:3px 5px}.sources{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Cardio Atlas visual refresh: clinical instrument-panel aesthetic, restrained glow, responsive */
+:root{--bg:#050b13;--panel:#0b1522;--panel2:#101f30;--line:#20384b;--text:#eef7ff;--muted:#9bb2c8;--cyan:#6ce7ed;--red:#ff6f82;--blue:#62bdf4;--gold:#f5d17e;--green:#71e3b7;--radius:20px}
+body{background:radial-gradient(ellipse at 53% -12%,#1b4055 0%,#0a1522 42%,#050b13 78%);letter-spacing:.005em}
+.app{width:min(1680px,100%);padding:clamp(14px,2.3vw,34px) clamp(12px,2.8vw,42px) 34px}
+.top{margin-bottom:22px;padding:13px 16px;border:1px solid #274257;border-radius:20px;background:linear-gradient(115deg,#102437e8,#091522e8);box-shadow:0 18px 50px #0003}
+.logo{border-radius:14px;background:linear-gradient(145deg,#ff8d9a,#8c2947);box-shadow:0 0 28px #ff617322}
+.brand h1{font-size:clamp(21px,2vw,29px);font-weight:760;letter-spacing:-.055em}
+.eyebrow{letter-spacing:.22em}
+.pill{background:#081522;border-color:#29475d}
+.layout{grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:20px}
+.viewer{height:min(78vh,850px);min-height:620px;border-radius:24px;border-color:#29475e;background:#071321;box-shadow:0 25px 75px #0005}
+.stage{background:radial-gradient(ellipse at 50% 43%,#1b3c52 0%,#0d2032 48%,#07111d 100%)}
+.stage:after{background:linear-gradient(180deg,#06101c65 0%,transparent 22%,transparent 72%,#06101c9c 100%)}
+.view-title{left:25px;top:24px}
+.view-title h2{font-size:clamp(20px,2vw,27px);letter-spacing:-.045em}
+.view-title p{font-size:12px}
+.render-status{border-color:#3a596f;background:#071421dd}
+.controls{left:20px;right:20px;bottom:20px}
+.controls button{border-color:#2b4a60;background:#071522ee;padding:10px 13px;border-radius:12px}
+.controls button.active{background:#123b4a;border-color:#67dce5;box-shadow:0 0 0 1px #67dce522}
+.legend{border-color:#2b4a60;background:#071421e8;border-radius:14px}
+.side{gap:15px}
+.panel{padding:18px;border-radius:20px;border-color:#20394d;background:linear-gradient(155deg,#0d1b2aF7,#081421F7);box-shadow:0 15px 38px #0002}
+.panel-head{margin-bottom:15px}
+.panel h3{font-size:14px}
+.panel-kicker{letter-spacing:.19em}
+.parts{gap:8px}
+.parts button{border-radius:12px;padding:11px;background:#081522;border-color:#1d3448;transition:background .2s,border-color .2s,transform .2s}
+.parts button:hover{transform:translateY(-1px)}
+.parts button span{font-size:12px}
+.parts button small{font-size:10px}
+.parts button.active{background:linear-gradient(110deg,#12384a,#10283b);border-color:#56b9c7}
+.details h4{font-size:18px}
+.details p{font-size:12px;line-height:1.75}
+.tag{font-size:10px;padding:5px 9px}
+.detail-actions button,.flow-footer button{border-radius:10px}
+.toggle{border-radius:11px;padding:10px;background:#081522;border-color:#1d3448}
+.toggle[aria-pressed=true]{background:#103044;border-color:#39788c}
+.flow-step{padding:8px;border-radius:10px;font-size:11px}
+.flow-step.active{background:#123044;border-color:#3b6e83}
+.quiz-choices button{padding:10px;border-radius:10px}
+.quiz-choices button:hover{border-color:#4e9bb1}
+.footer{margin-top:20px}
+.sources{border-color:#1d3448}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 310px}.viewer{min-height:580px}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.viewer{height:clamp(540px,78vh,720px);min-height:540px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .anatomy-panel{grid-row:span 2}}
+@media(max-width:560px){.app{padding:9px 9px 20px}.top{padding:11px;border-radius:16px;margin-bottom:12px}.viewer{height:580px;min-height:500px;border-radius:18px}.side{gap:11px}.panel{padding:13px;border-radius:16px}.view-title{left:14px;top:16px}.controls{left:9px;right:9px;bottom:10px}.controls button{padding:8px 9px}.legend{bottom:104px}}
+
 </style>
 </head>
 <body>
