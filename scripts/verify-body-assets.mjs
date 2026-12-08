@@ -43,13 +43,14 @@ for (const asset of assets) {
   const expectedNodes = manifest.organs
     .filter(item => item.mesh_file === asset.file)
     .map(item => item.node);
-  const actualNodes = new Set((gltf.nodes ?? []).map(node => node.name));
+  const actualNames = (gltf.nodes ?? []).map(node => node.name);
+  const actualNodes = new Set(actualNames);
   assert.ok(expectedNodes.length > 0, `${asset.file}: no manifest structures reference this mesh`);
   assert.equal(new Set(expectedNodes).size, expectedNodes.length, `${asset.file}: duplicate manifest node names`);
   for (const node of expectedNodes) {
     assert.ok(actualNodes.has(node), `${asset.file}: manifest node is missing from GLB: ${node}`);
   }
-  assert.equal(actualNodes.size, new Set([...actualNodes]).size, `${asset.file}: duplicate GLB node names`);
+  assert.equal(actualNodes.size, actualNames.length, `${asset.file}: duplicate GLB node names`);
   console.log(`Verified ${asset.file}: ${size.toLocaleString("en-US")} bytes, ${expectedNodes.length} manifest-linked structures, ${actualNodes.size} GLB nodes.`);
 }
 
