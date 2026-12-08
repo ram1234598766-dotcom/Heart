@@ -79,13 +79,16 @@ This is not a complete female body atlas. It has no female head or limb model. T
 
 | Asset | State |
 |---|---|
-| `male/skeletal_male.glb` | Vendored at `public/anatomy/anatria3d/male/skeletal_male.glb`; 2,823,900 bytes; Git blob SHA `97085e2979cfe6fabc8d0b864d7e94b05f314e60` matches the pinned upstream file blob SHA. GLB header declares version 2 and the same 2,823,900-byte length. |
-| Male manifest | Vendored unchanged at `public/anatomy/anatria3d/male/manifest.json` |
-| Male asset notice and licence | Vendored at `public/anatomy/anatria3d/male/NOTICE` and `LICENSE` |
-| Other male and all female GLBs | Not yet vendored |
-| Runtime model loading / selection | Not implemented |
+| `skeletal_male.glb` | Vendored; 2,823,900 bytes; 335 manifest-linked nodes; upstream Git blob SHA `97085e2979cfe6fabc8d0b864d7e94b05f314e60`. |
+| `respiratory_male.glb` | Vendored; 585,234 bytes; 34 manifest-linked structures and one additional unindexed GLB node; upstream Git blob SHA `ad5205652b415af92bd05b805781039d82dceebc`. |
+| `endocrine_male.glb` | Vendored; 39,825 bytes; 6 manifest-linked nodes; upstream Git blob SHA `7c45c35e90ac49f2224725f186bbb57616a46fd5`. |
+| `renal_male.glb` | Vendored; 59,040 bytes; 8 manifest-linked nodes; upstream Git blob SHA `6cfb98a5caae58094b7010159a74b1b3fefbbded`. |
+| Male manifest | Vendored unchanged at `public/anatomy/anatria3d/male/manifest.json`. |
+| Male asset notice and licence | Vendored at `public/anatomy/anatria3d/male/NOTICE` and `LICENSE`. |
+| Other male and all female GLBs | Not yet vendored. |
+| Runtime model loading / selection | Implemented for the four imported male systems; models load on demand and only manifest-indexed structures are selectable. |
 
-The vendored mesh is the skeletal system only, not a complete body scene. The manifest is preserved as the upstream source manifest; its mesh filenames resolve relative to the atlas asset directory, not the manifest's original root URL. Do not enable unrelated systems until their corresponding GLBs are imported and validated.
+The four imported meshes are separate system assets, not a complete body scene. The respiratory GLB includes one extra node that is not indexed by the source manifest; it is not exposed as a selectable structure. The manifest is preserved unchanged; mesh filenames resolve relative to the atlas asset directory in this repository.
 
 ## Integration constraints
 
