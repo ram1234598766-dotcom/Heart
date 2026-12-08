@@ -20,6 +20,10 @@ This is a curated 39-mesh subset of the male cardiovascular atlas published by A
 
 The GLB geometry was not reshaped or simplified by Cardio Atlas; the file was filtered to the selected nodes, and metadata was added to support stable picking. Its colours are illustrative and are applied by the viewer.
 
+## Self-hosted Draco decoder — `public/draco/`
+
+The compressed GLB is decoded locally using the Draco decoder files distributed with [Three.js r160](https://github.com/mrdoob/three.js/tree/r160/examples/jsm/libs/draco), from the [Google Draco](https://github.com/google/draco) project. The decoder implementation is under the Apache License 2.0; the Three.js distribution is under the MIT License. The corresponding notices are retained as `public/draco/LICENSE-APACHE-2.0.txt` and `public/draco/LICENSE-THREE-MIT.txt`. These decoder licences are independent of the CC BY-SA 4.0 anatomy model licence.
+
 ## What is and is not represented
 
 The subset includes both atria and ventricles; all three aortic and all three pulmonary valve leaflets; two tricuspid leaflets and the posterior mitral leaflet; four selected papillary muscles; the aorta and arch; pulmonary trunk and proximal pulmonary arteries; superior vena cava and thoracic inferior vena cava; four pulmonary veins; selected coronary artery branches; and selected cardiac veins.
