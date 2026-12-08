@@ -493,6 +493,11 @@ export default function App(): JSX.Element {
                   {bodyRegion === "Whole body" && <rect x="99" y="14" width="162" height="528" rx="76" />}
                 </g>
               </svg>
+              <div className="body-legend" aria-label="Schematic highlight legend">
+                <span><i className="legend-system" aria-hidden="true" /> Selected system emphasis</span>
+                <span><i className="legend-region" aria-hidden="true" /> Selected region outline</span>
+                <span className="legend-note">Illustrative shapes only; not an anatomical model.</span>
+              </div>
               <div className="body-controls">
                 <label>Body model <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
                 <label>System <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
