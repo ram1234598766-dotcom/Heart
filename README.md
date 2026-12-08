@@ -2,7 +2,7 @@
 
 Cardio Atlas is an educational anatomy web application with a detailed, selectable 3D heart viewer and a separate full-body learning panel.
 
-> **Current scope:** the heart viewer uses a licensed, compressed 3D model. The body lab now includes one selectable, rotatable 3D male skeletal system (335 structures). Other body systems and the female profile remain illustrative or text-only; this is **not** a complete 3D human-body atlas.
+> **Current scope:** the heart viewer uses a licensed, compressed 3D model. The body lab now includes four selectable, rotatable 3D male system assets: skeletal, respiratory, endocrine and renal. Other body systems and the female profile remain illustrative or text-only; this is **not** a complete 3D human-body atlas.
 
 ## Current learning features
 
@@ -19,7 +19,8 @@ The heart asset is a curated 39-mesh subset. It is intentionally described as in
 ### Body anatomy learning lab
 
 - Switch between heart and body learning modes. The heart WebGL canvas is unmounted in body mode to reduce graphics memory use.
-- The male skeletal system loads as a separate Draco-compressed GLB on demand. It contains 335 selectable structures, with direct model selection and a searchable structure catalogue.
+- Four male systems load as separate Draco-compressed GLBs on demand: skeletal (335 manifest-linked structures), respiratory (34 manifest-linked structures), endocrine (6), and renal (8). The respiratory asset has one additional unindexed GLB node that is not selectable.
+- Each system has direct model selection and a searchable structure catalogue. Switching systems loads only the selected system asset.
 - The skeleton viewer supports orbit and zoom controls, demand-based rendering and a conservative low-memory graphics profile.
 - Browse 11 system categories and seven body regions. The region selector remains a schematic navigation control; it does not yet filter the 3D skeleton by body region.
 - Five non-skeletal systems have simplified illustrative highlights in the schematic. Other systems are text-only catalogue entries.
