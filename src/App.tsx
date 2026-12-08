@@ -125,6 +125,133 @@ function HeartModel({
   return <primitive object={model} dispose={null} onClick={handleClick} />;
 }
 
+function MaleSkeletalModel({
+  selectedNode,
+  onSelect
+}: {
+  selectedNode: string | null;
+  onSelect: (node: string) => void;
+}): JSX.Element {
+  const gltf = useGLTF("/anatomy/anatria3d/male/skeletal_male.glb", DRACO_PATH);
+  const { invalidate } = useThree();
+  const model = useMemo(() => {
+    const root = gltf.scene.clone(true);
+    const bounds = new THREE.Box3().setFromObject(root);
+    if (!bounds.isEmpty()) {
+      const size = bounds.getSize(new THREE.Vector3());
+      const center = bounds.getCenter(new THREE.Vector3());
+      const scale = 2.8 / Math.max(size.x, size.y, size.z, 0.001);
+      root.scale.setScalar(scale);
+      root.position.copy(center).multiplyScalar(-scale);
+    }
+    root.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      object.material = Array.isArray(object.material)
+        ? object.material.map(material => material.clone())
+        : object.material.clone();
+      object.frustumCulled = true;
+    });
+    return root;
+  }, [gltf.scene]);
+
+  useEffect(() => () => {
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach(material => material.dispose());
+    });
+  }, [model]);
+
+  useEffect(() => {
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach(material => {
+        if (!(material instanceof THREE.MeshStandardMaterial)) return;
+        const active = selectedNode !== null && object.name === selectedNode;
+        material.color.set(active ? "#f0a17f" : "#d8d0c5");
+        material.emissive.set(active ? "#9c4933" : "#000000");
+        material.emissiveIntensity = active ? 0.22 : 0;
+        material.roughness = 0.72;
+        material.needsUpdate = true;
+      });
+    });
+    invalidate();
+  }, [model, selectedNode, invalidate]);
+
+  function handleClick(event: ThreeEvent<MouseEvent>) {
+    event.stopPropagation();
+    if (event.delta > 4) return;
+    for (let current: THREE.Object3D | null = event.object; current; current = current.parent) {
+      if (MALE_SKELETAL_CATALOG.some(item => item.node === current?.name)) {
+        onSelect(current.name);
+        return;
+      }
+    }
+  }
+
+  return <primitive object={model} dispose={null} onClick={handleClick} />;
+}
+
+function MaleSkeletalViewer({
+  selectedNode,
+  onSelect,
+  lowMemory,
+  retryKey,
+  onRetry
+}: {
+  selectedNode: string | null;
+  onSelect: (node: string) => void;
+  lowMemory: boolean;
+  retryKey: number;
+  onRetry: () => void;
+}): JSX.Element {
+  return (
+    <div className="body-skeletal-layout">
+      <div className="body-skeletal-canvas model-stage">
+        <ModelErrorBoundary key={retryKey} onRetry={onRetry}>
+          <Canvas
+            frameloop="demand"
+            dpr={lowMemory ? 1 : [1, 1.25]}
+            camera={{ position: [0, 0, 5], fov: 38, near: 0.1, far: 100 }}
+            gl={{ antialias: !lowMemory, powerPreference: "low-power", alpha: true }}
+          >
+            <color attach="background" args={["#0b1723"]} />
+            <ambientLight intensity={1.65} />
+            <directionalLight position={[4, 6, 5]} intensity={2.1} />
+            <directionalLight position={[-4, -2, -3]} intensity={0.7} />
+            <Suspense fallback={<ModelProgress />}>
+              <MaleSkeletalModel selectedNode={selectedNode} onSelect={onSelect} />
+            </Suspense>
+            <OrbitControls makeDefault enableDamping={false} minDistance={2.4} maxDistance={9} />
+          </Canvas>
+        </ModelErrorBoundary>
+        <span className="orientation-note">DRAG TO ROTATE · SCROLL TO ZOOM</span>
+      </div>
+      <div className="body-skeletal-list">
+        <div className="body-skeletal-list-heading">
+          <strong>Skeleton structures</strong>
+          <span>{MALE_SKELETAL_CATALOG.length} structures</span>
+        </div>
+        <div className="body-skeletal-scroll">
+          {MALE_SKELETAL_CATALOG.map(item => (
+            <button
+              type="button"
+              key={item.id}
+              className={selectedNode === item.node ? "body-bone-item active" : "body-bone-item"}
+              aria-pressed={selectedNode === item.node}
+              onClick={() => onSelect(item.node)}
+            >
+              <span>{item.name}</span>
+              <small>{item.path.join(" · ")}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function CameraRig({ preset }: { preset: CameraPresetId }): null {
   const { camera, invalidate } = useThree();
   useEffect(() => {
@@ -231,6 +358,9 @@ export default function App(): JSX.Element {
   const [bodySex, setBodySex] = useState<"male" | "female">("male");
   const [bodySystem, setBodySystem] = useState("Cardiovascular");
   const [bodyRegion, setBodyRegion] = useState("Whole body");
+  const [selectedBodyStructure, setSelectedBodyStructure] = useState<string | null>(null);
+  const [bodyModelRetry, setBodyModelRetry] = useState(0);
+  const [bodySearch, setBodySearch] = useState("");
   const bodySystemDescriptions: Record<string, string> = {
     Cardiovascular: "The heart's right side sends blood through the pulmonary circuit to the lungs; the left side drives the systemic circuit. Arteries carry blood away from the heart, veins return it, and capillaries allow exchange with tissues.",
     Respiratory: "The nose, pharynx, larynx, trachea, bronchi and lungs conduct air. Gas exchange occurs across the thin alveolar-capillary membrane, where oxygen enters blood and carbon dioxide leaves it.",
