@@ -338,6 +338,7 @@ export default function App(): JSX.Element {
         </div>
       </section>
 
+      {labMode === "heart" && (
       <section className="workspace">
         <div className="viewer-panel">
           <div className="viewer-heading">
@@ -467,6 +468,7 @@ export default function App(): JSX.Element {
         </aside>
       </section>
 
+      )}
       {labMode === "body" && (
         <section className="workspace full-body-lab" aria-label="Full-body anatomy lab">
           <div className="viewer-panel">
