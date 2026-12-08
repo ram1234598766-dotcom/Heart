@@ -3,19 +3,25 @@ on:
   push:
     paths:
       - "src/**"
-      - "public/models/**"
+      - "public/**"
       - "scripts/**"
+      - "index.html"
       - "package.json"
+      - "package-lock.json"
       - "tsconfig.json"
       - "vite.config.ts"
-      - ".github/workflows/react-build.yml"
+      - ".github/workflows/**"
   pull_request:
     paths:
       - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "index.html"
       - "package.json"
+      - "package-lock.json"
       - "tsconfig.json"
       - "vite.config.ts"
-      - ".github/workflows/react-build.yml"
+      - ".github/workflows/**"
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,6 +33,7 @@ jobs:
       - run: npm install
       - name: Audit dependency tree
         run: npm audit --audit-level=moderate
-      - run: npm run build
+      - name: Build production bundle
+        run: npm run build
       - name: Verify packaged heart model
         run: npm run verify:model
