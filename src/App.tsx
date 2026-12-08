@@ -482,6 +482,7 @@ export default function App(): JSX.Element {
                 <g fill={bodySystem === "Digestive" ? "#dba45f" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><path d="M155 218 Q180 204 205 218 L207 273 Q180 289 153 273Z"/><path d="M158 230 Q180 220 202 230 M158 243 Q180 233 202 243 M158 256 Q180 246 202 256" fill="none"/></g>
                 <g fill={bodySystem === "Urinary" ? "#68bba1" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><ellipse cx="157" cy="284" rx="12" ry="19"/><ellipse cx="203" cy="284" rx="12" ry="19"/><path d="M157 303 L180 328 L203 303" fill="none"/></g>
                 <g fill="none" stroke={bodySystem === "Nervous" ? "#d7bb65" : "#8198aa"} strokeWidth="5"><path d="M180 88 L180 392 M180 115 L151 149 M180 115 L209 149 M180 270 L151 350 M180 270 L209 350"/></g>
+                <g fill="none" stroke={bodySex === "female" ? "#c9a8df" : "#8daecb"} strokeWidth="3" opacity=".9" aria-label={`${bodySex} schematic pelvic outline`}><path d={bodySex === "female" ? "M145 314 Q126 330 139 355 L161 374 L180 364 L199 374 L221 355 Q234 330 215 314 M161 374 L154 393 M199 374 L206 393" : "M150 316 L139 348 L160 367 L180 361 L200 367 L221 348 L210 316 M160 367 L155 389 M200 367 L205 389"} /></g>
                 <g fill="none" stroke="#8de0ff" strokeWidth="2.5" strokeDasharray="5 4" aria-hidden="true">
                   {bodyRegion === "Head & neck" && <ellipse cx="180" cy="85" rx="43" ry="62" />}
                   {bodyRegion === "Thorax" && <ellipse cx="180" cy="174" rx="76" ry="83" />}
