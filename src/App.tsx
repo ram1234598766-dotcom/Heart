@@ -329,8 +329,8 @@ export default function App(): JSX.Element {
       <section className="intro">
         <div>
           <span className="eyebrow">A STUDY SPACE FOR HUMAN ANATOMY</span>
-          <h1>Explore the heart, layer by layer.</h1>
-          <p>Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels.</p>
+          <h1>{labMode === "heart" ? "Explore the heart, layer by layer." : "Explore the human body by system."}</h1>
+          <p>{labMode === "heart" ? "Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels." : "Use the body schematic to browse major systems and regions. This is a navigation preview, not a realistic 3D anatomy model."}</p>
         </div>
         <div className="intro-stat">
           <strong>{STRUCTURES.length}</strong>
