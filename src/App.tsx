@@ -1,58 +1,435 @@
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
-import { useMemo, useState } from "react";
+import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Canvas, ThreeEvent, useThree } from "@react-three/fiber";
+import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
-import { ANATOMY_CATALOG, CAMERA_PRESETS } from "./data/anatomyCatalog";
-import type { AnatomyStructure, SystemId } from "./types/anatomy";
+import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
+import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
-const MODEL_URL = "https://cdn.jsdelivr.net/gh/organui/heart-3d@main/public/models/heart.glb";
-const systems: {id:SystemId;label:string}[] = [
-  {id:"chambers",label:"Chambers"},{id:"great_vessels",label:"Great vessels"},
-  {id:"valves",label:"Valves"},{id:"coronary_system",label:"Coronary system"},
-  {id:"conduction_septum",label:"Conduction & septum"}
+const MODEL_URL = "https://cdn.jsdelivr.net/gh/organui/heart-3d@c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/heart.glb";
+const STRUCTURES = Object.values(ANATOMY_CATALOG);
+
+const SYSTEMS: { id: SystemId; label: string; caption: string }[] = [
+  { id: "heart-walls", label: "Heart walls", caption: "Atrial and ventricular tissue" },
+  { id: "ventricular-cavities", label: "Cavities", caption: "Spaces inside the ventricles" },
+  { id: "great-vessels", label: "Great vessels", caption: "Major vessels at the heart" },
+  { id: "coronary-arteries", label: "Coronary arteries", caption: "Blood supply to heart muscle" }
 ];
 
-function HeartModel(): JSX.Element {
+function structureIdFor(object: THREE.Object3D): StructureId | null {
+  for (let current: THREE.Object3D | null = object; current; current = current.parent) {
+    const id = current.userData.structureId || current.name;
+    if (Object.prototype.hasOwnProperty.call(ANATOMY_CATALOG, id)) return id as StructureId;
+  }
+  return null;
+}
+
+function isVisible(object: THREE.Object3D): boolean {
+  for (let current: THREE.Object3D | null = object; current; current = current.parent) {
+    if (!current.visible) return false;
+  }
+  return true;
+}
+
+function hasSolidMaterial(object: THREE.Object3D): boolean {
+  if (!(object instanceof THREE.Mesh)) return false;
+  const materials = Array.isArray(object.material) ? object.material : [object.material];
+  return materials.some(material => !material.transparent || material.opacity >= 0.98);
+}
+
+function HeartModel({
+  selectedId,
+  hidden,
+  onSelect
+}: {
+  selectedId: StructureId | null;
+  hidden: Set<StructureId>;
+  onSelect: (id: StructureId) => void;
+}): JSX.Element {
   const gltf = useGLTF(MODEL_URL);
+  const { invalidate } = useThree();
+
   const model = useMemo(() => {
     const root = gltf.scene.clone(true);
     const bounds = new THREE.Box3().setFromObject(root);
-    const size = bounds.getSize(new THREE.Vector3());
-    root.scale.setScalar(2.4 / Math.max(size.x, size.y, size.z, 0.001));
+    if (!bounds.isEmpty()) {
+      const size = bounds.getSize(new THREE.Vector3());
+      const center = bounds.getCenter(new THREE.Vector3());
+      const scale = 2.65 / Math.max(size.x, size.y, size.z, 0.001);
+      root.scale.setScalar(scale);
+      root.position.copy(center).multiplyScalar(-scale);
+    }
+
+    // Clone materials before recolouring so the cached GLTF scene remains untouched.
+    root.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      object.material = Array.isArray(object.material)
+        ? object.material.map(material => material.clone())
+        : object.material.clone();
+      object.frustumCulled = true;
+    });
     return root;
   }, [gltf.scene]);
-  return <primitive object={model} />;
+
+  useEffect(() => {
+    const neutral = new THREE.Color("#e9e4df");
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const id = structureIdFor(object);
+      if (!id) return;
+      const structure = ANATOMY_CATALOG[id];
+      object.visible = !hidden.has(id);
+      const ghosted = selectedId !== null && selectedId !== id;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+
+      materials.forEach(material => {
+        if (!(material instanceof THREE.MeshStandardMaterial)) return;
+        const base = new THREE.Color(structure.color);
+        material.color.copy(ghosted ? base.lerp(neutral, 0.52) : base);
+        material.emissive.set(selectedId === id ? structure.color : "#000000");
+        material.emissiveIntensity = selectedId === id ? 0.28 : 0;
+        material.transparent = ghosted;
+        material.opacity = ghosted ? 0.24 : 1;
+        material.depthWrite = !ghosted;
+        material.roughness = 0.62;
+        material.needsUpdate = true;
+      });
+    });
+    invalidate();
+  }, [model, selectedId, hidden, invalidate]);
+
+  function handleClick(event: ThreeEvent<MouseEvent>) {
+    event.stopPropagation();
+    if (event.delta > 4) return;
+    const hits = event.intersections
+      .filter(hit => hit.object instanceof THREE.Mesh && isVisible(hit.object))
+      .filter(hit => structureIdFor(hit.object) !== null);
+    const hit = hits.find(item => hasSolidMaterial(item.object)) ?? hits[0];
+    if (!hit) return;
+    const id = structureIdFor(hit.object);
+    if (id) onSelect(id);
+  }
+
+  return <primitive object={model} onClick={handleClick} />;
 }
-useGLTF.preload(MODEL_URL);
+
+function CameraRig({ preset }: { preset: CameraPresetId }): null {
+  const { camera, invalidate } = useThree();
+  useEffect(() => {
+    const view = CAMERA_PRESETS.find(item => item.id === preset) ?? CAMERA_PRESETS[0];
+    camera.position.set(...view.position);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(...view.target);
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [camera, preset, invalidate]);
+  return null;
+}
+
+function ModelProgress(): JSX.Element {
+  const { progress } = useProgress();
+  return <Html center><div className="model-progress"><span className="spinner" />Preparing anatomical model <strong>{Math.round(progress)}%</strong></div></Html>;
+}
+
+class ModelErrorBoundary extends Component<
+  { children: ReactNode; onRetry: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="model-fallback" role="alert">
+          <span className="fallback-icon">!</span>
+          <h2>3D model unavailable</h2>
+          <p>The anatomy text remains available. Check the connection and retry the model.</p>
+          <button className="button primary" onClick={this.props.onRetry}>Retry 3D model</button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
+  return reduced;
+}
+
+function StructureCard({
+  structure,
+  active,
+  hidden,
+  onClick
+}: {
+  structure: AnatomyStructure;
+  active: boolean;
+  hidden: boolean;
+  onClick: () => void;
+}): JSX.Element {
+  return (
+    <button className={`structure-card ${active ? "active" : ""} ${hidden ? "is-hidden" : ""}`} onClick={onClick} aria-pressed={active}>
+      <span className="structure-swatch" style={{ background: structure.color }} />
+      <span className="structure-card-copy">
+        <strong>{structure.name}</strong>
+        <small>{structure.sourceName}</small>
+      </span>
+      <span className="structure-indicator" aria-label={hidden ? "Hidden" : "Visible"}>{hidden ? "○" : "●"}</span>
+    </button>
+  );
+}
 
 export default function App(): JSX.Element {
-  const [system, setSystem] = useState<SystemId>("chambers");
-  const [selectedId, setSelectedId] = useState<keyof typeof ANATOMY_CATALOG>("left_ventricle");
-  const [preset, setPreset] = useState("anterior");
-  const structures = Object.values(ANATOMY_CATALOG).filter(s => s.system === system);
-  const selected: AnatomyStructure = ANATOMY_CATALOG[selectedId];
-  const currentPreset = CAMERA_PRESETS.find(p => p.id === preset) ?? CAMERA_PRESETS[0];
+  const [system, setSystem] = useState<SystemId>("heart-walls");
+  const [selectedId, setSelectedId] = useState<StructureId | null>("right-atrium");
+  const [hidden, setHidden] = useState<Set<StructureId>>(() => new Set());
+  const [preset, setPreset] = useState<CameraPresetId>("anterior");
+  const [query, setQuery] = useState("");
+  const [tourIndex, setTourIndex] = useState<number | null>(null);
+  const [modelAttempt, setModelAttempt] = useState(0);
+  const reducedMotion = useReducedMotion();
 
-  return <main className="shell">
-    <header><span>CARDIO ATLAS · ANATOMY LAB</span><h1>Interactive Heart Explorer</h1><p>Explore a licensed anatomical reference model with a structured learning catalog.</p></header>
-    <section className="layout">
-      <div className="viewer-column">
-        <nav className="preset-bar" aria-label="Camera viewpoints">{CAMERA_PRESETS.map(p => <button key={p.id} className={preset===p.id?"active":""} onClick={()=>setPreset(p.id)}>{p.label}</button>)}</nav>
-        <div className="canvas"><Canvas camera={{position:currentPreset.position,fov:38}} dpr={[1,1.5]} gl={{antialias:true,powerPreference:"low-power"}} key={preset}>
-          <color attach="background" args={["#07111c"]}/><ambientLight intensity={1.1}/>
-          <directionalLight position={[3,4,5]} intensity={2}/><directionalLight position={[-4,1,-3]} intensity={0.8} color="#6bbde8"/>
-          <HeartModel/><OrbitControls enableDamping dampingFactor={0.07} minDistance={1.6} maxDistance={8.5}/>
-        </Canvas><span className="hint">Drag to orbit · Scroll to zoom</span></div>
-      </div>
-      <aside><small>STRUCTURE INSPECTOR</small>
-        <div className="system-tabs">{systems.map(s=><button key={s.id} className={system===s.id?"active":""} onClick={()=>{setSystem(s.id);const first=Object.values(ANATOMY_CATALOG).find(x=>x.system===s.id);if(first)setSelectedId(first.id as keyof typeof ANATOMY_CATALOG)}}>{s.label}</button>)}</div>
-        <label className="structure-label" htmlFor="structure">Structures</label>
-        <select id="structure" value={selectedId} onChange={e=>setSelectedId(e.target.value as keyof typeof ANATOMY_CATALOG)}>{structures.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>
-        <h2>{selected.name}</h2><i>{selected.latinName}</i><p>{selected.clinicalFunction}</p><p>{selected.wallThicknessNote}</p>
-        <small>Oxygenation: {selected.oxygenation}</small>
-        <p className="disclaimer">Structure selection currently updates this catalog inspector. Individual mesh isolation/highlighting awaits verified mesh-name mapping.</p>
-      </aside>
-    </section>
-    <footer>Educational visualization. Not for diagnosis or clinical decision-making.</footer>
-  </main>;
+  const structures = useMemo(
+    () => STRUCTURES.filter(item => item.system === system && `${item.name} ${item.sourceName}`.toLowerCase().includes(query.toLowerCase())),
+    [system, query]
+  );
+  const selected = selectedId ? ANATOMY_CATALOG[selectedId] : null;
+  const visibleCount = STRUCTURES.length - hidden.size;
+
+  function chooseStructure(id: StructureId) {
+    setSelectedId(id);
+    setSystem(ANATOMY_CATALOG[id].system);
+    setTourIndex(null);
+  }
+
+  function chooseSystem(id: SystemId) {
+    setSystem(id);
+    const first = STRUCTURES.find(item => item.system === id);
+    if (first) {
+      setSelectedId(first.id);
+      setTourIndex(null);
+    }
+  }
+
+  function isolate(id: StructureId) {
+    setHidden(new Set(STRUCTURES.filter(item => item.id !== id).map(item => item.id)));
+  }
+
+  function toggleHidden(id: StructureId) {
+    setHidden(previous => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function restoreAll() {
+    setHidden(new Set());
+  }
+
+  function applyTourStep(index: number) {
+    const step = GUIDED_TOUR[index];
+    setTourIndex(index);
+    setSelectedId(step.structureId);
+    setSystem(ANATOMY_CATALOG[step.structureId].system);
+    setPreset(step.view);
+    setHidden(step.isolate
+      ? new Set(STRUCTURES.filter(item => item.id !== step.structureId).map(item => item.id))
+      : new Set());
+  }
+
+  function resetExplorer() {
+    setSelectedId("right-atrium");
+    setSystem("heart-walls");
+    setHidden(new Set());
+    setPreset("anterior");
+    setTourIndex(null);
+    setQuery("");
+  }
+
+  function retryModel() {
+    useGLTF.clear(MODEL_URL);
+    setModelAttempt(attempt => attempt + 1);
+  }
+
+  return (
+    <main className="app-shell">
+      <header className="topbar">
+        <a className="brand" href="./" aria-label="Cardio Atlas home">
+          <span className="brand-mark" aria-hidden="true">♥</span>
+          <span className="brand-copy">
+            <strong>Cardio Atlas</strong>
+            <small>ANATOMY · PHYSIOLOGY · EXPLORATION</small>
+          </span>
+        </a>
+        <div className="topbar-meta">
+          <span className="status-pill"><i /> Interactive 3D atlas</span>
+          <span className="quality-pill">Low-memory rendering</span>
+        </div>
+      </header>
+
+      <section className="intro">
+        <div>
+          <span className="eyebrow">A STUDY SPACE FOR HUMAN ANATOMY</span>
+          <h1>Explore the heart, layer by layer.</h1>
+          <p>Rotate a real anatomical reference model, select supported structures, and learn how blood moves through the heart.</p>
+        </div>
+        <div className="intro-stat">
+          <strong>11</strong>
+          <span>mapped anatomical meshes</span>
+        </div>
+      </section>
+
+      <section className="workspace">
+        <div className="viewer-panel">
+          <div className="viewer-heading">
+            <div>
+              <span className="eyebrow">3D ANATOMY VIEWER</span>
+              <h2>{selected?.name ?? "The human heart"}</h2>
+              <p>{visibleCount} of {STRUCTURES.length} model structures visible · Drag to rotate, scroll or pinch to zoom</p>
+            </div>
+            <span className="live-indicator"><i /> MODEL VIEW</span>
+          </div>
+
+          <div className="model-stage">
+            <ModelErrorBoundary key={modelAttempt} onRetry={retryModel}>
+              <Canvas
+                camera={{ position: [0, 0.05, 3.5], fov: 37, near: 0.1, far: 100 }}
+                dpr={[1, 1.5]}
+                frameloop="demand"
+                gl={{ antialias: true, powerPreference: "low-power", alpha: false }}
+              >
+                <color attach="background" args={["#07121d"]} />
+                <hemisphereLight args={["#dcecf5", "#172231", 1.5]} />
+                <ambientLight intensity={0.62} />
+                <directionalLight position={[4, 5, 5]} intensity={2.05} color="#fff0e5" />
+                <directionalLight position={[-4, 1, -3]} intensity={1.05} color="#79bfe4" />
+                <directionalLight position={[0, -4, 2]} intensity={0.42} color="#f18b86" />
+                <Suspense fallback={<ModelProgress />}>
+                  <HeartModel selectedId={selectedId} hidden={hidden} onSelect={chooseStructure} />
+                </Suspense>
+                <CameraRig preset={preset} />
+                <OrbitControls
+                  makeDefault
+                  enableDamping={!reducedMotion}
+                  dampingFactor={0.075}
+                  enablePan={false}
+                  minDistance={1.55}
+                  maxDistance={8.2}
+                  rotateSpeed={0.62}
+                  zoomSpeed={0.82}
+                />
+              </Canvas>
+            </ModelErrorBoundary>
+
+            {selected && (
+              <div className="selection-chip">
+                <span className="structure-swatch" style={{ background: selected.color }} />
+                <span>{selected.name}</span>
+                <button aria-label="Clear structure selection" onClick={() => setSelectedId(null)}>×</button>
+              </div>
+            )}
+
+            <div className="stage-controls">
+              <div className="view-switcher" role="group" aria-label="Camera views">
+                {CAMERA_PRESETS.map(view => (
+                  <button key={view.id} className={preset === view.id ? "active" : ""} onClick={() => setPreset(view.id)}>{view.label}</button>
+                ))}
+              </div>
+              <button className="reset-view" onClick={resetExplorer} aria-label="Reset explorer">↺ <span>Reset</span></button>
+            </div>
+            <div className="orientation-note">ANTERIOR · POSTERIOR · PATIENT LEFT</div>
+          </div>
+
+          <div className="viewer-foot">
+            <span><i className="key-dot blue" /> Oxygen-poor blood is conventionally shown in blue</span>
+            <span><i className="key-dot red" /> Oxygen-rich blood is conventionally shown in red</span>
+          </div>
+        </div>
+
+        <aside className="inspector">
+          <div className="inspector-top">
+            <div>
+              <span className="eyebrow">ANATOMY INSPECTOR</span>
+              <h2>Explore structures</h2>
+            </div>
+            <span className="count-badge">{STRUCTURES.length} mapped</span>
+          </div>
+
+          <div className="system-tabs" role="tablist" aria-label="Anatomical groups">
+            {SYSTEMS.map(item => (
+              <button key={item.id} role="tab" aria-selected={system === item.id} className={system === item.id ? "active" : ""} onClick={() => chooseSystem(item.id)}>
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+          <p className="system-caption">{SYSTEMS.find(item => item.id === system)?.caption}</p>
+
+          <label className="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a structure…" />
+            {query && <button onClick={() => setQuery("")} aria-label="Clear search">×</button>}
+          </label>
+
+          <div className="structure-list" aria-label="Available model structures">
+            {structures.length ? structures.map(item => (
+              <StructureCard key={item.id} structure={item} active={selectedId === item.id} hidden={hidden.has(item.id)} onClick={() => chooseStructure(item.id)} />
+            )) : <p className="empty-list">No matching structures in this group.</p>}
+          </div>
+
+          {selected ? (
+            <section className="detail-card" aria-live="polite">
+              <div className="detail-label">SELECTED STRUCTURE</div>
+              <div className="detail-title-row">
+                <span className="large-swatch" style={{ background: selected.color }} />
+                <h3>{selected.name}</h3>
+              </div>
+              <p>{selected.clinicalFunction}</p>
+              <div className="detail-note">{selected.note}</div>
+              <div className="detail-meta"><span>{selected.fma}</span><span>{selected.group}</span></div>
+              <div className="detail-actions">
+                <button onClick={() => toggleHidden(selected.id)}>{hidden.has(selected.id) ? "Show structure" : "Hide"}</button>
+                <button onClick={() => isolate(selected.id)}>Isolate</button>
+                <button onClick={restoreAll}>Restore all</button>
+              </div>
+            </section>
+          ) : (
+            <div className="detail-empty">Select a structure in the model or list to see its details.</div>
+          )}
+
+          <section className="tour-card">
+            <div className="tour-topline"><span className="eyebrow">GUIDED EXPLORATION</span><span>{tourIndex === null ? "5 stops" : `${tourIndex + 1} / ${GUIDED_TOUR.length}`}</span></div>
+            <h3>{tourIndex === null ? "Take a short tour" : GUIDED_TOUR[tourIndex].title}</h3>
+            <p>{tourIndex === null ? "Follow a short route through the chambers, major vessel and coronary supply." : GUIDED_TOUR[tourIndex].explanation}</p>
+            <div className="tour-actions">
+              <button className="button primary" onClick={() => applyTourStep(tourIndex === null ? 0 : (tourIndex + 1) % GUIDED_TOUR.length)}>{tourIndex === null ? "Start tour" : tourIndex === GUIDED_TOUR.length - 1 ? "Restart tour" : "Next stop"} <span>→</span></button>
+              {tourIndex !== null && <button className="text-button" onClick={() => { setTourIndex(null); restoreAll(); }}>End tour</button>}
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section className="learning-strip">
+        <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
+        <div className="flow-note">Some pathway structures are not included in this 3D asset. The flow sequence is a learning guide, not a claim that every step is selectable in the model.</div>
+      </section>
+
+      <footer className="site-footer">
+        <div><strong>Model credit</strong> · BodyParts3D, © The Database Center for Life Science (DBCLS), CC BY 4.0. Curated and converted by OrganUI.</div>
+        <div><a href="https://github.com/organui/heart-3d/blob/c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/ATTRIBUTION.md" target="_blank" rel="noreferrer">Model provenance & attribution ↗</a><span>Educational use only · Not for diagnosis or clinical decisions</span></div>
+      </footer>
+    </main>
+  );
 }
