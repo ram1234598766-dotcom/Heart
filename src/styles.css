@@ -40,3 +40,5 @@
 .body-schematic [role="button"]:focus-visible { outline: none; fill: rgba(141, 224, 255, .16); stroke: #8de0ff; stroke-width: 3; stroke-dasharray: 4 3; }
 
 .body-region-help { width: min(100%, 42rem); margin: 0; color: #aebdca; font-size: .75rem; line-height: 1.5; text-align: center; }
+
+.body-system-availability { padding: .55rem .7rem; border-left: 2px solid #6b9db0; background: rgba(24, 54, 72, .45); color: #a9c2d2; font-size: .72rem; }
