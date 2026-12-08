@@ -254,10 +254,10 @@ function MaleSystemViewer({
       </div>
       <div className="body-skeletal-list">
         <div className="body-skeletal-list-heading">
-          <strong>Skeleton structures</strong>
+          <strong>{system === "skeletal" ? "Skeletal structures" : system === "respiratory" ? "Respiratory structures" : system === "endocrine" ? "Endocrine structures" : "Urinary structures"}</strong>
           <span>{filteredStructures.length} / {catalog.length}</span>
         </div>
-        <input className="body-skeletal-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a bone or region…" aria-label="Search skeletal structures" />
+        <input className="body-skeletal-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a structure or region…" aria-label="Search anatomical structures" />
         <div className="body-skeletal-scroll">
           {filteredStructures.map(item => (
             <button
@@ -521,11 +521,11 @@ export default function App(): JSX.Element {
         <div>
           <span className="eyebrow">A STUDY SPACE FOR HUMAN ANATOMY</span>
           <h1>{labMode === "heart" ? "Explore the heart, layer by layer." : "Explore the human body by system."}</h1>
-          <p>{labMode === "heart" ? "Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels." : "Use the body schematic to browse major systems and regions. This is a navigation preview, not a realistic 3D anatomy model."}</p>
+          <p>{labMode === "heart" ? "Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels." : "Explore four connected male 3D systems—skeletal, respiratory, endocrine and urinary—alongside schematic navigation for the remaining systems. The female profile remains a schematic."}</p>
         </div>
         <div className="intro-stat">
-          <strong>{labMode === "heart" ? STRUCTURES.length : Object.keys(bodySystemDescriptions).length}</strong>
-          <span>{labMode === "heart" ? "selectable heart structures" : "illustrated system categories"}</span>
+          <strong>{labMode === "heart" ? STRUCTURES.length : "4"}</strong>
+          <span>{labMode === "heart" ? "selectable heart structures" : "male 3D systems connected"}</span>
         </div>
       </section>
 
