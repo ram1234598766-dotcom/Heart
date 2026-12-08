@@ -233,10 +233,16 @@ export default function App(): JSX.Element {
   };
   useEffect(() => {
     const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-    const compactScreen = window.matchMedia("(max-width: 680px)").matches;
+    const compactScreen = window.matchMedia("(max-width: 680px)");
     // Keep conservative graphics settings when the browser does not expose deviceMemory.
     // Only opt into the higher render tier when the device reports more than 4 GB.
-    setLowMemory(compactScreen || typeof deviceMemory !== "number" || deviceMemory <= 4);
+    const updateGraphicsTier = () => {
+      setLowMemory(compactScreen.matches || typeof deviceMemory !== "number" || deviceMemory <= 4);
+    };
+
+    updateGraphicsTier();
+    compactScreen.addEventListener("change", updateGraphicsTier);
+    return () => compactScreen.removeEventListener("change", updateGraphicsTier);
   }, []);
   const [system, setSystem] = useState<SystemId>("chambers");
   const [selectedId, setSelectedId] = useState<StructureId | null>("right-atrium");
