@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - "src/**"
+      - "public/models/**"
+      - "scripts/**"
       - "package.json"
       - "tsconfig.json"
       - "vite.config.ts"
@@ -26,3 +28,5 @@ jobs:
       - name: Audit dependency tree
         run: npm audit --audit-level=moderate
       - run: npm run build
+      - name: Verify packaged heart model
+        run: npm run verify:model
