@@ -494,7 +494,7 @@ export default function App(): JSX.Element {
                 </g>
               </svg>
               <div className="body-legend" aria-label="Schematic highlight legend">
-                <span><i className="legend-system" aria-hidden="true" /> Selected system emphasis</span>
+                <span><i className="legend-system" aria-hidden="true" /> System emphasis (illustrated systems only)</span>
                 <span><i className="legend-region" aria-hidden="true" /> Selected region outline</span>
                 <span className="legend-note">Illustrative shapes only; not an anatomical model.</span>
               </div>
