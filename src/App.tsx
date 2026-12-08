@@ -205,6 +205,10 @@ function StructureCard({
 
 export default function App(): JSX.Element {
   const [lowMemory, setLowMemory] = useState(true);
+  const [labMode, setLabMode] = useState<"heart" | "body">("heart");
+  const [bodySex, setBodySex] = useState<"male" | "female">("male");
+  const [bodySystem, setBodySystem] = useState("Cardiovascular");
+  const [bodyRegion, setBodyRegion] = useState("Whole body");
   useEffect(() => {
     const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     const compactScreen = window.matchMedia("(max-width: 680px)").matches;
@@ -294,7 +298,8 @@ export default function App(): JSX.Element {
           </span>
         </a>
         <div className="topbar-meta">
-          <span className="status-pill"><i /> Interactive 3D atlas</span>
+          <span className="status-pill"><i /> Interactive anatomy atlas</span>
+          <button className="button primary" onClick={() => setLabMode(mode => mode === "heart" ? "body" : "heart")}>{labMode === "heart" ? "Open full-body lab" : "Return to heart lab"}</button>
           <span className="quality-pill">{lowMemory ? "Eco graphics" : "Balanced graphics"}</span>
         </div>
       </header>
@@ -440,6 +445,32 @@ export default function App(): JSX.Element {
         </aside>
       </section>
 
+      {labMode === "body" && (
+        <section className="workspace full-body-lab" aria-label="Full-body anatomy lab">
+          <div className="viewer-panel">
+            <div className="viewer-heading"><div><span className="eyebrow">FULL-BODY ANATOMY LAB</span><h2>{bodySex === "male" ? "Male" : "Female"} anatomy · {bodyRegion}</h2><p>Educational overview. Select a system or region to explore the available anatomy.</p></div></div>
+            <div className="model-stage body-stage">
+              <svg viewBox="0 0 360 560" role="img" aria-label={`${bodySex} human body schematic`} className="body-schematic">
+                <g fill="#b9c9d8" stroke="#e3edf5" strokeWidth="2">
+                  <circle cx="180" cy="52" r="34"/><path d="M151 91 Q125 105 119 145 L103 244 Q100 260 113 264 Q125 267 130 250 L145 165 L148 256 L138 389 Q137 405 151 407 Q164 408 166 391 L180 283 L194 391 Q196 408 209 407 Q223 405 222 389 L212 256 L215 165 L230 250 Q235 267 247 264 Q260 260 257 244 L241 145 Q235 105 209 91 Z"/>
+                  <path d="M145 404 L138 515 Q137 535 151 536 Q165 537 168 516 L180 438 L192 516 Q195 537 209 536 Q223 535 222 515 L215 404 Z"/>
+                </g>
+                <g fill={bodySystem === "Cardiovascular" ? "#e35c68" : "#71889d"} stroke="#f5a3a8" strokeWidth="2"><path d="M180 146 C155 127 137 151 150 174 L180 204 L210 174 C223 151 205 127 180 146Z"/><path d="M180 153 L180 126 M180 126 Q168 111 160 121 M180 126 Q192 111 200 121" fill="none" strokeWidth="5"/></g>
+                <g fill={bodySystem === "Respiratory" ? "#62b8d1" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><path d="M169 126 Q144 116 143 150 L148 184 Q162 194 174 177 Z"/><path d="M191 126 Q216 116 217 150 L212 184 Q198 194 186 177 Z"/></g>
+                <g fill={bodySystem === "Digestive" ? "#dba45f" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><path d="M155 218 Q180 204 205 218 L207 273 Q180 289 153 273Z"/><path d="M158 230 Q180 220 202 230 M158 243 Q180 233 202 243 M158 256 Q180 246 202 256" fill="none"/></g>
+                <g fill={bodySystem === "Urinary" ? "#68bba1" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><ellipse cx="157" cy="284" rx="12" ry="19"/><ellipse cx="203" cy="284" rx="12" ry="19"/><path d="M157 303 L180 328 L203 303" fill="none"/></g>
+                <g fill="none" stroke={bodySystem === "Nervous" ? "#d7bb65" : "#8198aa"} strokeWidth="5"><path d="M180 88 L180 392 M180 115 L151 149 M180 115 L209 149 M180 270 L151 350 M180 270 L209 350"/></g>
+              </svg>
+              <div className="body-controls">
+                <label>Body model <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
+                <label>System <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>Region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
+              </div>
+              <p className="body-disclaimer">This is a schematic navigation preview, not a complete anatomical 3D model. Sex selection currently changes the model label only; anatomical variants and organ detail are not yet implemented.</p>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="learning-strip">
         <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
         <div className="flow-note">This heart-focused subset is not complete: some AV valve leaflets, papillary muscles, peripheral branches, conduction tissue and full septal detail are absent. Blood-flow colouring is illustrative, not natural tissue colour.</div>
