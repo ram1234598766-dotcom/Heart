@@ -42,3 +42,8 @@
 .body-region-help { width: min(100%, 42rem); margin: 0; color: #aebdca; font-size: .75rem; line-height: 1.5; text-align: center; }
 
 .body-system-availability { padding: .55rem .7rem; border-left: 2px solid #6b9db0; background: rgba(24, 54, 72, .45); color: #a9c2d2; font-size: .72rem; }
+
+.body-reset { align-self: end; padding: .58rem .8rem; color: #dce8f1; background: #1a2b3b; border: 1px solid #40566a; border-radius: .55rem; font: inherit; font-size: .75rem; cursor: pointer; }
+.body-reset:hover { background: #243b50; border-color: #6b9db0; }
+.body-reset:focus-visible { outline: 2px solid #8de0ff; outline-offset: 3px; }
+@media (max-width: 680px) { .body-reset { width: 100%; } }
