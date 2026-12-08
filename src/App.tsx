@@ -135,12 +135,6 @@ function MaleSkeletalModel({
 }): JSX.Element {
   const gltf = useGLTF("/anatomy/anatria3d/male/skeletal_male.glb", DRACO_PATH);
   const { invalidate } = useThree();
-  const [search, setSearch] = useState("");
-  const filteredStructures = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    if (!query) return MALE_SKELETAL_CATALOG;
-    return MALE_SKELETAL_CATALOG.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
-  }, [search]);
   const model = useMemo(() => {
     const root = gltf.scene.clone(true);
     const bounds = new THREE.Box3().setFromObject(root);
@@ -213,6 +207,12 @@ function MaleSkeletalViewer({
   retryKey: number;
   onRetry: () => void;
 }): JSX.Element {
+  const [search, setSearch] = useState("");
+  const filteredStructures = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return MALE_SKELETAL_CATALOG;
+    return MALE_SKELETAL_CATALOG.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
+  }, [search]);
   return (
     <div className="body-skeletal-layout">
       <div className="body-skeletal-canvas model-stage">
