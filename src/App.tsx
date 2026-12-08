@@ -245,13 +245,13 @@ export default function App(): JSX.Element {
     Integumentary: "The skin, hair, nails and associated glands form a protective barrier. The system helps limit water loss, detect environmental stimuli and regulate body temperature."
   };
   const bodyRegionDescriptions: Record<string, string> = {
-    "Whole body": "The whole-body view includes all major anatomical regions.",
-    "Head & neck": "Includes the cranial, facial and cervical regions.",
-    Thorax: "Includes the chest cavity and its major organs.",
-    Abdomen: "Includes abdominal organs between the diaphragm and pelvis.",
-    Pelvis: "Includes pelvic organs and the pelvic girdle.",
-    "Upper limbs": "Includes the shoulder, arm, forearm, wrist and hand.",
-    "Lower limbs": "Includes the hip, thigh, leg, ankle and foot."
+    "Whole body": "Orientation: the axial region (head, neck and trunk) connects with the upper and lower limbs. Use this overview to place each regional system in context.",
+    "Head & neck": "The head contains the brain and special-sense organs. The neck carries the airway, food passage, major blood vessels, nerves and the cervical spine between the head and thorax.",
+    Thorax: "The thoracic cavity contains the lungs and mediastinum. The mediastinum houses the heart, great vessels, trachea, oesophagus and other structures; the ribs and sternum protect the chest.",
+    Abdomen: "The abdominal cavity contains much of the digestive tract, liver, spleen, pancreas and kidneys. The diaphragm forms its roof, and the abdominal wall supports and protects its contents.",
+    Pelvis: "The pelvis connects the trunk to the lower limbs. It contains the urinary bladder, portions of the reproductive system and the terminal digestive tract; exact organ anatomy varies between individuals.",
+    "Upper limbs": "The upper limb is organised into shoulder, arm, forearm, wrist and hand. The shoulder girdle attaches it to the axial skeleton; nerves and vessels travel from the neck and axilla into the limb.",
+    "Lower limbs": "The lower limb is organised into hip, thigh, leg, ankle and foot. The hip joint transfers body weight to the limb, while the knee and ankle support mobility and balance."
   };
   useEffect(() => {
     const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
