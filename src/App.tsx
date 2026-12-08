@@ -333,8 +333,8 @@ export default function App(): JSX.Element {
           <p>{labMode === "heart" ? "Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels." : "Use the body schematic to browse major systems and regions. This is a navigation preview, not a realistic 3D anatomy model."}</p>
         </div>
         <div className="intro-stat">
-          <strong>{STRUCTURES.length}</strong>
-          <span>selectable anatomy structures</span>
+          <strong>{labMode === "heart" ? STRUCTURES.length : Object.keys(bodySystemDescriptions).length}</strong>
+          <span>{labMode === "heart" ? "selectable heart structures" : "illustrated system categories"}</span>
         </div>
       </section>
 
