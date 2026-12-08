@@ -715,7 +715,7 @@ export default function App(): JSX.Element {
                   onSelect={setSelectedBodyStructure}
                   lowMemory={lowMemory}
                   retryKey={bodyModelRetry}
-                  onRetry={() => setBodyModelRetry(value => value + 1)}
+                  onRetry={() => { if (male3DSystem) useGLTF.clear(MALE_SYSTEM_ASSET_URLS[male3DSystem]); setBodyModelRetry(value => value + 1); }}
                   system={male3DSystem}
                 />
               )}
