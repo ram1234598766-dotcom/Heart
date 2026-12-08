@@ -21,7 +21,7 @@ The heart asset is a curated 39-mesh subset. It is intentionally described as in
 - Switch between heart and body learning modes. The heart WebGL canvas is unmounted in body mode to reduce graphics memory use.
 - Four male systems load as separate Draco-compressed GLBs on demand: skeletal (335 manifest-linked structures), respiratory (34 manifest-linked structures), endocrine (6), and renal (8). The respiratory asset has one additional unindexed GLB node that is not selectable.
 - Each system has direct model selection and a searchable structure catalogue. Switching systems loads only the selected system asset.
-- The skeleton viewer supports orbit and zoom controls, demand-based rendering and a conservative low-memory graphics profile.
+- The 3D system viewer supports orbit and zoom controls, demand-based rendering, and cache/resource cleanup when switching systems.
 - Browse 11 system categories and seven body regions. The region selector remains a schematic navigation control; it does not yet filter the 3D skeleton by body region.
 - Five non-skeletal systems have simplified illustrative highlights in the schematic. Other systems are text-only catalogue entries.
 - The female profile remains a schematic. The assessed upstream female asset is a trunk-only atlas, not a complete head-to-limbs model, and has not been imported.
@@ -36,7 +36,7 @@ The 3D skeleton is one anatomical system, not a complete body atlas. The schemat
 - The animation loop respects reduced-motion preferences.
 - Region targets support keyboard activation and expose their selected state to assistive technology.
 - Loading progress and schematic limitations are announced or described accessibly.
-- The SVG body schematic is a lightweight fallback/navigation aid. Only the male skeletal system currently has a connected body 3D asset.
+- The SVG body schematic is a lightweight fallback/navigation aid. Four selected male systems currently have connected body 3D assets.
 
 ## Technology
 
@@ -72,11 +72,11 @@ The `verify:model` script checks the bundled heart model's expected integrity. A
 See [MODEL_ATTRIBUTION.md](./MODEL_ATTRIBUTION.md) before redistributing or adapting model assets.
 
 - The React heart GLB is a selected adaptation of Anatria3D's cardiovascular atlas, derived through Z-Anatomy and BodyParts3D. The model and model-derived anatomy data are distributed under **CC BY-SA 4.0** with the required attribution chain and change notice.
-- The male skeletal GLB and its manifest are adapted from Z-Anatomy / BodyParts3D and distributed under **CC BY-SA 4.0**. Their separate attribution and licence files are kept under `public/anatomy/anatria3d/male/`.
+- The four imported male system GLBs and their manifest are adapted from Z-Anatomy / BodyParts3D and distributed under **CC BY-SA 4.0**. Their attribution and licence files are kept under `public/anatomy/anatria3d/male/`.
 - The locally hosted Draco decoder has separate Apache 2.0 / Three.js MIT notices.
 - The legacy `index.html` page references a separate OrganUI / BodyParts3D heart asset with its own attribution. It is not the same asset as the React viewer's GLB.
 
-The remaining male systems and all female GLB assets are not yet included. The upstream male atlas is licensed CC BY-SA 4.0; its female trunk atlas is separately licensed CC BY 4.0. Keep those assets and notices separate if more systems are added. The heart-only GLB and the skeletal-only GLB must never be presented as complete full-body models.
+The remaining male systems and all female GLB assets are not yet included. The upstream male atlas is licensed CC BY-SA 4.0; its female trunk atlas is separately licensed CC BY 4.0. Keep those assets and notices separate if more systems are added. The heart-only GLB and the system-specific body GLBs must never be presented as a complete full-body model.
 
 ## Educational use
 
