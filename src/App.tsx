@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
-const MODEL_URL = `${import.meta.env.BASE_URL}models/heart-detailed.glb`;
+const MODEL_URL = "/models/heart-detailed.glb";
 const STRUCTURES = Object.values(ANATOMY_CATALOG);
 
 const SYSTEMS: { id: SystemId; label: string; caption: string }[] = [
