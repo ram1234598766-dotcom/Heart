@@ -1,6 +1,6 @@
 # Pinned body-atlas manifest inventory
 
-This inventory was read directly from the upstream JSON manifests at Anatria3D commit `7830e3eb02851a94fb310ed523e3966cb2aab833`. It is metadata only: **none of these GLB files are vendored or loaded by Cardio Atlas yet**.
+This inventory was read directly from the upstream JSON manifests at Anatria3D commit `7830e3eb02851a94fb310ed523e3966cb2aab833`. The first male skeletal GLB has now been vendored byte-for-byte; it is not yet connected to the viewer. The remaining atlas files are not vendored.
 
 ## Male atlas
 
@@ -75,6 +75,18 @@ Exact referenced file names:
 
 This is not a complete female body atlas. It has no female head or limb model. The app must not present those regions as available 3D anatomy or substitute male geometry.
 
+## Import progress
+
+| Asset | State |
+|---|---|
+| `male/skeletal_male.glb` | Vendored at `public/anatomy/anatria3d/male/skeletal_male.glb`; 2,823,900 bytes; Git blob SHA `97085e2979cfe6fabc8d0b864d7e94b05f314e60` matches the pinned upstream file blob SHA. GLB header declares version 2 and the same 2,823,900-byte length. |
+| Male manifest | Vendored unchanged at `public/anatomy/anatria3d/male/manifest.json` |
+| Male asset notice and licence | Vendored at `public/anatomy/anatria3d/male/NOTICE` and `LICENSE` |
+| Other male and all female GLBs | Not yet vendored |
+| Runtime model loading / selection | Not implemented |
+
+The vendored mesh is the skeletal system only, not a complete body scene. The manifest is preserved as the upstream source manifest; its mesh filenames resolve relative to the atlas asset directory, not the manifest's original root URL. Do not enable unrelated systems until their corresponding GLBs are imported and validated.
+
 ## Integration constraints
 
 1. Keep male and female manifests, mesh files, attribution and licence records separate.
@@ -93,4 +105,4 @@ This is not a complete female body atlas. It has no female head or limb model. T
 - [Female manifest](https://github.com/Nurkan1/Anatria-3D/blob/7830e3eb02851a94fb310ed523e3966cb2aab833/public/anatomy/manifest_female.json)
 - [Asset NOTICE](https://github.com/Nurkan1/Anatria-3D/blob/7830e3eb02851a94fb310ed523e3966cb2aab833/public/anatomy/NOTICE)
 
-**Verification status:** manifest JSON was retrieved and parsed. GLB binaries, checksums, node references, and runtime performance have not yet been verified in this repository.
+**Verification status:** both upstream manifests were retrieved and parsed. The male skeletal GLB was transferred into the repository and its Git blob SHA matches upstream; its GLB v2 header and declared byte length were checked. Other GLBs, manifest-to-node references, runtime rendering, and performance have not yet been verified.
