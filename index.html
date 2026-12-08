@@ -1,86 +1,398 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080f1c"><meta name="description" content="Explore an interactive 3D educational model of the human heart, its chambers, valves, and blood flow.">
-<title>Cardio Atlas — Interactive Heart</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Explore a lightweight interactive 3D heart model with chambers, valves, great vessels, coronary arteries, conduction pathways and animated blood flow.">
+<meta name="color-scheme" content="dark">
+<title>Cardio Atlas — Interactive 3D Heart Explorer</title>
 <style>
-:root{color-scheme:dark;--bg:#080f1c;--panel:#101c2b;--line:#26394c;--text:#e8f1fb;--muted:#9eb2c7;--cyan:#5ad8e8;--red:#ff6579;--blue:#55aaff;--gold:#f5c76b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 30%,#14283a 0%,var(--bg) 65%);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#152438;border-radius:10px;padding:9px 12px}button:hover,button.active{border-color:var(--cyan);background:#1b3548}button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.app{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff7586,#a92f53);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 30px #ff526326}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700}.brand h1{font-size:20px;margin:0;letter-spacing:-.03em}.topnote{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.viewer,.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#122235eF,#0c1724f5);overflow:hidden}.viewer{position:relative;min-height:610px}.stage{position:absolute;inset:0}.stage canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;z-index:2;pointer-events:none}.hud>*{pointer-events:auto}.view-title{left:20px;top:18px}.view-title h2{margin:2px 0;font-size:18px}.view-title p{margin:0;color:var(--muted);font-size:12px}.status{right:18px;top:18px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;background:#56d6a0;border-radius:50%;box-shadow:0 0 12px #56d6a0}.controls{left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.control-group{display:flex;gap:7px;flex-wrap:wrap}.controls button{font-size:12px;background:#0c1929d9;backdrop-filter:blur(8px)}.legend{position:absolute;right:18px;bottom:85px;display:grid;gap:7px;color:#c3d3e3;font-size:11px;background:#0b1725c9;padding:12px;border:1px solid #2a3b4d;border-radius:12px}.legend span{display:flex;align-items:center;gap:8px}.swatch{width:17px;height:3px;border-radius:2px}.side{display:grid;gap:16px;align-content:start}.panel{padding:18px}.panel h3{margin:0 0 12px;font-size:14px}.muted{color:var(--muted)}.parts{display:grid;gap:7px}.parts button{text-align:left;display:flex;justify-content:space-between;align-items:center;background:#0d1927}.parts small{color:var(--muted);font-size:10px}.parts button.active{background:#173548}.info{min-height:130px}.info h4{margin:0 0 8px;font-size:16px}.info p{color:#b5c7d8;margin:0 0 10px;font-size:12px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:#193448;color:#8fe4ef}.flow{display:grid;gap:9px}.flowrow{display:flex;align-items:center;gap:8px;font-size:12px}.flowrow b{font-size:10px;color:var(--muted);width:24px}.track{height:5px;flex:1;background:#26394b;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .35s}.foot{margin-top:16px;color:#7f95aa;font-size:11px;display:flex;justify-content:space-between;gap:10px}.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9bb0c4;font-size:12px;background:#08111dcc;padding:10px 14px;border-radius:10px;pointer-events:none}.quiz{font-size:12px;color:#c2d2e1}.quiz button{margin-top:9px;font-size:11px}.smallbtn{padding:7px 9px;font-size:11px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.viewer{min-height:520px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .panel:first-child{grid-row:span 2}}
-@media(max-width:560px){.app{padding:12px}.topnote{display:none}.viewer{min-height:460px}.side{grid-template-columns:1fr}.view-title{left:14px;top:14px}.status{right:12px;top:14px}.legend{right:10px;bottom:105px}.controls{left:10px;right:10px;bottom:10px}.controls button{padding:8px}.foot{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:dark;--bg:#07111c;--panel:#0e1b2a;--panel2:#122337;--line:#23394d;--text:#edf5fc;--muted:#9db2c7;--soft:#6f879d;--cyan:#61dce5;--red:#ff7584;--blue:#62b9f1;--gold:#f3ca73;--green:#6ce0b0;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 2%,#193248 0%,#0b1724 34%,var(--bg) 76%);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a{font:inherit}
+button{color:inherit;cursor:pointer;border:1px solid var(--line);background:#14263a;border-radius:11px;padding:9px 12px;transition:border-color .18s,background .18s,transform .18s}
+button:hover{border-color:#5c9bb2;background:#1a3449}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:#8cdeeb;text-decoration:none}
+a:hover{text-decoration:underline}
+.app{width:min(1540px,100%);margin:0 auto;padding:20px clamp(12px,2.4vw,32px) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex:0 0 auto;border-radius:15px;background:linear-gradient(145deg,#ff8992,#9f3555);display:grid;place-items:center;box-shadow:0 9px 28px #ff627526;color:#fff;font-size:25px}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--cyan);font-weight:800}
+.brand h1{font-size:21px;letter-spacing:-.04em;margin:1px 0 0}
+.brand-sub{font-size:11px;color:var(--muted)}
+.topmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.pill{border:1px solid var(--line);background:#0c1a29;border-radius:99px;padding:7px 11px;color:#b8cbdc;font-size:11px;white-space:nowrap}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 9px #6ce0b055}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.viewer,.panel{border:1px solid var(--line);background:linear-gradient(155deg,#112235f5,#0b1724f5);border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 38px #0000001c}
+.viewer{position:relative;height:min(73vh,770px);min-height:610px;isolation:isolate}
+.stage{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#1d3a50 0%,#102337 48%,#0a1725 100%)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#08142175 0%,transparent 23%,transparent 75%,#08142180 100%)}
+.hud{position:absolute;z-index:3;pointer-events:none}
+.hud>*{pointer-events:auto}
+.view-title{left:21px;top:18px;max-width:min(55%,390px)}
+.view-title h2{font-size:19px;line-height:1.2;letter-spacing:-.025em;margin:4px 0}
+.view-title p{font-size:11px;color:#a9bfd1;margin:4px 0 0}
+.view-title .eyebrow{color:#81e1e7}
+.render-status{right:18px;top:18px;display:flex;align-items:center;gap:7px;color:#b2c5d5;font-size:10px;border:1px solid #385067;background:#071421b8;padding:7px 10px;border-radius:50px;backdrop-filter:blur(10px)}
+.status-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 11px #6ce0b088}
+.legend{right:17px;bottom:92px;display:grid;gap:8px;color:#c7d7e5;font-size:10px;background:#091827cb;padding:11px 12px;border:1px solid #2b4358;border-radius:12px;backdrop-filter:blur(9px)}
+.legend span{display:flex;align-items:center;gap:8px}
+.swatch{width:18px;height:3px;border-radius:4px}
+.controls{left:15px;right:15px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.control-group{display:flex;gap:7px;flex-wrap:wrap}
+.controls button{background:#091827df;backdrop-filter:blur(10px);font-size:11px;padding:8px 11px}
+.controls button.active{border-color:#5fc9d6;background:#143447;color:#dffcff}
+.control-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8fa8bb;align-self:center;margin-right:2px}
+.hint{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80%;text-align:center;color:#d0e0ed;font-size:12px;background:#071421e8;border:1px solid #314a5e;padding:12px 16px;border-radius:12px;pointer-events:none;box-shadow:0 9px 30px #0006}
+.fallback{position:absolute;inset:80px 8% 80px;display:grid;place-items:center;pointer-events:none}
+.fallback svg{width:min(100%,380px);height:100%;max-height:440px;filter:drop-shadow(0 20px 35px #0008)}
+.labels{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.model-label{position:absolute;transform:translate(-50%,-50%);padding:4px 8px;border-radius:7px;background:#071421d9;border:1px solid #5b748b;color:#e4f3fc;font-size:10px;white-space:nowrap;pointer-events:auto;box-shadow:0 3px 12px #0005}
+.model-label:hover,.model-label:focus-visible{border-color:var(--cyan);background:#17364b}
+.label-hidden{display:none}
+.side{display:grid;gap:13px;align-content:start;min-width:0}
+.panel{padding:16px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.panel h3{font-size:13px;margin:0;letter-spacing:.01em}
+.panel-kicker{font-size:9px;letter-spacing:.16em;color:var(--cyan);font-weight:800;text-transform:uppercase}
+.subtle{font-size:10px;color:var(--muted)}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.parts button{text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;padding:9px 10px;background:#0a1725}
+.parts button span{font-size:11px;font-weight:650}
+.parts button small{font-size:9px;color:var(--muted);line-height:1.3}
+.parts button.active{background:#153448;border-color:#4ebdca;box-shadow:inset 0 0 0 1px #4ebdca22}
+.details{min-height:158px}
+.details h4{font-size:16px;margin:5px 0 7px;letter-spacing:-.02em}
+.details p{color:#b5c8d8;font-size:11px;line-height:1.6;margin:0 0 11px}
+.detail-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;border:1px solid #2b4a5c;border-radius:30px;background:#112b3d;color:#9be7eb;padding:4px 8px;font-size:9px}
+.detail-actions{display:flex;gap:7px;margin-top:12px}
+.detail-actions button{font-size:10px;padding:7px 9px}
+.system-toggles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.toggle{display:flex;align-items:center;gap:8px;text-align:left;background:#0b1928;font-size:10px;padding:8px 9px}
+.toggle .toggle-dot{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#647a8e}
+.toggle[aria-pressed=true]{border-color:#4d879b;background:#123044}
+.toggle[aria-pressed=true] .toggle-dot{background:var(--cyan);box-shadow:0 0 9px #61dce577}
+.flow-list{display:grid;gap:7px;counter-reset:flow}
+.flow-step{display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;gap:8px;border-radius:9px;padding:6px 7px;color:#b8c9d9;font-size:10px;border:1px solid transparent}
+.flow-step:before{counter-increment:flow;content:counter(flow,decimal-leading-zero);font-size:9px;color:#7992a9}
+.flow-step.active{background:#173044;border-color:#3d6a7d;color:#f0fbff}
+.flow-step .flow-mark{width:6px;height:6px;border-radius:50%;background:#58768a}
+.flow-step.active .flow-mark{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+.flow-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.flow-footer button{font-size:10px;padding:7px 10px}
+.quiz-question{font-size:11px;color:#d8e5ef;margin:0 0 9px}
+.quiz-choices{display:grid;gap:6px}
+.quiz-choices button{font-size:10px;text-align:left;background:#0b1928;padding:7px 9px}
+.quiz-feedback{font-size:10px;min-height:16px;margin:8px 0 0;color:#a7e8cc}
+.footer{display:flex;justify-content:space-between;gap:14px;margin:14px 2px 0;color:#7890a5;font-size:10px;flex-wrap:wrap}
+.footer-note{max-width:760px}
+.sources{border-top:1px solid #1d3144;margin-top:18px;padding-top:13px;color:#879db1;font-size:10px}
+.sources summary{cursor:pointer;color:#b7c9d9}
+.source-links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:9px}
+.source-links a{font-size:10px}
+kbd{font:inherit;border:1px solid #496075;border-radius:5px;padding:1px 5px;color:#c9dae8}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 300px}.viewer{min-height:570px}.app{padding-top:15px}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.viewer{height:650px;min-height:540px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .anatomy-panel{grid-row:span 2}.parts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.app{padding:10px 10px 22px}.top{align-items:flex-start}.brand{gap:9px}.logo{width:39px;height:39px}.brand h1{font-size:18px}.brand-sub{font-size:10px}.topmeta{gap:5px}.pill{font-size:9px;padding:6px 8px}.topmeta .pill:last-child{display:none}.viewer{height:590px;min-height:510px}.view-title{left:13px;top:14px;max-width:58%}.view-title h2{font-size:16px}.view-title p{font-size:9px}.render-status{right:10px;top:12px;font-size:9px;padding:6px 8px}.legend{right:9px;bottom:103px;padding:8px 9px;font-size:9px}.controls{left:9px;right:9px;bottom:9px;gap:6px}.controls button{font-size:9px;padding:7px 8px}.control-group{gap:5px}.control-group:last-child{margin-left:auto}.side{grid-template-columns:1fr}.side .anatomy-panel{grid-row:auto}.parts{grid-template-columns:1fr 1fr}.panel{padding:13px}.footer{font-size:9px}.model-label{font-size:8px;padding:3px 5px}.sources{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">♥</div><div><div class="eyebrow">ANATOMY EXPLORER</div><h1>Cardio Atlas</h1></div></div><div class="topnote">Interactive learning · Human heart</div></header>
-<div class="layout"><section class="viewer" aria-label="Interactive 3D heart viewer"><div id="stage" class="stage"></div>
-<div class="hud view-title"><div class="eyebrow">3D MODEL</div><h2 id="viewHeading">The human heart</h2><p>Drag to rotate · Scroll or pinch to zoom</p></div><div class="hud status"><span class="dot"></span><span id="renderStatus">Interactive scene</span></div>
-<div class="legend"><span><i class="swatch" style="background:var(--red)"></i>Oxygen-rich blood</span><span><i class="swatch" style="background:var(--blue)"></i>Oxygen-poor blood</span></div>
-<div class="hud controls"><div class="control-group"><button id="flowBtn" class="active">▶ Blood flow</button><button id="cutBtn">Cutaway</button><button id="labelsBtn" class="active">Labels</button></div><div class="control-group"><button id="resetBtn">Reset view</button><button id="powerBtn">Low power: Off</button></div></div><div class="hint" id="hint">Preparing 3D anatomy…</div></section>
-<aside class="side"><section class="panel"><h3>Explore structures</h3><div class="parts" id="parts">
-<button class="active" data-part="overview"><span>Whole heart</span><small>Overview</small></button>
-<button data-part="ra"><span>Right atrium</span><small>Receives blood</small></button><button data-part="rv"><span>Right ventricle</span><small>Pumps to lungs</small></button><button data-part="la"><span>Left atrium</span><small>Receives from lungs</small></button><button data-part="lv"><span>Left ventricle</span><small>Pumps to body</small></button><button data-part="vessels"><span>Great vessels</span><small>Aorta · venae cavae</small></button><button data-part="valves"><span>Heart valves</span><small>One-way flow</small></button></div></section>
-<section class="panel info"><div class="eyebrow">STRUCTURE GUIDE</div><h4 id="infoTitle">A muscular double pump</h4><p id="infoText">The right side sends blood to the lungs; the left side sends oxygen-rich blood around the body. Four chambers work in a coordinated cycle.</p><span class="tag" id="infoTag">4 chambers · 4 valves</span></section>
-<section class="panel"><h3>Blood flow sequence</h3><div class="flow"><div class="flowrow"><b>01</b><span>Body → right atrium</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>02</b><span>Right ventricle → lungs</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>03</b><span>Lungs → left atrium</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>04</b><span>Left ventricle → body</span><div class="track"><i style="width:100%"></i></div></div></div></section>
-<section class="panel quiz"><h3>Quick check</h3><div id="quizQuestion">Which chamber pumps blood to the lungs?</div><div id="quizChoices"><button class="smallbtn" data-answer="Right ventricle">Right ventricle</button> <button class="smallbtn" data-answer="Left ventricle">Left ventricle</button></div><p id="quizFeedback" aria-live="polite"></p></section></aside></div>
-<footer class="foot"><span>Educational model — simplified anatomy, not for diagnosis.</span><span>Three.js · procedural geometry · no model downloads</span></footer></main>
+<body>
+<main class="app">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">♥</div><div><div class="eyebrow">ANATOMY · PHYSIOLOGY · EXPLORATION</div><h1>Cardio Atlas</h1><div class="brand-sub">A hands-on guide to the human heart</div></div></div>
+  <div class="topmeta"><span class="pill"><i></i><span id="runtimeStatus">Starting 3D scene</span></span><span class="pill">Low-memory design</span></div>
+</header>
+
+<div class="layout">
+<section class="viewer" aria-label="Interactive 3D heart model">
+  <div class="stage" id="stage">
+    <div class="fallback" id="fallback" aria-hidden="true">
+      <svg viewBox="0 0 420 470" role="img">
+        <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e17c85"/><stop offset="1" stop-color="#772d4a"/></linearGradient></defs>
+        <path d="M210 410 C170 365 66 286 85 174 C99 91 175 90 210 146 C248 71 335 84 351 171 C373 286 264 376 210 410Z" fill="url(#m)" stroke="#f19aa1" stroke-width="4"/>
+        <path d="M193 168 C151 128 106 154 118 222 C126 267 166 296 198 318Z" fill="#3977a4" stroke="#8acbe6" stroke-width="3"/>
+        <path d="M218 166 C260 119 321 151 318 219 C315 273 270 311 222 340Z" fill="#bd4c5c" stroke="#f2a0a3" stroke-width="3"/>
+        <path d="M194 230 C156 247 159 318 204 367 L212 378Z" fill="#5598be" stroke="#a5d9eb" stroke-width="3"/>
+        <path d="M221 229 C268 227 286 293 240 370 L215 389Z" fill="#e17b82" stroke="#ffc0b9" stroke-width="3"/>
+        <path d="M130 157 L126 49 M279 155 L286 42 M286 42 Q350 12 350 76" fill="none" stroke="#d64d62" stroke-width="17" stroke-linecap="round"/>
+        <path d="M130 157 L90 53 M90 53 L90 18" fill="none" stroke="#4b9ed0" stroke-width="17" stroke-linecap="round"/>
+        <path d="M205 238 L210 391" stroke="#f4d1c1" stroke-width="7" opacity=".75"/>
+      </svg>
+    </div>
+    <div class="labels" id="modelLabels" aria-label="Model labels"></div>
+    <div class="hud view-title"><div class="eyebrow">INTERACTIVE 3D MODEL</div><h2 id="viewHeading">The human heart</h2><p>Drag to rotate · Pinch or scroll to zoom</p></div>
+    <div class="hud render-status"><span class="status-dot"></span><span id="renderStatus">Loading model</span></div>
+    <div class="legend" id="legend"><span><i class="swatch" style="background:var(--blue)"></i>Oxygen-poor blood</span><span><i class="swatch" style="background:var(--red)"></i>Oxygen-rich blood</span><span><i class="swatch" style="background:var(--gold)"></i>Conduction pathway</span></div>
+    <div class="hint" id="hint" role="status">Building the heart model…</div>
+  </div>
+  <div class="hud controls">
+    <div class="control-group"><span class="control-label">View</span><button id="flowBtn" class="active" aria-pressed="true">▶ Flow</button><button id="cutBtn" aria-pressed="false">Cutaway</button><button id="labelsBtn" class="active" aria-pressed="true">Labels</button></div>
+    <div class="control-group"><button id="resetBtn">↺ Reset</button><button id="powerBtn" aria-pressed="false">Eco mode: Off</button></div>
+  </div>
+</section>
+
+<aside class="side">
+  <section class="panel anatomy-panel">
+    <div class="panel-head"><div><div class="panel-kicker">Explore</div><h3>Heart structures</h3></div><span class="subtle">Select to learn</span></div>
+    <div class="parts" id="parts">
+      <button class="active" data-part="overview"><span>Whole heart</span><small>Four-chamber pump</small></button>
+      <button data-part="ra"><span>Right atrium</span><small>Receives body return</small></button>
+      <button data-part="rv"><span>Right ventricle</span><small>Pumps to lungs</small></button>
+      <button data-part="la"><span>Left atrium</span><small>Receives from lungs</small></button>
+      <button data-part="lv"><span>Left ventricle</span><small>Pumps to body</small></button>
+      <button data-part="valves"><span>Four valves</span><small>One-way doors</small></button>
+      <button data-part="vessels"><span>Great vessels</span><small>Aorta · venae cavae</small></button>
+      <button data-part="coronary"><span>Coronary vessels</span><small>Heart's own supply</small></button>
+      <button data-part="septum"><span>Septum & walls</span><small>Muscular partition</small></button>
+      <button data-part="conduction"><span>Conduction system</span><small>Electrical signals</small></button>
+    </div>
+  </section>
+
+  <section class="panel details" aria-live="polite">
+    <div class="panel-kicker">Structure guide</div><h4 id="infoTitle">A muscular double pump</h4>
+    <p id="infoText">The right side sends blood to the lungs; the left side sends oxygen-rich blood around the body. The four chambers work together in one continuous cycle.</p>
+    <div class="detail-tags" id="detailTags"><span class="tag">4 chambers</span><span class="tag">4 valves</span></div>
+    <div class="detail-actions"><button id="focusBtn">Focus structure</button><button id="cutawayHintBtn">View inside</button></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h3>Model layers</h3><span class="subtle">Show / hide</span></div>
+    <div class="system-toggles">
+      <button class="toggle" data-layer="coronary" aria-pressed="true"><i class="toggle-dot"></i>Coronary vessels</button>
+      <button class="toggle" data-layer="conduction" aria-pressed="false"><i class="toggle-dot"></i>Electrical pathway</button>
+      <button class="toggle" data-layer="flow" aria-pressed="true"><i class="toggle-dot"></i>Blood-flow beads</button>
+      <button class="toggle" data-layer="labels" aria-pressed="true"><i class="toggle-dot"></i>Callout labels</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h3>Blood-flow pathway</h3><span class="subtle">One-way circuit</span></div>
+    <div class="flow-list" id="flowList">
+      <div class="flow-step active" data-flow-step="0"><span>Body → right atrium</span><i class="flow-mark"></i></div>
+      <div class="flow-step" data-flow-step="1"><span>Right atrium → right ventricle</span><i class="flow-mark"></i></div>
+      <div class="flow-step" data-flow-step="2"><span>Right ventricle → lungs</span><i class="flow-mark"></i></div>
+      <div class="flow-step" data-flow-step="3"><span>Lungs → left atrium</span><i class="flow-mark"></i></div>
+      <div class="flow-step" data-flow-step="4"><span>Left atrium → left ventricle</span><i class="flow-mark"></i></div>
+      <div class="flow-step" data-flow-step="5"><span>Left ventricle → body</span><i class="flow-mark"></i></div>
+    </div>
+    <div class="flow-footer"><span class="subtle" id="flowCaption">Step 1 of 6 · Venous return</span><button id="nextFlowBtn">Next step →</button></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h3>Quick knowledge check</h3><span class="subtle">1 question</span></div>
+    <p class="quiz-question" id="quizQuestion">Which chamber sends blood to the lungs?</p>
+    <div class="quiz-choices" id="quizChoices"><button data-answer="Left ventricle">Left ventricle</button><button data-answer="Right ventricle">Right ventricle</button><button data-answer="Left atrium">Left atrium</button></div>
+    <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+  </section>
+</aside>
+</div>
+
+<footer class="footer"><span class="footer-note">Educational visualization · Anatomical relationships are simplified for interactive learning; this model is not for diagnosis or treatment.</span><span><kbd>R</kbd> reset view · <kbd>Space</kbd> play / pause flow</span></footer>
+<details class="sources"><summary>Learning references & model notes</summary><div class="source-links">
+<a href="https://my.clevelandclinic.org/health/body/23074-heart-chambers" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Heart chambers</a>
+<a href="https://my.clevelandclinic.org/health/body/21704-heart" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Heart anatomy</a>
+<a href="https://my.clevelandclinic.org/health/diseases/17057-your-heart--blood-vessels" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Great vessels</a>
+<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener noreferrer">NHLBI · Blood flow & valves</a>
+<a href="https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html" target="_blank" rel="noopener noreferrer">SEER · Heart structure</a>
+</div></details>
+</main>
+
 <script type="module">
-const hint=document.querySelector('#hint'),stage=document.querySelector('#stage');
-const data={
-overview:['A muscular double pump','The right side sends blood to the lungs; the left side sends oxygen-rich blood around the body. Four chambers work in a coordinated cycle.','4 chambers · 4 valves'],
-ra:['Right atrium','Receives oxygen-poor blood returning from the body through the superior and inferior vena cava, then passes it through the tricuspid valve.','Systemic venous return'],
-rv:['Right ventricle','Pumps oxygen-poor blood through the pulmonary valve and pulmonary arteries to the lungs for gas exchange.','Pulmonary circulation'],
-la:['Left atrium','Receives oxygen-rich blood from the pulmonary veins and sends it through the mitral valve into the left ventricle.','Pulmonary venous return'],
-lv:['Left ventricle','Its thick muscular wall generates pressure to send oxygen-rich blood through the aortic valve into the aorta and body.','Systemic circulation'],
-vessels:['Great vessels','The venae cavae return blood to the right atrium; pulmonary arteries lead to the lungs; pulmonary veins return to the left atrium; the aorta supplies the body.','Venae cavae · pulmonary vessels · aorta'],
-valves:['One-way valves','Tricuspid, pulmonary, mitral, and aortic valves open and close with pressure changes to keep blood moving forward.','Prevent backflow']};
-let THREE,renderer,scene,camera,root,heartGroup,raf=0,lowPower=false,showLabels=true,flowOn=true,cutaway=false,selected='overview',clock,particles=[],labelSprites=[],baseMeshes=[];
-try{
-const mod=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');THREE=mod;
-scene=new THREE.Scene();scene.background=new THREE.Color('#091421');
-camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.0,8.7);
-renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xb9e3ff,0x261020,2.1));const key=new THREE.DirectionalLight(0xffd7cf,3.2);key.position.set(4,5,6);scene.add(key);const rim=new THREE.DirectionalLight(0x5bb8ff,2.4);rim.position.set(-5,1,-4);scene.add(rim);
-root=new THREE.Group();scene.add(root);heartGroup=new THREE.Group();root.add(heartGroup);
-const mat=(color,rough=.42,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const red=mat('#bd3e55'),redLight=mat('#e36a75'),blue=mat('#3b83bd'),blueLight=mat('#64b4e5'),muscle=mat('#8f334b'),gold=mat('#d9b76c'),dark=mat('#351c2c');
-function ell(parent,position,scale,material,segments=24){const m=new THREE.Mesh(new THREE.SphereGeometry(1,segments,Math.max(12,segments>>1)),material);m.position.set(...position);m.scale.set(...scale);parent.add(m);baseMeshes.push(m);return m}
-function tube(parent,points,radius,material,segments=36){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,8,false),material);parent.add(mesh);baseMeshes.push(mesh);return mesh}
-function chamber(pos,scale,material,part){const m=ell(heartGroup,pos,scale,material,32);m.userData.part=part;return m}
-chamber([-.73,.68,.05],[.62,.7,.48],blue,'ra');chamber([-.55,-.35,.12],[.63,.95,.55],blueLight,'rv');
-chamber([.58,.7,.0],[.62,.66,.48],red,'la');chamber([.48,-.42,.05],[.73,1.12,.61],redLight,'lv');
-// subtle surface muscle and septum
-ell(heartGroup,[0,-.15,.12],[.22,.95,.46],muscle,28);
-tube(heartGroup,[[-.85,1.0,.0],[-1.02,1.55,.0],[-1.05,2.1,.0]],.18,blueLight);
-tube(heartGroup,[[-.65,-.7,.0],[-.9,-1.1,.0],[-.9,-1.55,.0]],.17,blue);
-tube(heartGroup,[[.6,1.0,0],[.65,1.55,0],[.55,2.0,0]],.17,redLight);
-tube(heartGroup,[[.65,-.45,0],[.8,.0,0],[1.0,.55,0],[1.25,1.15,0],[1.25,1.85,0]],.22,red);
-tube(heartGroup,[[.65,-.45,-.08],[1.15,-.8,-.08],[1.65,-.85,-.08],[1.8,-.35,-.08]],.16,redLight);
-tube(heartGroup,[[-.5,.55,-.12],[-1.0,.1,-.12],[-1.35,-.1,-.12],[-1.5,.35,-.12]],.13,blueLight);
-tube(heartGroup,[[.5,.65,-.12],[.95,.2,-.12],[1.25,.0,-.12]],.12,redLight);
-// valve rings
-for(const [x,y,c] of [[-.48,.18,'#67b8df'],[.48,.18,'#ef8a93'],[-.15,-.1,'#79c8e9'],[.15,-.1,'#f3a0a4']]){const tor=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,24),mat(c));tor.position.set(x,y,.45);heartGroup.add(tor);baseMeshes.push(tor)}
-// animated flow beads on conceptual pathways
-const paths=[[[ -.85,-1.5,.1],[-.9,-.8,.25],[-.65,.1,.35],[-.7,.8,.3],[-1.1,1.4,.1]], [[-.7,.8,.3],[-.3,.2,.4],[.1,-.2,.4],[.55,.6,.3],[.6,1.1,.2]], [[.6,1.1,.2],[.9,.6,.2],[1.1,.1,.25],[.7,-.5,.35],[.5,-1.4,.2]]];
-for(let p=0;p<paths.length;p++){const curve=new THREE.CatmullRomCurve3(paths[p].map(v=>new THREE.Vector3(...v)));for(let i=0;i<7;i++){const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),p===1?redLight:(p===0?blueLight:red));heartGroup.add(bead);particles.push({mesh:bead,curve,t:(i/7),speed:.08+p*.015})}}
-const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),new THREE.MeshBasicMaterial({color:0x102538,transparent:true,opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;scene.add(floor);
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(lowPower?Math.min(devicePixelRatio||1,1):Math.min(devicePixelRatio||1,1.5))}
-new ResizeObserver(resize).observe(stage);
-let dragging=false,lastX=0,lastY=0,rotX=0,rotY=0,zoom=1;
-renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.008;rotX+=(e.clientY-lastY)*.006;rotX=Math.max(-.8,Math.min(.8,rotX));lastX=e.clientX;lastY=e.clientY});
-renderer.domElement.addEventListener('pointerup',()=>dragging=false);renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
-renderer.domElement.addEventListener('wheel',e=>{zoom=Math.max(.68,Math.min(1.5,zoom+e.deltaY*.0008));e.preventDefault()},{passive:false});
-function animate(){raf=requestAnimationFrame(animate);const t=performance.now()*.001;heartGroup.rotation.y=rotY+Math.sin(t*.35)*.06;heartGroup.rotation.x=rotX;heartGroup.scale.setScalar(zoom);heartGroup.scale.y*=1+(Math.sin(t*2.2)*.012);if(flowOn)for(const p of particles){p.t=(p.t+p.speed*(lowPower?.45:1)*.008)%1;p.mesh.position.copy(p.curve.getPoint(p.t));p.mesh.visible=true}else particles.forEach(p=>p.mesh.visible=false);renderer.render(scene,camera)}
-animate();hint.remove();document.querySelector('#renderStatus').textContent='WebGL · ready';
-}catch(e){hint.textContent='3D view could not start. Try a browser with WebGL enabled.';document.querySelector('#renderStatus').textContent='3D unavailable';console.error(e)}
-function updateInfo(part){selected=part;const d=data[part];document.querySelector('#infoTitle').textContent=d[0];document.querySelector('#infoText').textContent=d[1];document.querySelector('#infoTag').textContent=d[2];document.querySelector('#viewHeading').textContent=d[0];document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('active',b.dataset.part===part));if(heartGroup){heartGroup.children.forEach(m=>{if(m.userData.part)m.material.emissive=new THREE.Color(m.userData.part===part?'#35101c':'#000000');});}}
-document.querySelector('#parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(b)updateInfo(b.dataset.part)});
-document.querySelector('#flowBtn').onclick=e=>{flowOn=!flowOn;e.currentTarget.classList.toggle('active',flowOn);e.currentTarget.textContent=flowOn?'▶ Blood flow':'Ⅱ Blood flow'};
-document.querySelector('#cutBtn').onclick=e=>{cutaway=!cutaway;e.currentTarget.classList.toggle('active',cutaway);if(heartGroup)heartGroup.children.forEach(m=>{if(m.material&&m.material.transparent===false&&m.geometry.type==='SphereGeometry'&&m.scale.x>.4){m.material.transparent=cutaway;m.material.opacity=cutaway?.42:1}})};
-document.querySelector('#labelsBtn').onclick=e=>{showLabels=!showLabels;e.currentTarget.classList.toggle('active',showLabels);document.querySelector('.legend').style.display=showLabels?'grid':'none'};
-document.querySelector('#resetBtn').onclick=()=>{rotX=rotY=0;zoom=1;updateInfo('overview')};
-document.querySelector('#powerBtn').onclick=e=>{lowPower=!lowPower;e.currentTarget.textContent='Low power: '+(lowPower?'On':'Off');if(renderer){renderer.setPixelRatio(lowPower?1:Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight)}};
-document.querySelector('#quizChoices').onclick=e=>{const b=e.target.closest('[data-answer]');if(!b)return;const ok=b.dataset.answer==='Right ventricle';document.querySelector('#quizFeedback').textContent=ok?'Correct — the right ventricle pumps blood toward the lungs.':'Try again: the right side sends blood to the lungs.'};
-</script></body></html>
+const stage=document.querySelector('#stage');
+const hint=document.querySelector('#hint');
+const info={
+ overview:{title:'A muscular double pump',text:'The right side receives oxygen-poor blood from the body and sends it to the lungs. The left side receives oxygen-rich blood from the lungs and pumps it around the body. Four chambers and four valves keep the circuit moving in one direction.',tags:['4 chambers','4 valves','Pulmonary + systemic circuits']},
+ ra:{title:'Right atrium',text:'The right atrium receives oxygen-poor blood returning from the body through the superior and inferior vena cava. Blood then passes through the tricuspid valve into the right ventricle.',tags:['Upper chamber','Receives venous return','Tricuspid valve']},
+ rv:{title:'Right ventricle',text:'The right ventricle pumps oxygen-poor blood through the pulmonary valve and pulmonary trunk toward the lungs, where gas exchange takes place. Its wall is thinner than the left ventricle wall.',tags:['Lower chamber','Pulmonary circuit','Pulmonary valve']},
+ la:{title:'Left atrium',text:'The left atrium receives oxygen-rich blood from the lungs through the pulmonary veins. It passes blood through the mitral valve into the left ventricle.',tags:['Upper chamber','Pulmonary veins','Mitral valve']},
+ lv:{title:'Left ventricle',text:'The left ventricle has the thickest muscular wall. It generates the pressure needed to send oxygen-rich blood through the aortic valve into the aorta and the systemic circulation.',tags:['Lower chamber','Thick myocardium','Aortic valve']},
+ valves:{title:'The four heart valves',text:'The tricuspid and mitral valves separate atria from ventricles. The pulmonary and aortic valves sit at the exits of the ventricles. They open and close with pressure changes to limit backward flow.',tags:['Tricuspid','Pulmonary','Mitral · Aortic']},
+ vessels:{title:'The great vessels',text:'The superior and inferior vena cava bring blood from the body to the right atrium. The pulmonary trunk carries blood toward the lungs, pulmonary veins return it to the left atrium, and the aorta carries it to the body.',tags:['Venae cavae','Pulmonary vessels','Aorta']},
+ coronary:{title:'Coronary circulation',text:'The coronary arteries branch from the base of the aorta and deliver oxygen-rich blood to the heart muscle itself. Cardiac veins collect blood from the myocardium and return it toward the right atrium through the coronary sinus.',tags:['Right coronary artery','Left coronary artery','Cardiac veins']},
+ septum:{title:'Septum & heart wall',text:'The septum is the muscular wall separating the right and left sides. The heart wall has an inner endocardium, a thick muscular myocardium, and an outer epicardium. The myocardium supplies the force for pumping.',tags:['Interatrial septum','Interventricular septum','Myocardium']},
+ conduction:{title:'Electrical conduction system',text:'A normal heartbeat is coordinated by electrical signals. The sinoatrial (SA) node starts the impulse, the atrioventricular (AV) node briefly delays it, and the bundle of His, bundle branches and Purkinje fibres distribute it through the ventricles.',tags:['SA node','AV node','His–Purkinje system']}
+};
+const flowNames=['Venous return','Atrioventricular passage','Pulmonary outflow','Pulmonary venous return','Left AV passage','Systemic outflow'];
+let THREE=null,renderer=null,scene=null,camera=null,heart=null,bodyGroup=null,insideGroup=null,coronaryGroup=null,conductionGroup=null,flowGroup=null;
+let particles=[],labelPoints=[],labelEls=[],partMeshes=[],flowIndex=0,flowOn=true,showLabels=true,cutaway=false,eco=false,selectedPart='overview',rotX=-.08,rotY=-.16,zoom=1,drag=null,lastFrame=0,elapsed=0,frame=0,animationId=0;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(max-width: 700px)').matches;
+function setStatus(t){document.querySelector('#runtimeStatus').textContent=t;document.querySelector('#renderStatus').textContent=t}
+function selectPart(part){
+ const d=info[part]||info.overview;selectedPart=part;
+ document.querySelector('#infoTitle').textContent=d.title;document.querySelector('#infoText').textContent=d.text;
+ const tags=document.querySelector('#detailTags');tags.replaceChildren(...d.tags.map(s=>{const el=document.createElement('span');el.className='tag';el.textContent=s;return el}));
+ document.querySelector('#viewHeading').textContent=d.title;
+ document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('active',b.dataset.part===part));
+ document.querySelectorAll('.model-label').forEach(b=>b.classList.toggle('selected',b.dataset.part===part));
+ if(heart){for(const m of partMeshes){const active=m.userData.part===part||part==='overview';if(m.material&&m.material.emissive){m.material.emissive.set(active?'#351019':'#000000');m.material.emissiveIntensity=active?.65:0}}}
+}
+function setButton(id,on,text){const b=document.getElementById(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));if(text)b.textContent=text}
+function setFlowStep(n){flowIndex=(n+6)%6;document.querySelectorAll('[data-flow-step]').forEach((el,i)=>el.classList.toggle('active',i===flowIndex));document.querySelector('#flowCaption').textContent='Step '+(flowIndex+1)+' of 6 · '+flowNames[flowIndex]}
+document.querySelector('#parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(b)selectPart(b.dataset.part)});
+document.querySelector('#flowBtn').addEventListener('click',()=>{flowOn=!flowOn;setButton('flowBtn',flowOn,flowOn?'▶ Flow':'Ⅱ Paused');toggleLayer('flow',flowOn)});
+document.querySelector('#cutBtn').addEventListener('click',()=>setCutaway(!cutaway));
+document.querySelector('#labelsBtn').addEventListener('click',()=>setLabels(!showLabels));
+document.querySelector('#resetBtn').addEventListener('click',resetView);
+document.querySelector('#powerBtn').addEventListener('click',()=>setEco(!eco));
+document.querySelector('#nextFlowBtn').addEventListener('click',()=>setFlowStep(flowIndex+1));
+document.querySelector('#focusBtn').addEventListener('click',()=>{if(!heart)return;const target=partMeshes.find(m=>m.userData.part===selectedPart);if(target){const p=new THREE.Vector3();target.getWorldPosition(p);camera.lookAt(p);}});
+document.querySelector('#cutawayHintBtn').addEventListener('click',()=>setCutaway(!cutaway));
+document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.layer;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));toggleLayer(key,on);if(key==='labels')setLabels(on);if(key==='flow'){flowOn=on;setButton('flowBtn',on,on?'▶ Flow':'Ⅱ Paused')}}));
+document.querySelector('#quizChoices').addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const ok=b.dataset.answer==='Right ventricle';document.querySelector('#quizFeedback').textContent=ok?'Correct — the right ventricle pumps blood toward the lungs.':'Not quite. Follow the blue pathway from the right side to the pulmonary trunk.';document.querySelector('#quizFeedback').style.color=ok?'#91e6bd':'#f5c879'});
+function setCutaway(v){cutaway=v;setButton('cutBtn',v);if(insideGroup)insideGroup.visible=v;if(bodyGroup)bodyGroup.visible=!v;document.querySelector('#cutawayHintBtn').textContent=v?'Show outer view':'View inside'}
+function setLabels(v){showLabels=v;setButton('labelsBtn',v);document.querySelector('#legend').style.display=v?'grid':'none';document.querySelector('#modelLabels').classList.toggle('label-hidden',!v);const b=document.querySelector('[data-layer="labels"]');if(b)b.setAttribute('aria-pressed',String(v))}
+function toggleLayer(k,v){if(k==='coronary'&&coronaryGroup)coronaryGroup.visible=v;if(k==='conduction'&&conductionGroup)conductionGroup.visible=v;if(k==='flow'&&flowGroup)flowGroup.visible=v}
+function setEco(v){eco=v;setButton('powerBtn',v,'Eco mode: '+(v?'On':'Off'));if(renderer){renderer.setPixelRatio(v?Math.min(devicePixelRatio||1,1):Math.min(devicePixelRatio||1,1.25));renderer.setSize(stage.clientWidth,stage.clientHeight,false)}}
+function resetView(){rotX=-.08;rotY=-.16;zoom=1;selectPart('overview');if(camera){camera.position.set(0,.25,7.4);camera.lookAt(0,0,0)}}
+window.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,button,a,select'))return;if(e.key.toLowerCase()==='r')resetView();if(e.code==='Space'){e.preventDefault();flowOn=!flowOn;setButton('flowBtn',flowOn,flowOn?'▶ Flow':'Ⅱ Paused');toggleLayer('flow',flowOn)}});
+function mat(color,rough=.62,metal=0,emissive='#000000'){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,emissive,emissiveIntensity:.0})}
+function group(parent,name){const g=new THREE.Group();g.name=name;parent.add(g);return g}
+function sphere(parent,pos,scale,material,part,segments=28){const m=new THREE.Mesh(new THREE.SphereGeometry(1,segments,Math.max(12,Math.floor(segments*.65))),material);m.position.set(...pos);m.scale.set(...scale);parent.add(m);if(part){m.userData.part=part;partMeshes.push(m)}return m}
+function tube(parent,points,radius,material,part,segments=32){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,7,false),material);parent.add(mesh);if(part){mesh.userData.part=part;partMeshes.push(mesh)}return {mesh,curve}}
+function ring(parent,pos,r,material,part){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.045,8,24),material);m.position.set(...pos);parent.add(m);if(part){m.userData.part=part;partMeshes.push(m)}return m}
+function addLeaflet(parent,center,angle,material,part){const verts=[new THREE.Vector3(center[0],center[1],center[2]),new THREE.Vector3(center[0]+Math.cos(angle)*.23,center[1]+Math.sin(angle)*.23,center[2]+.01),new THREE.Vector3(center[0]+Math.cos(angle+.9)*.2,center[1]+Math.sin(angle+.9)*.2,center[2]+.02)];const geo=new THREE.BufferGeometry().setFromPoints(verts);geo.setIndex([0,1,2]);geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:material.color,side:THREE.DoubleSide,roughness:.55}));parent.add(m);if(part){m.userData.part=part;partMeshes.push(m)}}
+function createLabel(text,pos,part){const el=document.createElement('button');el.className='model-label';el.textContent=text;el.type='button';el.dataset.part=part;el.setAttribute('aria-label','Select '+text);el.addEventListener('click',()=>selectPart(part));document.querySelector('#modelLabels').appendChild(el);labelEls.push(el);labelPoints.push({point:new THREE.Vector3(...pos),el,part})}
+function addParticle(curve,color,speed,offset){const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color}));flowGroup.add(bead);particles.push({mesh:bead,curve,t:offset,speed});}
+function createHeart(){
+ scene=new THREE.Scene();scene.background=new THREE.Color('#0b1b2a');
+ camera=new THREE.PerspectiveCamera(36,1,.1,80);camera.position.set(0,.25,7.4);
+ const hemi=new THREE.HemisphereLight(0xc9e9ff,0x311a2a,2.15);scene.add(hemi);
+ const key=new THREE.DirectionalLight(0xffd9cd,2.6);key.position.set(4,5,7);scene.add(key);
+ const fill=new THREE.DirectionalLight(0x78c8ef,1.7);fill.position.set(-5,1,-4);scene.add(fill);
+ const rim=new THREE.PointLight(0x4a98bd,1.0,12);rim.position.set(0,2,-3);scene.add(rim);
+ heart=new THREE.Group();scene.add(heart);heart.rotation.z=-.08;
+ bodyGroup=group(heart,'external anatomy');insideGroup=group(heart,'internal anatomy');coronaryGroup=group(heart,'coronary circulation');conductionGroup=group(heart,'electrical conduction');flowGroup=group(heart,'blood flow');
+ const muscle=mat('#98505b'),muscleLight=mat('#bd6870'),innerBlue=mat('#143e59'),innerRed=mat('#622b3c'),blue=mat('#397fb3'),blueLite=mat('#62b5df'),red=mat('#b94555'),redLite=mat('#ed7f83'),wall=mat('#d58b83'),valve=mat('#e6c68e'),dark=mat('#291c2b'),gold=mat('#f0c86f',.42,.1,'#ad6c1d');
+ // External myocardial silhouette behind the chamber forms.
+ const outer=sphere(bodyGroup,[0,-.06,-.22],[1.42,1.82,.63],muscle,'septum',40);outer.material.side=THREE.DoubleSide;
+ // Upper and lower chamber wall masses, right heart is on viewer's left in the anterior view.
+ sphere(bodyGroup,[-.63,.75,.05],[.67,.72,.53],blue,'ra',32);
+ sphere(bodyGroup,[-.57,-.43,.15],[.68,1.02,.62],blueLite,'rv',36);
+ sphere(bodyGroup,[.61,.77,-.02],[.65,.7,.52],red,'la',32);
+ sphere(bodyGroup,[.52,-.45,.12],[.77,1.16,.68],redLite,'lv',36);
+ // Thin chamber highlight rims and inner cavity impressions.
+ sphere(bodyGroup,[-.63,.74,.49],[.43,.45,.115],innerBlue,'ra',28);
+ sphere(bodyGroup,[-.57,-.45,.66],[.43,.72,.105],innerBlue,'rv',30);
+ sphere(bodyGroup,[.61,.76,.45],[.42,.43,.11],innerRed,'la',28);
+ sphere(bodyGroup,[.52,-.46,.68],[.50,.84,.11],innerRed,'lv',30);
+ // Epicardial groove hints and interventricular septum.
+ tube(bodyGroup,[[-.12,1.22,.45],[-.06,.52,.78],[.02,-.22,.88],[.07,-1.26,.5]],.085,wall,'septum',30);
+ tube(bodyGroup,[[-1.08,.05,.27],[-.9,-.25,.57],[-.55,-.58,.69],[-.24,-.95,.52]],.026,muscleLight,'septum');
+ // Great vessels.
+ tube(bodyGroup,[[-.72,1.02,.0],[-.78,1.75,.0],[-.78,2.3,0]],.23,blue,'vessels',32); // SVC
+ tube(bodyGroup,[[-.66,-1.16,-.06],[-.73,-1.72,-.06],[-.73,-2.18,-.06]],.22,blue,'vessels',28); // IVC
+ tube(bodyGroup,[[.42,.22,-.05],[.48,.9,-.04],[.45,1.52,-.02],[.56,2.02,-.02],[1.12,2.18,-.03],[1.42,1.85,-.02],[1.38,1.42,-.02]],.27,red,'vessels',44); // aorta arch
+ tube(bodyGroup,[[.5,1.96,-.04],[.48,2.43,-.04],[.42,2.78,-.04]],.095,redLite,'vessels',24);
+ tube(bodyGroup,[[.83,2.1,-.04],[.92,2.52,-.04],[1.02,2.78,-.04]],.09,redLite,'vessels',24);
+ tube(bodyGroup,[[1.16,2.08,-.04],[1.36,2.4,-.04],[1.55,2.62,-.04]],.085,redLite,'vessels',24);
+ tube(bodyGroup,[[-.42,-.08,.02],[-.36,.68,.02],[-.38,1.25,.02],[-.65,1.53,.02]],.22,blueLite,'vessels',36); // pulmonary trunk
+ tube(bodyGroup,[[-.42,1.21,.02],[-1.02,1.35,-.02],[-1.45,1.24,-.04]],.16,blueLite,'vessels',30);
+ tube(bodyGroup,[[-.37,1.22,.02],[.23,1.42,-.02],[.78,1.33,-.04]],.15,blueLite,'vessels',30);
+ // Pulmonary veins (back-to-front connections are schematic).
+ for(const s of [-1,1])for(const y of [.62,.94])tube(bodyGroup,[[s*1.48,y-.2,-.36],[s*1.18,y-.05,-.15],[s*.92,y,.05],[s*.55,y,.08]],.105,redLite,'vessels',20);
+ // Atrial auricles.
+ sphere(bodyGroup,[-1.03,.92,.26],[.28,.34,.28],blue,'ra',22);
+ sphere(bodyGroup,[1.02,.96,.2],[.28,.34,.27],red,'la',22);
+ // Inner structures: septum, valve annuli, leaflets, papillary muscles and chordae.
+ const sept=sphere(insideGroup,[0,-.12,.14],[.15,1.38,.23],wall,'septum',24);
+ sept.rotation.z=-.05;
+ const valves=[{p:[-.29,.13,.79],r:.24},{p:[-.38,.78,.45],r:.2},{p:[.34,.12,.79],r:.25},{p:[.36,.76,.48],r:.2}];
+ valves.forEach((v,i)=>{ring(insideGroup,v.p,v.r,valve,'valves');for(let k=0;k<3;k++)addLeaflet(insideGroup,v.p,k*Math.PI*2/3,wall,'valves')});
+ sphere(insideGroup,[-.53,-.74,.53],[.13,.23,.16],muscleLight,'rv',18);
+ sphere(insideGroup,[-.17,-.72,.53],[.13,.25,.16],muscleLight,'rv',18);
+ sphere(insideGroup,[.34,-.76,.57],[.14,.27,.17],muscleLight,'lv',18);
+ sphere(insideGroup,[.72,-.72,.56],[.14,.24,.16],muscleLight,'lv',18);
+ for(const [a,b] of [[[-.43,-.4,.73],[-.53,-.7,.64]],[[-.34,-.38,.73],[-.17,-.68,.64]],[[.2,-.4,.76],[.34,-.7,.69]],[[.45,-.4,.76],[.72,-.66,.67]]])tube(insideGroup,[a,[(a[0]+b[0])*.5,(a[1]+b[1])*.5,(a[2]+b[2])*.5+.04],b],.012,valve,'valves',14);
+ // Muscular trabeculae: small ridges on ventricular inner surfaces.
+ for(let i=0;i<5;i++){const y=-.35-i*.19;tube(insideGroup,[[-.86,y,.72],[-.62,y+.08,.78],[-.38,y-.02,.72]],.018,wall,'rv',12);tube(insideGroup,[[.22,y,.75],[.52,y+.07,.82],[.82,y-.02,.7]],.018,wall,'lv',12)}
+ // Coronary arteries and veins laid over the anterior myocardial surface.
+ tube(coronaryGroup,[[.02,.64,.78],[.23,.48,.86],[.4,.26,.84],[.55,-.1,.79],[.74,-.48,.68],[.94,-.86,.48]],.043,red,'coronary',32);
+ tube(coronaryGroup,[[.12,.52,.86],[-.05,.22,.88],[-.1,-.22,.86],[-.08,-.72,.72],[-.12,-1.2,.48]],.052,redLite,'coronary',34); // LAD
+ tube(coronaryGroup,[[.08,.52,.86],[.52,.66,.72],[.95,.63,.53],[1.13,.32,.35]],.047,red,'coronary',28); // circumflex
+ tube(coronaryGroup,[[.02,.62,.84],[-.36,.56,.82],[-.78,.36,.67],[-1.0,.02,.5],[-.93,-.35,.42]],.047,red,'coronary',30); // RCA
+ for(let i=0;i<4;i++){const x=-.03+i*.06;const y=-.05-i*.22;tube(coronaryGroup,[[x,y,.86],[x-.22,y-.12,.82],[x-.33,y-.34,.74]],.018,redLite,'coronary',12)}
+ tube(coronaryGroup,[[-.15,-.15,.85],[-.37,-.5,.71],[-.55,-.84,.53]],.026,blueLite,'coronary',22);
+ tube(coronaryGroup,[[.32,-.15,.81],[.54,-.44,.68],[.77,-.72,.52]],.024,blueLite,'coronary',22);
+ // Electrical conduction pathway.
+ sphere(conductionGroup,[-.83,1.04,.56],[.075,.075,.075],gold,'conduction',12); // SA node
+ sphere(conductionGroup,[-.35,.23,.78],[.07,.07,.07],gold,'conduction',12); // AV node
+ tube(conductionGroup,[[-.83,1.04,.56],[-.63,.71,.67],[-.35,.23,.78],[-.08,-.08,.78],[0,-.35,.7]],.025,gold,'conduction',24);
+ tube(conductionGroup,[[0,-.35,.7],[-.3,-.72,.65],[-.48,-1.04,.48]],.02,gold,'conduction',18);
+ tube(conductionGroup,[[0,-.35,.7],[.25,-.7,.67],[.51,-1.05,.48]],.02,gold,'conduction',18);
+ for(let i=0;i<4;i++){const y=-.75-i*.13;tube(conductionGroup,[[-.48,y,.52],[-.6,y-.08,.48],[-.72,y-.13,.4]],.012,gold,'conduction',10);tube(conductionGroup,[[.51,y,.52],[.63,y-.08,.48],[.76,y-.13,.4]],.012,gold,'conduction',10)}
+ // Animated blood-flow paths and particles.
+ const paths=[
+  {c:0x62b9f1,s:.12,p:[[-.73,-2.05,.03],[-.7,-1.4,.22],[-.65,-.55,.56],[-.65,.35,.62],[-.75,.86,.38]]},
+  {c:0x62b9f1,s:.12,p:[[-.72,.85,.55],[-.46,.55,.74],[-.28,.13,.8],[-.48,-.2,.8],[-.57,-.48,.75]]},
+  {c:0x62b9f1,s:.14,p:[[-.57,-.48,.72],[-.47,-.03,.55],[-.39,.5,.36],[-.38,1.0,.2],[-.65,1.4,.08],[ -.95,1.55,-.04]]},
+  {c:0xff7584,s:.14,p:[[1.45,.8,-.35],[1.05,.8,-.12],[.78,.8,.05],[.6,.78,.38]]},
+  {c:0xff7584,s:.12,p:[[.6,.78,.48],[.45,.52,.72],[.34,.13,.78],[.5,-.2,.78],[.52,-.5,.75]]},
+  {c:0xff7584,s:.15,p:[[.52,-.5,.72],[.5,-.02,.44],[.48,.52,.2],[.53,1.0,.08],[1.2,1.8,-.03],[1.5,2.0,-.03]]}
+ ];
+ paths.forEach((p,idx)=>{const c=new THREE.CatmullRomCurve3(p.p.map(v=>new THREE.Vector3(...v)));for(let k=0;k<4;k++)addParticle(c,p.c,p.s,(k/4+idx*.07)%1)});
+ // Soft ground plane as a faint reference disc.
+ const halo=new THREE.Mesh(new THREE.CircleGeometry(2.3,40),new THREE.MeshBasicMaterial({color:0x17364b,transparent:true,opacity:.23}));halo.rotation.x=-Math.PI/2;halo.position.set(0,-2.23,-.5);scene.add(halo);
+ // Anatomical callouts. Points are in local heart coordinates and track rotation.
+ const labs=[
+  ['Aorta',[1.25,2.12,0],'vessels'],['SVC',[-.78,2.08,0],'vessels'],['Pulmonary trunk',[-.55,1.35,.1],'vessels'],
+  ['Right atrium',[-.8,.8,.58],'ra'],['Right ventricle',[-.62,-.62,.72],'rv'],
+  ['Left atrium',[.76,.8,.47],'la'],['Left ventricle',[.62,-.7,.75],'lv'],
+  ['IVC',[-.72,-1.9,0],'vessels'],['Valves',[.05,.18,.95],'valves'],
+  ['Coronary artery',[.1,-.28,.92],'coronary'],['Septum',[0,-.25,.56],'septum']
+ ];
+ labs.forEach(x=>createLabel(x[0],x[1],x[2]));
+ insideGroup.visible=false;conductionGroup.visible=false;
+ selectPart('overview');
+}
+function resize(){
+ if(!renderer||!camera)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
+ camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+ renderer.setPixelRatio(eco?Math.min(devicePixelRatio||1,1):Math.min(devicePixelRatio||1,1.25));
+}
+function projectLabels(){
+ if(!camera||!heart)return;const width=stage.clientWidth,height=stage.clientHeight;
+ for(const item of labelPoints){const v=item.point.clone();heart.localToWorld(v);v.project(camera);const visible=v.z<1&&v.z>-1&&Math.abs(v.x)<1.12&&Math.abs(v.y)<1.1;item.el.style.display=visible?'block':'none';if(visible){item.el.style.left=((v.x*.5+.5)*width)+'px';item.el.style.top=((-v.y*.5+.5)*height)+'px'}}
+}
+function renderLoop(now){
+ animationId=requestAnimationFrame(renderLoop);if(document.hidden)return;
+ if(eco&&now-lastFrame<32)return;if(now-lastFrame<12)return;const dt=Math.min(.06,(now-lastFrame)/1000||.016);lastFrame=now;elapsed+=dt;frame++;
+ if(heart){heart.rotation.y=rotY;heart.rotation.x=rotX;heart.rotation.z=-.08;const beat=reducedMotion?1:1+Math.sin(elapsed*5.2)*.008;heart.scale.set(zoom*beat,zoom*beat,zoom*beat)}
+ if(flowOn&&flowGroup){for(const p of particles){p.t=(p.t+dt*p.speed)%1;p.mesh.position.copy(p.curve.getPoint(p.t))}if(!reducedMotion){const next=Math.floor(elapsed/2.4)%6;if(next!==flowIndex)setFlowStep(next)}}
+ renderer.render(scene,camera);if(frame%2===0)projectLabels();
+}
+function startControls(){
+ const canvas=renderer.domElement;const pointers=new Map();let initialPinch=0,initialZoom=zoom;
+ canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(pointers.size===1)drag={x:e.clientX,y:e.clientY};if(pointers.size===2){const a=[...pointers.values()];initialPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);initialZoom=zoom;drag=null}});
+ canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const prev=pointers.get(e.pointerId);const dx=e.clientX-prev.x,dy=e.clientY-prev.y;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const a=[...pointers.values()];const dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(initialPinch>0)zoom=Math.max(.72,Math.min(1.4,initialZoom*dist/initialPinch));return}if(drag){rotY+=dx*.007;rotX=Math.max(-.72,Math.min(.72,rotX+dy*.006))}});
+ const end=e=>{pointers.delete(e.pointerId);if(pointers.size<2)initialPinch=0;drag=pointers.size===1?[...pointers.values()][0]:null};
+ canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
+ canvas.addEventListener('wheel',e=>{zoom=Math.max(.72,Math.min(1.4,zoom+e.deltaY*.00065));e.preventDefault()},{passive:false});
+ canvas.setAttribute('tabindex','0');canvas.setAttribute('aria-label','3D heart model. Drag to rotate, pinch or scroll to zoom.');
+}
+async function boot(){
+ try{
+  const THREE_NS=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');THREE=THREE_NS;
+  renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:false,powerPreference:'low-power',stencil:false,depth:true});
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.domElement.style.position='absolute';renderer.domElement.style.inset='0';stage.prepend(renderer.domElement);
+  createHeart();startControls();resize();new ResizeObserver(resize).observe(stage);
+  document.querySelector('#fallback').remove();hint.remove();setStatus('3D model ready');
+  if(!reducedMotion)animationId=requestAnimationFrame(renderLoop);else{renderer.render(scene,camera);projectLabels();setStatus('3D model ready · static motion')}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animationId)}else if(!reducedMotion){lastFrame=performance.now();animationId=requestAnimationFrame(renderLoop)}});
+ }catch(err){console.error(err);setStatus('3D offline · illustration shown');hint.textContent='The interactive 3D library did not load. The illustrated heart remains visible; check your connection and refresh to try again.';hint.style.pointerEvents='none'}
+}
+boot();
+</script>
+</body>
+</html>
