@@ -35,7 +35,8 @@
 .body-context p { margin: .25rem 0 .7rem; }
 .body-context p:last-child { margin-bottom: 0; }
 
-.body-schematic [role="button"] { cursor: pointer; pointer-events: all; }
-.body-schematic [role="button"]:focus-visible { outline: none; stroke: #8de0ff; stroke-width: 3; stroke-dasharray: 4 3; }
+.body-schematic [role="button"] { cursor: pointer; pointer-events: all; transition: fill .15s ease, stroke .15s ease; }
+.body-schematic [role="button"]:hover { fill: rgba(141, 224, 255, .12); stroke: rgba(141, 224, 255, .65); stroke-width: 2; }
+.body-schematic [role="button"]:focus-visible { outline: none; fill: rgba(141, 224, 255, .16); stroke: #8de0ff; stroke-width: 3; stroke-dasharray: 4 3; }
 
 .body-region-help { width: min(100%, 42rem); margin: 0; color: #aebdca; font-size: .75rem; line-height: 1.5; text-align: center; }
