@@ -6,6 +6,7 @@ import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCata
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
 const MODEL_URL = "/models/heart-detailed.glb";
+const DRACO_PATH = "/draco/";
 const STRUCTURES = Object.values(ANATOMY_CATALOG);
 
 const SYSTEMS: { id: SystemId; label: string; caption: string }[] = [
@@ -47,7 +48,7 @@ function HeartModel({
   hidden: Set<StructureId>;
   onSelect: (id: StructureId) => void;
 }): JSX.Element {
-  const gltf = useGLTF(MODEL_URL);
+  const gltf = useGLTF(MODEL_URL, DRACO_PATH);
   const { invalidate } = useThree();
 
   const model = useMemo(() => {
