@@ -191,8 +191,13 @@ function useReducedMotion(): boolean {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(media.matches);
     update();
-    media.addEventListener?.("change", update);
-    return () => media.removeEventListener?.("change", update);
+    // Safari versions before addEventListener support use addListener instead.
+    if (typeof media.addEventListener === "function") media.addEventListener("change", update);
+    else media.addListener(update);
+    return () => {
+      if (typeof media.removeEventListener === "function") media.removeEventListener("change", update);
+      else media.removeListener(update);
+    };
   }, []);
   return reduced;
 }
@@ -258,8 +263,13 @@ export default function App(): JSX.Element {
     };
 
     updateGraphicsTier();
-    compactScreen.addEventListener("change", updateGraphicsTier);
-    return () => compactScreen.removeEventListener("change", updateGraphicsTier);
+    // Retain viewport-tier updates on older Safari releases as well.
+    if (typeof compactScreen.addEventListener === "function") compactScreen.addEventListener("change", updateGraphicsTier);
+    else compactScreen.addListener(updateGraphicsTier);
+    return () => {
+      if (typeof compactScreen.removeEventListener === "function") compactScreen.removeEventListener("change", updateGraphicsTier);
+      else compactScreen.removeListener(updateGraphicsTier);
+    };
   }, []);
   const [system, setSystem] = useState<SystemId>("chambers");
   const [selectedId, setSelectedId] = useState<StructureId | null>("right-atrium");
