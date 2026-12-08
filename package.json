@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "verify:model": "node scripts/verify-heart-model.mjs"
+    "verify:model": "node scripts/verify-heart-model.mjs",
+    "verify:body-assets": "node scripts/verify-body-assets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",
