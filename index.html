@@ -253,7 +253,7 @@ body{background:radial-gradient(ellipse at 53% -12%,#1b4055 0%,#0a1522 42%,#050b
 <a href="https://my.clevelandclinic.org/health/body/21704-heart" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Heart anatomy</a>
 <a href="https://my.clevelandclinic.org/health/diseases/17057-your-heart--blood-vessels" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Great vessels</a>
 <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener noreferrer">NHLBI · Blood flow & valves</a>
-<a href="https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html" target="_blank" rel="noopener noreferrer">SEER · Heart structure</a>\n<a href="https://github.com/organui/heart-3d/blob/main/public/models/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">BodyParts3D · CC BY 4.0 model attribution</a>
+<a href="https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html" target="_blank" rel="noopener noreferrer">SEER · Heart structure</a>\n<a href="https://github.com/organui/heart-3d/blob/c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">BodyParts3D · CC BY 4.0 model attribution</a>
 </div></details>
 </main>
 
@@ -441,7 +441,7 @@ async function boot(){
   // Keep the lightweight procedural illustration as a fallback if the remote asset fails.
   try {
    const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
-   const gltf=await new GLTFLoader().loadAsync('https://cdn.jsdelivr.net/gh/organui/heart-3d@main/public/models/heart.glb');
+   const gltf=await new GLTFLoader().loadAsync('https://cdn.jsdelivr.net/gh/organui/heart-3d@c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/heart.glb');
    const anatomical=gltf.scene;
    anatomical.name='BodyParts3D anatomical heart';
    anatomical.traverse(o=>{
