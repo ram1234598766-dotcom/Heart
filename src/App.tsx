@@ -172,12 +172,16 @@ function MaleSystemModel({
   }, [gltf.scene]);
 
   useEffect(() => () => {
+    // Each system is loaded on demand. Clear its GLTF cache and release cloned
+    // materials plus shared geometry when the user switches systems or modes.
     model.traverse(object => {
       if (!(object instanceof THREE.Mesh)) return;
+      object.geometry.dispose();
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       materials.forEach(material => material.dispose());
     });
-  }, [model]);
+    useGLTF.clear(MALE_SYSTEM_ASSET_URLS[system]);
+  }, [model, system]);
 
   useEffect(() => {
     model.traverse(object => {
@@ -721,7 +725,7 @@ export default function App(): JSX.Element {
               <div className="body-controls">
                 <label>Profile <select value={bodySex} onChange={event => { setBodySex(event.target.value as "male" | "female"); setSelectedBodyStructure(null); }}><option value="male">Male</option><option value="female">Female</option></select></label>
                 <label>Anatomical system <select value={bodySystem} onChange={event => { setBodySystem(event.target.value); setSelectedBodyStructure(null); }}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
-                <label>Body region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>Body region (schematic) <select value={bodyRegion} disabled={Boolean(male3DSystem)} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
                 <button type="button" className="body-reset" onClick={() => { setBodySex("male"); setBodySystem("Cardiovascular"); setBodyRegion("Whole body"); setSelectedBodyStructure(null); }}>Reset body view</button>
               </div>
               <p className="body-system-availability" aria-live="polite">{bodySex === "female" ? "Female profile: the reference dataset covers the trunk only (264 structures); it does not include a complete female head or limbs, and no female 3D asset is connected yet." : male3DSystem ? `Male ${MALE_SYSTEM_LABELS[male3DSystem]} 3D asset connected (${MALE_SYSTEM_STRUCTURE_COUNTS[male3DSystem]} manifest-linked structures). The other male systems are not imported yet.` : "Male profile: only four selected system assets are currently imported and connected; the remaining categories are schematic or text-only."}</p>
