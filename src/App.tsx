@@ -482,6 +482,15 @@ export default function App(): JSX.Element {
                 <g fill={bodySystem === "Digestive" ? "#dba45f" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><path d="M155 218 Q180 204 205 218 L207 273 Q180 289 153 273Z"/><path d="M158 230 Q180 220 202 230 M158 243 Q180 233 202 243 M158 256 Q180 246 202 256" fill="none"/></g>
                 <g fill={bodySystem === "Urinary" ? "#68bba1" : "#8198aa"} stroke="#d8e6ef" strokeWidth="1.5"><ellipse cx="157" cy="284" rx="12" ry="19"/><ellipse cx="203" cy="284" rx="12" ry="19"/><path d="M157 303 L180 328 L203 303" fill="none"/></g>
                 <g fill="none" stroke={bodySystem === "Nervous" ? "#d7bb65" : "#8198aa"} strokeWidth="5"><path d="M180 88 L180 392 M180 115 L151 149 M180 115 L209 149 M180 270 L151 350 M180 270 L209 350"/></g>
+                <g fill="none" stroke="#8de0ff" strokeWidth="2.5" strokeDasharray="5 4" aria-hidden="true">
+                  {bodyRegion === "Head & neck" && <ellipse cx="180" cy="85" rx="43" ry="62" />}
+                  {bodyRegion === "Thorax" && <ellipse cx="180" cy="174" rx="76" ry="83" />}
+                  {bodyRegion === "Abdomen" && <ellipse cx="180" cy="267" rx="48" ry="58" />}
+                  {bodyRegion === "Pelvis" && <ellipse cx="180" cy="337" rx="49" ry="40" />}
+                  {bodyRegion === "Upper limbs" && <><ellipse cx="117" cy="230" rx="25" ry="105" /><ellipse cx="243" cy="230" rx="25" ry="105" /></>}
+                  {bodyRegion === "Lower limbs" && <><ellipse cx="158" cy="458" rx="23" ry="93" /><ellipse cx="202" cy="458" rx="23" ry="93" /></>}
+                  {bodyRegion === "Whole body" && <rect x="99" y="14" width="162" height="528" rx="76" />}
+                </g>
               </svg>
               <div className="body-controls">
                 <label>Body model <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
