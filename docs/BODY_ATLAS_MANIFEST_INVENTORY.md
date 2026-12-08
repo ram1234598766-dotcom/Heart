@@ -80,7 +80,7 @@ This is not a complete female body atlas. It has no female head or limb model. T
 | Asset | State |
 |---|---|
 | `skeletal_male.glb` | Vendored; 2,823,900 bytes; 335 manifest-linked nodes; upstream Git blob SHA `97085e2979cfe6fabc8d0b864d7e94b05f314e60`. |
-| `respiratory_male.glb` | Vendored; 585,234 bytes; 34 manifest-linked structures and one additional unindexed GLB node; upstream Git blob SHA `ad5205652b415af92bd05b805781039d82dceebc`. |
+| `respiratory_male.glb` | Vendored; 585,232 bytes; 34 manifest-linked structures and one additional unindexed GLB node; upstream Git blob SHA `ad5205652b415af92bd05b805781039d82dceebc`. |
 | `endocrine_male.glb` | Vendored; 39,825 bytes; 6 manifest-linked nodes; upstream Git blob SHA `7c45c35e90ac49f2224725f186bbb57616a46fd5`. |
 | `renal_male.glb` | Vendored; 59,040 bytes; 8 manifest-linked nodes; upstream Git blob SHA `6cfb98a5caae58094b7010159a74b1b3fefbbded`. |
 | Male manifest | Vendored unchanged at `public/anatomy/anatria3d/male/manifest.json`. |
