@@ -510,9 +510,9 @@ export default function App(): JSX.Element {
                 <span className="legend-note">Illustrative shapes only; not an anatomical model.</span>
               </div>
               <div className="body-controls">
-                <label>Body model <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
-                <label>System <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
-                <label>Region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>Profile schematic <select value={bodySex} onChange={event => setBodySex(event.target.value as "male" | "female")}><option value="male">Male</option><option value="female">Female</option></select></label>
+                <label>Anatomical system <select value={bodySystem} onChange={event => setBodySystem(event.target.value)}>{["Cardiovascular","Respiratory","Digestive","Urinary","Nervous","Skeletal","Muscular","Endocrine","Reproductive","Lymphatic","Integumentary"].map(name => <option key={name}>{name}</option>)}</select></label>
+                <label>Body region <select value={bodyRegion} onChange={event => setBodyRegion(event.target.value)}>{["Whole body","Head & neck","Thorax","Abdomen","Pelvis","Upper limbs","Lower limbs"].map(name => <option key={name}>{name}</option>)}</select></label>
               </div>
               <div className="body-context" aria-live="polite"><strong>{bodySystem}</strong><p>{bodySystemDescriptions[bodySystem]}</p><strong>{bodyRegion}</strong><p>{bodyRegionDescriptions[bodyRegion]}</p><p className="body-disclaimer">This panel is still a schematic navigation preview—not a realistic, selectable 3D body. Sex-specific models and organ-level selection are not yet connected.</p></div>
             </div>
