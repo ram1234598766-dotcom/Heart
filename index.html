@@ -204,7 +204,7 @@ kbd{font:inherit;border:1px solid #496075;border-radius:5px;padding:1px 5px;colo
 <a href="https://my.clevelandclinic.org/health/body/21704-heart" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Heart anatomy</a>
 <a href="https://my.clevelandclinic.org/health/diseases/17057-your-heart--blood-vessels" target="_blank" rel="noopener noreferrer">Cleveland Clinic · Great vessels</a>
 <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener noreferrer">NHLBI · Blood flow & valves</a>
-<a href="https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html" target="_blank" rel="noopener noreferrer">SEER · Heart structure</a>
+<a href="https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html" target="_blank" rel="noopener noreferrer">SEER · Heart structure</a>\n<a href="https://github.com/organui/heart-3d/blob/main/public/models/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer">BodyParts3D · CC BY 4.0 model attribution</a>
 </div></details>
 </main>
 
@@ -387,7 +387,27 @@ async function boot(){
   const THREE_NS=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');THREE=THREE_NS;
   renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:false,powerPreference:'low-power',stencil:false,depth:true});
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.domElement.style.position='absolute';renderer.domElement.style.inset='0';stage.prepend(renderer.domElement);
-  createHeart();startControls();resize();setEco(eco);new ResizeObserver(resize).observe(stage);
+  createHeart();
+  // Load the segmented BodyParts3D anatomical mesh (CC BY 4.0) from jsDelivr.
+  // Keep the lightweight procedural illustration as a fallback if the remote asset fails.
+  try {
+   const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+   const gltf=await new GLTFLoader().loadAsync('https://cdn.jsdelivr.net/gh/organui/heart-3d@main/public/models/heart.glb');
+   const anatomical=gltf.scene;
+   anatomical.name='BodyParts3D anatomical heart';
+   anatomical.traverse(o=>{
+    if(o.isMesh){
+     const id=o.userData.structureId||o.name;
+     const map={'right-atrium':'ra','left-atrium':'la','right-ventricle':'rv','left-ventricle':'lv','ascending-aorta':'vessels','aortic-arch':'vessels','pulmonary-trunk':'vessels','superior-vena-cava':'vessels','inferior-vena-cava':'vessels','coronary-artery':'coronary','ventricular-wall':'septum'};
+     if(map[id]){o.userData.part=map[id];partMeshes.push(o)}
+     o.castShadow=false;o.receiveShadow=false;
+    }
+   });
+   bodyGroup.visible=false;insideGroup.visible=false;
+   heart.add(anatomical);
+   window.__heartAnatomicalModelLoaded=true;
+  } catch(modelError){console.warn('Detailed anatomy asset unavailable; using procedural fallback.',modelError)}
+  startControls();resize();setEco(eco);new ResizeObserver(resize).observe(stage);
   document.querySelector('#fallback').remove();hint.remove();setStatus('3D model ready');
   animationId=requestAnimationFrame(renderLoop);if(reducedMotion)setStatus('3D model ready · reduced motion')
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animationId)}else{lastFrame=performance.now();animationId=requestAnimationFrame(renderLoop)}});
