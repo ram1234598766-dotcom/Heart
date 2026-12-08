@@ -70,6 +70,16 @@ function HeartModel({
     return root;
   }, [gltf.scene]);
 
+  useEffect(() => () => {
+    // The cloned scene shares cached geometry with useGLTF. Dispose only the
+    // per-viewer material clones so retries/unmounts release GPU allocations.
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach(material => material.dispose());
+    });
+  }, [model]);
+
   useEffect(() => {
     const neutral = new THREE.Color("#e9e4df");
     model.traverse(object => {
@@ -109,7 +119,7 @@ function HeartModel({
     if (id) onSelect(id);
   }
 
-  return <primitive object={model} onClick={handleClick} />;
+  return <primitive object={model} dispose={null} onClick={handleClick} />;
 }
 
 function CameraRig({ preset }: { preset: CameraPresetId }): null {
