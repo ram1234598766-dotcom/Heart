@@ -4,6 +4,7 @@ import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
 import { MALE_SKELETAL_CATALOG } from "./data/maleSkeletalCatalog";
+import { MALE_SYSTEM_CATALOGS } from "./data/maleSystemCatalogs";
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
 const MODEL_URL = "/models/heart-detailed.glb";
@@ -126,14 +127,27 @@ function HeartModel({
   return <primitive object={model} dispose={null} onClick={handleClick} />;
 }
 
-function MaleSkeletalModel({
+type MaleSystemId = "skeletal" | "respiratory" | "endocrine" | "renal";
+type BodyStructureRecord = { id: string; name: string; node: string; path: readonly string[] };
+const MALE_SYSTEM_ASSET_URLS: Record<MaleSystemId, string> = {
+  skeletal: "/anatomy/anatria3d/male/skeletal_male.glb",
+  respiratory: "/anatomy/anatria3d/male/respiratory_male.glb",
+  endocrine: "/anatomy/anatria3d/male/endocrine_male.glb",
+  renal: "/anatomy/anatria3d/male/renal_male.glb"
+};
+
+function MaleSystemModel({
   selectedNode,
-  onSelect
+  onSelect,
+  system,
+  catalog
 }: {
   selectedNode: string | null;
   onSelect: (node: string) => void;
+  system: MaleSystemId;
+  catalog: readonly BodyStructureRecord[];
 }): JSX.Element {
-  const gltf = useGLTF("/anatomy/anatria3d/male/skeletal_male.glb", DRACO_PATH);
+  const gltf = useGLTF(MALE_SYSTEM_ASSET_URLS[system], DRACO_PATH);
   const { invalidate } = useThree();
   const model = useMemo(() => {
     const root = gltf.scene.clone(true);
@@ -184,7 +198,7 @@ function MaleSkeletalModel({
     event.stopPropagation();
     if (event.delta > 4) return;
     for (let current: THREE.Object3D | null = event.object; current; current = current.parent) {
-      if (MALE_SKELETAL_CATALOG.some(item => item.node === current?.name)) {
+      if (catalog.some(item => item.node === current?.name)) {
         onSelect(current.name);
         return;
       }
@@ -194,25 +208,28 @@ function MaleSkeletalModel({
   return <primitive object={model} dispose={null} onClick={handleClick} />;
 }
 
-function MaleSkeletalViewer({
+function MaleSystemViewer({
   selectedNode,
   onSelect,
   lowMemory,
   retryKey,
-  onRetry
+  onRetry,
+  system
 }: {
   selectedNode: string | null;
   onSelect: (node: string) => void;
   lowMemory: boolean;
   retryKey: number;
   onRetry: () => void;
+  system: MaleSystemId;
 }): JSX.Element {
+  const catalog: readonly BodyStructureRecord[] = system === "skeletal" ? MALE_SKELETAL_CATALOG : MALE_SYSTEM_CATALOGS[system];
   const [search, setSearch] = useState("");
   const filteredStructures = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return MALE_SKELETAL_CATALOG;
-    return MALE_SKELETAL_CATALOG.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
-  }, [search]);
+    if (!query) return catalog;
+    return catalog.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
+  }, [catalog, search]);
   return (
     <div className="body-skeletal-layout">
       <div className="body-skeletal-canvas model-stage">
@@ -228,7 +245,7 @@ function MaleSkeletalViewer({
             <directionalLight position={[4, 6, 5]} intensity={2.1} />
             <directionalLight position={[-4, -2, -3]} intensity={0.7} />
             <Suspense fallback={<ModelProgress />}>
-              <MaleSkeletalModel selectedNode={selectedNode} onSelect={onSelect} />
+              <MaleSystemModel selectedNode={selectedNode} onSelect={onSelect} system={system} catalog={catalog} />
             </Suspense>
             <OrbitControls makeDefault enableDamping={false} minDistance={2.4} maxDistance={9} />
           </Canvas>
@@ -238,7 +255,7 @@ function MaleSkeletalViewer({
       <div className="body-skeletal-list">
         <div className="body-skeletal-list-heading">
           <strong>Skeleton structures</strong>
-          <span>{filteredStructures.length} / {MALE_SKELETAL_CATALOG.length}</span>
+          <span>{filteredStructures.length} / {catalog.length}</span>
         </div>
         <input className="body-skeletal-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a bone or region…" aria-label="Search skeletal structures" />
         <div className="body-skeletal-scroll">
