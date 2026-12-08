@@ -2,7 +2,7 @@
 
 Cardio Atlas is an educational anatomy web application with a detailed, selectable 3D heart viewer and a separate full-body learning panel.
 
-> **Current scope:** the heart viewer uses a licensed, compressed 3D model. The full-body panel is currently an illustrative SVG navigation schematic with system and region explanations; it is **not** a realistic 3D human-body model. Do not interpret schematic highlights as complete anatomical representations.
+> **Current scope:** the heart viewer uses a licensed, compressed 3D model. The body lab now includes one selectable, rotatable 3D male skeletal system (335 structures). Other body systems and the female profile remain illustrative or text-only; this is **not** a complete 3D human-body atlas.
 
 ## Current learning features
 
@@ -16,16 +16,16 @@ Cardio Atlas is an educational anatomy web application with a detailed, selectab
 
 The heart asset is a curated 39-mesh subset. It is intentionally described as incomplete: some valve leaflets, papillary muscles, peripheral vessel branches, conduction tissue and full septal detail are absent.
 
-### Full-body anatomy learning panel
+### Body anatomy learning lab
 
 - Switch between heart and body learning modes. The heart WebGL canvas is unmounted in body mode to reduce graphics memory use.
-- Browse 11 system categories: cardiovascular, respiratory, digestive, urinary, nervous, skeletal, muscular, endocrine, reproductive, lymphatic and integumentary.
-- Browse seven body regions: whole body, head and neck, thorax, abdomen, pelvis, upper limbs and lower limbs.
-- Select schematic regions with a pointer or keyboard (Enter/Space).
-- Read regional and system-level anatomy explanations.
-- The current male/female profile control changes the schematic profile selection only; it does not load distinct sex-specific 3D models or detailed reproductive anatomy.
+- The male skeletal system loads as a separate Draco-compressed GLB on demand. It contains 335 selectable structures, with direct model selection and a searchable structure catalogue.
+- The skeleton viewer supports orbit and zoom controls, demand-based rendering and a conservative low-memory graphics profile.
+- Browse 11 system categories and seven body regions. The region selector remains a schematic navigation control; it does not yet filter the 3D skeleton by body region.
+- Five non-skeletal systems have simplified illustrative highlights in the schematic. Other systems are text-only catalogue entries.
+- The female profile remains a schematic. The assessed upstream female asset is a trunk-only atlas, not a complete head-to-limbs model, and has not been imported.
 
-Five systems have simplified illustrative highlights in the schematic. The remaining system categories are text-only catalogue entries. No system highlight currently represents every organ, vessel, nerve or tissue in that system.
+The 3D skeleton is one anatomical system, not a complete body atlas. The schematic highlights do not represent every organ, vessel, nerve or tissue in a system.
 
 ## Performance and accessibility
 
@@ -35,7 +35,7 @@ Five systems have simplified illustrative highlights in the schematic. The remai
 - The animation loop respects reduced-motion preferences.
 - Region targets support keyboard activation and expose their selected state to assistive technology.
 - Loading progress and schematic limitations are announced or described accessibly.
-- The body schematic is a lightweight fallback/navigation aid, not a substitute for the 3D heart model or a complete full-body model.
+- The SVG body schematic is a lightweight fallback/navigation aid. Only the male skeletal system currently has a connected body 3D asset.
 
 ## Technology
 
@@ -59,6 +59,7 @@ Create a production build and run the available static checks:
 ```bash
 npm run typecheck
 npm run verify:model
+npm run verify:body-assets
 npm run build
 npm run preview
 ```
@@ -70,10 +71,11 @@ The `verify:model` script checks the bundled heart model's expected integrity. A
 See [MODEL_ATTRIBUTION.md](./MODEL_ATTRIBUTION.md) before redistributing or adapting model assets.
 
 - The React heart GLB is a selected adaptation of Anatria3D's cardiovascular atlas, derived through Z-Anatomy and BodyParts3D. The model and model-derived anatomy data are distributed under **CC BY-SA 4.0** with the required attribution chain and change notice.
+- The male skeletal GLB and its manifest are adapted from Z-Anatomy / BodyParts3D and distributed under **CC BY-SA 4.0**. Their separate attribution and licence files are kept under `public/anatomy/anatria3d/male/`.
 - The locally hosted Draco decoder has separate Apache 2.0 / Three.js MIT notices.
 - The legacy `index.html` page references a separate OrganUI / BodyParts3D heart asset with its own attribution. It is not the same asset as the React viewer's GLB.
 
-No full-body 3D model is currently included. A future body asset must be evaluated independently for anatomical coverage, source provenance, redistribution and adaptation rights, file size, mesh complexity, and mobile rendering cost. The heart-only GLB must not be presented as a full-body model.
+The remaining male systems and all female GLB assets are not yet included. The upstream male atlas is licensed CC BY-SA 4.0; its female trunk atlas is separately licensed CC BY 4.0. Keep those assets and notices separate if more systems are added. The heart-only GLB and the skeletal-only GLB must never be presented as complete full-body models.
 
 ## Educational use
 
