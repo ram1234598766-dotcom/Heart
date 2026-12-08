@@ -1,40 +1,84 @@
-# Cardio Atlas — Interactive Heart Explorer
+# Cardio Atlas — Interactive Human Anatomy Lab
 
-A small, single-page educational anatomy experience featuring a procedural 3D heart model.
+Cardio Atlas is an educational anatomy web application with a detailed, selectable 3D heart viewer and a separate full-body learning panel.
 
-## Explore
+> **Current scope:** the heart viewer uses a licensed, compressed 3D model. The full-body panel is currently an illustrative SVG navigation schematic with system and region explanations; it is **not** a realistic 3D human-body model. Do not interpret schematic highlights as complete anatomical representations.
 
-- Four chambers: right atrium, right ventricle, left atrium and left ventricle.
-- Four valves, with leaflet, papillary-muscle and chordae-tendineae details.
-- Great vessels: aorta, pulmonary trunk and branches, venae cavae and pulmonary veins.
-- Anterior coronary artery and cardiac-vein pathways.
-- A simplified SA-node → AV-node → His–Purkinje conduction pathway.
-- Animated six-stage blood-flow circuit, tracked model labels, selectable anatomy cards, and a cutaway view.
+## Current learning features
 
-## Performance approach
+### 3D heart explorer
 
-- One static HTML page; no framework, build step, model download, database or user account.
-- Three.js is dynamically imported from jsDelivr when the page starts.
-- Procedural geometry avoids large GLB/texture assets.
-- No environment maps or real-time shadows; device-pixel ratio is capped.
-- Eco mode lowers render resolution and frame cadence for low-power devices.
-- The rendering loop pauses when the tab is hidden, and reduced-motion preferences are respected.
-- A lightweight SVG illustration remains as a fallback if WebGL or the CDN is unavailable.
+- Selectable heart chambers, valve leaflets, papillary muscles, proximal great vessels, coronary branches and cardiac veins.
+- Anatomy catalogue with common, source and Latin labels where available.
+- System filtering, text search, visibility controls, isolate/reset actions and guided tour.
+- Camera presets and a cutaway-oriented learning view.
+- Locally hosted Draco decoder assets for the compressed GLB.
+
+The heart asset is a curated 39-mesh subset. It is intentionally described as incomplete: some valve leaflets, papillary muscles, peripheral vessel branches, conduction tissue and full septal detail are absent.
+
+### Full-body anatomy learning panel
+
+- Switch between heart and body learning modes. The heart WebGL canvas is unmounted in body mode to reduce graphics memory use.
+- Browse 11 system categories: cardiovascular, respiratory, digestive, urinary, nervous, skeletal, muscular, endocrine, reproductive, lymphatic and integumentary.
+- Browse seven body regions: whole body, head and neck, thorax, abdomen, pelvis, upper limbs and lower limbs.
+- Select schematic regions with a pointer or keyboard (Enter/Space).
+- Read regional and system-level anatomy explanations.
+- The current male/female profile control changes the schematic profile selection only; it does not load distinct sex-specific 3D models or detailed reproductive anatomy.
+
+Five systems have simplified illustrative highlights in the schematic. The remaining system categories are text-only catalogue entries. No system highlight currently represents every organ, vessel, nerve or tissue in that system.
+
+## Performance and accessibility
+
+- Heart rendering uses React Three Fiber / Three.js with demand-based rendering, conservative pixel-ratio settings and a low-power GPU preference.
+- The heart viewer is unmounted while the body panel is active to release its rendering resources.
+- Devices with unknown memory capacity remain on the conservative graphics tier; compact viewports also use that tier.
+- The animation loop respects reduced-motion preferences.
+- Region targets support keyboard activation and expose their selected state to assistive technology.
+- Loading progress and schematic limitations are announced or described accessibly.
+- The body schematic is a lightweight fallback/navigation aid, not a substitute for the 3D heart model or a complete full-body model.
+
+## Technology
+
+- React 18 and TypeScript
+- Vite
+- Three.js 0.160 and React Three Fiber 8
+- @react-three/drei
+- Draco-compressed glTF (GLB)
 
 ## Run locally
 
-Open `index.html` through a local static web server (for example, `python -m http.server`) and visit the local address in a WebGL-capable browser. Internet access is required to load Three.js from the CDN.
+Use a current Node.js LTS release compatible with the pinned Vite toolchain.
 
-## Educational sources
+```bash
+npm install
+npm run dev
+```
 
-The model is a simplified learning illustration and is not intended for diagnosis or treatment. Content was checked against:
+Create a production build and run the available static checks:
 
-- [Cleveland Clinic — Heart chambers](https://my.clevelandclinic.org/health/body/23074-heart-chambers)
-- [Cleveland Clinic — Heart anatomy](https://my.clevelandclinic.org/health/body/21704-heart)
-- [Cleveland Clinic — Great vessels](https://my.clevelandclinic.org/health/diseases/17057-your-heart--blood-vessels)
-- [NHLBI — How blood flows through the heart](https://www.nhlbi.nih.gov/health/heart/blood-flow)
-- [SEER — Structure of the heart](https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html)
+```bash
+npm run typecheck
+npm run verify:model
+npm run build
+npm run preview
+```
+
+The `verify:model` script checks the bundled heart model's expected integrity. A successful build does not replace browser testing on desktop and low-memory mobile devices.
+
+## Model licensing and attribution
+
+See [MODEL_ATTRIBUTION.md](./MODEL_ATTRIBUTION.md) before redistributing or adapting model assets.
+
+- The React heart GLB is a selected adaptation of Anatria3D's cardiovascular atlas, derived through Z-Anatomy and BodyParts3D. The model and model-derived anatomy data are distributed under **CC BY-SA 4.0** with the required attribution chain and change notice.
+- The locally hosted Draco decoder has separate Apache 2.0 / Three.js MIT notices.
+- The legacy `index.html` page references a separate OrganUI / BodyParts3D heart asset with its own attribution. It is not the same asset as the React viewer's GLB.
+
+No full-body 3D model is currently included. A future body asset must be evaluated independently for anatomical coverage, source provenance, redistribution and adaptation rights, file size, mesh complexity, and mobile rendering cost. The heart-only GLB must not be presented as a full-body model.
+
+## Educational use
+
+Cardio Atlas is an educational reference, not a medical device. Its models and explanations are simplified learning materials and are not intended for diagnosis, treatment, patient-specific measurement or clinical decision-making.
 
 ## Repository
 
-Source: https://github.com/ram1234598766-dotcom/Heart
+[ram1234598766-dotcom/Heart](https://github.com/ram1234598766-dotcom/Heart)
