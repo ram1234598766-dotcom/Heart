@@ -34,3 +34,6 @@
 .body-context strong { color: #e7eef5; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
 .body-context p { margin: .25rem 0 .7rem; }
 .body-context p:last-child { margin-bottom: 0; }
+
+.body-schematic [role="button"] { cursor: pointer; pointer-events: all; }
+.body-schematic [role="button"]:focus-visible { outline: none; stroke: #8de0ff; stroke-width: 3; stroke-dasharray: 4 3; }
