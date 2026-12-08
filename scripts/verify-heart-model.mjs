@@ -4,6 +4,21 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const dracoPath = resolve(here, "../dist/draco");
+const decoderJs = readFileSync(resolve(dracoPath, "draco_decoder.js"), "utf8");
+const wrapperJs = readFileSync(resolve(dracoPath, "draco_wasm_wrapper.js"), "utf8");
+const wasmPath = resolve(dracoPath, "draco_decoder.wasm");
+const wasm = readFileSync(wasmPath);
+const dracoLicense = readFileSync(resolve(dracoPath, "LICENSE-APACHE-2.0.txt"), "utf8");
+const threeLicense = readFileSync(resolve(dracoPath, "LICENSE-THREE-MIT.txt"), "utf8");
+
+assert.ok(decoderJs.includes("DracoDecoderModule"), "Draco JS decoder is missing or invalid");
+assert.ok(wrapperJs.length > 10_000, "Draco WASM wrapper is unexpectedly small");
+assert.equal(wasm.toString("hex", 0, 4), "0061736d", "Draco decoder does not have a WebAssembly header");
+assert.ok(wasm.length > 100_000, "Draco WASM decoder is unexpectedly small");
+assert.ok(dracoLicense.includes("Apache License"), "Google Draco Apache licence notice is missing");
+assert.ok(threeLicense.includes("The MIT License"), "Three.js MIT licence notice is missing");
+
 const modelPath = resolve(here, "../dist/models/heart-detailed.glb");
 const size = statSync(modelPath).size;
 const bytes = readFileSync(modelPath);
