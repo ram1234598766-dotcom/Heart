@@ -225,7 +225,7 @@ const info={
 };
 const flowNames=['Venous return','Atrioventricular passage','Pulmonary outflow','Pulmonary venous return','Left AV passage','Systemic outflow'];
 let THREE=null,renderer=null,scene=null,camera=null,heart=null,bodyGroup=null,insideGroup=null,coronaryGroup=null,conductionGroup=null,flowGroup=null;
-let particles=[],labelPoints=[],labelEls=[],partMeshes=[],flowIndex=0,flowOn=true,showLabels=true,cutaway=false,eco=false,selectedPart='overview',rotX=-.08,rotY=-.16,zoom=1,drag=null,lastFrame=0,elapsed=0,frame=0,animationId=0;
+let particles=[],labelPoints=[],labelEls=[],partMeshes=[],flowIndex=0,flowOn=true,showLabels=true,cutaway=false,eco=mobile,selectedPart='overview',rotX=-.08,rotY=-.16,zoom=1,drag=null,lastFrame=0,elapsed=0,frame=0,animationId=0;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(max-width: 700px)').matches;
 function setStatus(t){document.querySelector('#runtimeStatus').textContent=t;document.querySelector('#renderStatus').textContent=t}
@@ -264,7 +264,7 @@ function tube(parent,points,radius,material,part,segments=32){const curve=new TH
 function ring(parent,pos,r,material,part){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.045,8,24),material);m.position.set(...pos);parent.add(m);if(part){m.userData.part=part;partMeshes.push(m)}return m}
 function addLeaflet(parent,center,angle,material,part){const verts=[new THREE.Vector3(center[0],center[1],center[2]),new THREE.Vector3(center[0]+Math.cos(angle)*.23,center[1]+Math.sin(angle)*.23,center[2]+.01),new THREE.Vector3(center[0]+Math.cos(angle+.9)*.2,center[1]+Math.sin(angle+.9)*.2,center[2]+.02)];const geo=new THREE.BufferGeometry().setFromPoints(verts);geo.setIndex([0,1,2]);geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:material.color,side:THREE.DoubleSide,roughness:.55}));parent.add(m);if(part){m.userData.part=part;partMeshes.push(m)}}
 function createLabel(text,pos,part){const el=document.createElement('button');el.className='model-label';el.textContent=text;el.type='button';el.dataset.part=part;el.setAttribute('aria-label','Select '+text);el.addEventListener('click',()=>selectPart(part));document.querySelector('#modelLabels').appendChild(el);labelEls.push(el);labelPoints.push({point:new THREE.Vector3(...pos),el,part})}
-function addParticle(curve,color,speed,offset){const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color}));flowGroup.add(bead);particles.push({mesh:bead,curve,t:offset,speed});}
+function addParticle(curve,color,speed,offset){const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),new THREE.MeshBasicMaterial({color}));bead.position.copy(curve.getPoint(offset));flowGroup.add(bead);particles.push({mesh:bead,curve,t:offset,speed});}
 function createHeart(){
  scene=new THREE.Scene();scene.background=new THREE.Color('#0b1b2a');
  camera=new THREE.PerspectiveCamera(36,1,.1,80);camera.position.set(0,.25,7.4);
@@ -367,9 +367,9 @@ function projectLabels(){
 }
 function renderLoop(now){
  animationId=requestAnimationFrame(renderLoop);if(document.hidden)return;
- if(eco&&now-lastFrame<32)return;if(now-lastFrame<12)return;const dt=Math.min(.06,(now-lastFrame)/1000||.016);lastFrame=now;elapsed+=dt;frame++;
+ if(now-lastFrame<(eco||reducedMotion?32:18))return;const dt=Math.min(.06,(now-lastFrame)/1000||.016);lastFrame=now;elapsed+=dt;frame++;
  if(heart){heart.rotation.y=rotY;heart.rotation.x=rotX;heart.rotation.z=-.08;const beat=reducedMotion?1:1+Math.sin(elapsed*5.2)*.008;heart.scale.set(zoom*beat,zoom*beat,zoom*beat)}
- if(flowOn&&flowGroup){for(const p of particles){p.t=(p.t+dt*p.speed)%1;p.mesh.position.copy(p.curve.getPoint(p.t))}if(!reducedMotion){const next=Math.floor(elapsed/2.4)%6;if(next!==flowIndex)setFlowStep(next)}}
+ if(flowOn&&flowGroup&&!reducedMotion){for(const p of particles){p.t=(p.t+dt*p.speed)%1;p.mesh.position.copy(p.curve.getPoint(p.t))}const next=Math.floor(elapsed/2.4)%6;if(next!==flowIndex)setFlowStep(next)}
  renderer.render(scene,camera);if(frame%2===0)projectLabels();
 }
 function startControls(){
@@ -386,10 +386,10 @@ async function boot(){
   const THREE_NS=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');THREE=THREE_NS;
   renderer=new THREE.WebGLRenderer({antialias:!mobile,alpha:false,powerPreference:'low-power',stencil:false,depth:true});
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.domElement.style.position='absolute';renderer.domElement.style.inset='0';stage.prepend(renderer.domElement);
-  createHeart();startControls();resize();new ResizeObserver(resize).observe(stage);
+  createHeart();startControls();resize();setEco(eco);new ResizeObserver(resize).observe(stage);
   document.querySelector('#fallback').remove();hint.remove();setStatus('3D model ready');
-  if(!reducedMotion)animationId=requestAnimationFrame(renderLoop);else{renderer.render(scene,camera);projectLabels();setStatus('3D model ready · static motion')}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animationId)}else if(!reducedMotion){lastFrame=performance.now();animationId=requestAnimationFrame(renderLoop)}});
+  animationId=requestAnimationFrame(renderLoop);if(reducedMotion)setStatus('3D model ready · reduced motion')
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animationId)}else{lastFrame=performance.now();animationId=requestAnimationFrame(renderLoop)}});
  }catch(err){console.error(err);setStatus('3D offline · illustration shown');hint.textContent='The interactive 3D library did not load. The illustrated heart remains visible; check your connection and refresh to try again.';hint.style.pointerEvents='none'}
 }
 boot();
