@@ -134,6 +134,12 @@ function MaleSkeletalModel({
 }): JSX.Element {
   const gltf = useGLTF("/anatomy/anatria3d/male/skeletal_male.glb", DRACO_PATH);
   const { invalidate } = useThree();
+  const [search, setSearch] = useState("");
+  const filteredStructures = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return MALE_SKELETAL_CATALOG;
+    return MALE_SKELETAL_CATALOG.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
+  }, [search]);
   const model = useMemo(() => {
     const root = gltf.scene.clone(true);
     const bounds = new THREE.Box3().setFromObject(root);
@@ -231,10 +237,11 @@ function MaleSkeletalViewer({
       <div className="body-skeletal-list">
         <div className="body-skeletal-list-heading">
           <strong>Skeleton structures</strong>
-          <span>{MALE_SKELETAL_CATALOG.length} structures</span>
+          <span>{filteredStructures.length} / {MALE_SKELETAL_CATALOG.length}</span>
         </div>
+        <input className="body-skeletal-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Find a bone or region…" aria-label="Search skeletal structures" />
         <div className="body-skeletal-scroll">
-          {MALE_SKELETAL_CATALOG.map(item => (
+          {filteredStructures.map(item => (
             <button
               type="button"
               key={item.id}
@@ -360,7 +367,7 @@ export default function App(): JSX.Element {
   const [bodyRegion, setBodyRegion] = useState("Whole body");
   const [selectedBodyStructure, setSelectedBodyStructure] = useState<string | null>(null);
   const [bodyModelRetry, setBodyModelRetry] = useState(0);
-  const [bodySearch, setBodySearch] = useState("");
+
   const bodySystemDescriptions: Record<string, string> = {
     Cardiovascular: "The heart's right side sends blood through the pulmonary circuit to the lungs; the left side drives the systemic circuit. Arteries carry blood away from the heart, veins return it, and capillaries allow exchange with tissues.",
     Respiratory: "The nose, pharynx, larynx, trachea, bronchi and lungs conduct air. Gas exchange occurs across the thin alveolar-capillary membrane, where oxygen enters blood and carbon dioxide leaves it.",
