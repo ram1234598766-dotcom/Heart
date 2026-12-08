@@ -140,7 +140,24 @@ function CameraRig({ preset }: { preset: CameraPresetId }): null {
 
 function ModelProgress(): JSX.Element {
   const { progress } = useProgress();
-  return <Html center><div className="model-progress"><span className="spinner" />Preparing anatomical model <strong>{Math.round(progress)}%</strong></div></Html>;
+  const percentage = Math.round(progress);
+  return (
+    <Html center>
+      <div
+        className="model-progress"
+        role="progressbar"
+        aria-label="Preparing anatomical model"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percentage}
+        aria-valuetext={`${percentage}% loaded`}
+      >
+        <span className="spinner" aria-hidden="true" />
+        <span>Preparing anatomical model</span>
+        <strong>{percentage}%</strong>
+      </div>
+    </Html>
+  );
 }
 
 class ModelErrorBoundary extends Component<
