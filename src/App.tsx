@@ -3,6 +3,7 @@ import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
+import { MALE_SKELETAL_CATALOG } from "./data/maleSkeletalCatalog";
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
 const MODEL_URL = "/models/heart-detailed.glb";
