@@ -191,6 +191,12 @@ function StructureCard({
 }
 
 export default function App(): JSX.Element {
+  const [lowMemory, setLowMemory] = useState(true);
+  useEffect(() => {
+    const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const compactScreen = window.matchMedia("(max-width: 680px)").matches;
+    setLowMemory(compactScreen || (typeof deviceMemory === "number" && deviceMemory <= 4));
+  }, []);
   const [system, setSystem] = useState<SystemId>("heart-walls");
   const [selectedId, setSelectedId] = useState<StructureId | null>("right-atrium");
   const [hidden, setHidden] = useState<Set<StructureId>>(() => new Set());
@@ -276,7 +282,7 @@ export default function App(): JSX.Element {
         </a>
         <div className="topbar-meta">
           <span className="status-pill"><i /> Interactive 3D atlas</span>
-          <span className="quality-pill">Low-memory rendering</span>
+          <span className="quality-pill">{lowMemory ? "Eco graphics" : "Balanced graphics"}</span>
         </div>
       </header>
 
@@ -307,9 +313,9 @@ export default function App(): JSX.Element {
             <ModelErrorBoundary key={modelAttempt} onRetry={retryModel}>
               <Canvas
                 camera={{ position: [0, 0.05, 3.5], fov: 37, near: 0.1, far: 100 }}
-                dpr={[1, 1.5]}
+                dpr={lowMemory ? [1, 1] : [1, 1.35]}
                 frameloop="demand"
-                gl={{ antialias: true, powerPreference: "low-power", alpha: false }}
+                gl={{ antialias: !lowMemory, powerPreference: "low-power", alpha: false }}
               >
                 <color attach="background" args={["#07121d"]} />
                 <hemisphereLight args={["#dcecf5", "#172231", 1.5]} />
