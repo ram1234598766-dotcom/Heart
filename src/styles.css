@@ -63,3 +63,8 @@
 .body-bone-item:hover,.body-bone-item.active { border-color:#5b9db0; background:#16364a; }
 @media (max-width:900px) { .body-skeletal-layout { grid-template-columns:1fr; } .body-skeletal-canvas { height:520px; min-height:400px; } .body-skeletal-scroll { max-height:240px; grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:560px) { .body-skeletal-scroll { grid-template-columns:1fr; } .body-skeletal-canvas { height:440px; min-height:360px; } }
+
+
+.body-bone-details { display:grid; gap:.25rem; padding:.65rem .7rem; border:1px solid #35556a; border-radius:.55rem; background:#10283a; }
+.body-bone-details strong { color:#edf6fb; font-size:.72rem; }
+.body-bone-details small { color:#91aabd; font-size:.62rem; line-height:1.4; }
