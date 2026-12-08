@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f1c"><meta name="description" content="Explore an interactive 3D educational model of the human heart, its chambers, valves, and blood flow.">
+<title>Cardio Atlas — Interactive Heart</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1c;--panel:#101c2b;--line:#26394c;--text:#e8f1fb;--muted:#9eb2c7;--cyan:#5ad8e8;--red:#ff6579;--blue:#55aaff;--gold:#f5c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 30%,#14283a 0%,var(--bg) 65%);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#152438;border-radius:10px;padding:9px 12px}button:hover,button.active{border-color:var(--cyan);background:#1b3548}button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.app{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ff7586,#a92f53);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 30px #ff526326}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700}.brand h1{font-size:20px;margin:0;letter-spacing:-.03em}.topnote{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.viewer,.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#122235eF,#0c1724f5);overflow:hidden}.viewer{position:relative;min-height:610px}.stage{position:absolute;inset:0}.stage canvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;z-index:2;pointer-events:none}.hud>*{pointer-events:auto}.view-title{left:20px;top:18px}.view-title h2{margin:2px 0;font-size:18px}.view-title p{margin:0;color:var(--muted);font-size:12px}.status{right:18px;top:18px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;background:#56d6a0;border-radius:50%;box-shadow:0 0 12px #56d6a0}.controls{left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.control-group{display:flex;gap:7px;flex-wrap:wrap}.controls button{font-size:12px;background:#0c1929d9;backdrop-filter:blur(8px)}.legend{position:absolute;right:18px;bottom:85px;display:grid;gap:7px;color:#c3d3e3;font-size:11px;background:#0b1725c9;padding:12px;border:1px solid #2a3b4d;border-radius:12px}.legend span{display:flex;align-items:center;gap:8px}.swatch{width:17px;height:3px;border-radius:2px}.side{display:grid;gap:16px;align-content:start}.panel{padding:18px}.panel h3{margin:0 0 12px;font-size:14px}.muted{color:var(--muted)}.parts{display:grid;gap:7px}.parts button{text-align:left;display:flex;justify-content:space-between;align-items:center;background:#0d1927}.parts small{color:var(--muted);font-size:10px}.parts button.active{background:#173548}.info{min-height:130px}.info h4{margin:0 0 8px;font-size:16px}.info p{color:#b5c7d8;margin:0 0 10px;font-size:12px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:#193448;color:#8fe4ef}.flow{display:grid;gap:9px}.flowrow{display:flex;align-items:center;gap:8px;font-size:12px}.flowrow b{font-size:10px;color:var(--muted);width:24px}.track{height:5px;flex:1;background:#26394b;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .35s}.foot{margin-top:16px;color:#7f95aa;font-size:11px;display:flex;justify-content:space-between;gap:10px}.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9bb0c4;font-size:12px;background:#08111dcc;padding:10px 14px;border-radius:10px;pointer-events:none}.quiz{font-size:12px;color:#c2d2e1}.quiz button{margin-top:9px;font-size:11px}.smallbtn{padding:7px 9px;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.viewer{min-height:520px}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .panel:first-child{grid-row:span 2}}
+@media(max-width:560px){.app{padding:12px}.topnote{display:none}.viewer{min-height:460px}.side{grid-template-columns:1fr}.view-title{left:14px;top:14px}.status{right:12px;top:14px}.legend{right:10px;bottom:105px}.controls{left:10px;right:10px;bottom:10px}.controls button{padding:8px}.foot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">♥</div><div><div class="eyebrow">ANATOMY EXPLORER</div><h1>Cardio Atlas</h1></div></div><div class="topnote">Interactive learning · Human heart</div></header>
+<div class="layout"><section class="viewer" aria-label="Interactive 3D heart viewer"><div id="stage" class="stage"></div>
+<div class="hud view-title"><div class="eyebrow">3D MODEL</div><h2 id="viewHeading">The human heart</h2><p>Drag to rotate · Scroll or pinch to zoom</p></div><div class="hud status"><span class="dot"></span><span id="renderStatus">Interactive scene</span></div>
+<div class="legend"><span><i class="swatch" style="background:var(--red)"></i>Oxygen-rich blood</span><span><i class="swatch" style="background:var(--blue)"></i>Oxygen-poor blood</span></div>
+<div class="hud controls"><div class="control-group"><button id="flowBtn" class="active">▶ Blood flow</button><button id="cutBtn">Cutaway</button><button id="labelsBtn" class="active">Labels</button></div><div class="control-group"><button id="resetBtn">Reset view</button><button id="powerBtn">Low power: Off</button></div></div><div class="hint" id="hint">Preparing 3D anatomy…</div></section>
+<aside class="side"><section class="panel"><h3>Explore structures</h3><div class="parts" id="parts">
+<button class="active" data-part="overview"><span>Whole heart</span><small>Overview</small></button>
+<button data-part="ra"><span>Right atrium</span><small>Receives blood</small></button><button data-part="rv"><span>Right ventricle</span><small>Pumps to lungs</small></button><button data-part="la"><span>Left atrium</span><small>Receives from lungs</small></button><button data-part="lv"><span>Left ventricle</span><small>Pumps to body</small></button><button data-part="vessels"><span>Great vessels</span><small>Aorta · venae cavae</small></button><button data-part="valves"><span>Heart valves</span><small>One-way flow</small></button></div></section>
+<section class="panel info"><div class="eyebrow">STRUCTURE GUIDE</div><h4 id="infoTitle">A muscular double pump</h4><p id="infoText">The right side sends blood to the lungs; the left side sends oxygen-rich blood around the body. Four chambers work in a coordinated cycle.</p><span class="tag" id="infoTag">4 chambers · 4 valves</span></section>
+<section class="panel"><h3>Blood flow sequence</h3><div class="flow"><div class="flowrow"><b>01</b><span>Body → right atrium</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>02</b><span>Right ventricle → lungs</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>03</b><span>Lungs → left atrium</span><div class="track"><i style="width:100%"></i></div></div><div class="flowrow"><b>04</b><span>Left ventricle → body</span><div class="track"><i style="width:100%"></i></div></div></div></section>
+<section class="panel quiz"><h3>Quick check</h3><div id="quizQuestion">Which chamber pumps blood to the lungs?</div><div id="quizChoices"><button class="smallbtn" data-answer="Right ventricle">Right ventricle</button> <button class="smallbtn" data-answer="Left ventricle">Left ventricle</button></div><p id="quizFeedback" aria-live="polite"></p></section></aside></div>
+<footer class="foot"><span>Educational model — simplified anatomy, not for diagnosis.</span><span>Three.js · procedural geometry · no model downloads</span></footer></main>
+<script type="module">
+const hint=document.querySelector('#hint'),stage=document.querySelector('#stage');
+const data={
+overview:['A muscular double pump','The right side sends blood to the lungs; the left side sends oxygen-rich blood around the body. Four chambers work in a coordinated cycle.','4 chambers · 4 valves'],
+ra:['Right atrium','Receives oxygen-poor blood returning from the body through the superior and inferior vena cava, then passes it through the tricuspid valve.','Systemic venous return'],
+rv:['Right ventricle','Pumps oxygen-poor blood through the pulmonary valve and pulmonary arteries to the lungs for gas exchange.','Pulmonary circulation'],
+la:['Left atrium','Receives oxygen-rich blood from the pulmonary veins and sends it through the mitral valve into the left ventricle.','Pulmonary venous return'],
+lv:['Left ventricle','Its thick muscular wall generates pressure to send oxygen-rich blood through the aortic valve into the aorta and body.','Systemic circulation'],
+vessels:['Great vessels','The venae cavae return blood to the right atrium; pulmonary arteries lead to the lungs; pulmonary veins return to the left atrium; the aorta supplies the body.','Venae cavae · pulmonary vessels · aorta'],
+valves:['One-way valves','Tricuspid, pulmonary, mitral, and aortic valves open and close with pressure changes to keep blood moving forward.','Prevent backflow']};
+let THREE,renderer,scene,camera,root,heartGroup,raf=0,lowPower=false,showLabels=true,flowOn=true,cutaway=false,selected='overview',clock,particles=[],labelSprites=[],baseMeshes=[];
+try{
+const mod=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');THREE=mod;
+scene=new THREE.Scene();scene.background=new THREE.Color('#091421');
+camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.0,8.7);
+renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xb9e3ff,0x261020,2.1));const key=new THREE.DirectionalLight(0xffd7cf,3.2);key.position.set(4,5,6);scene.add(key);const rim=new THREE.DirectionalLight(0x5bb8ff,2.4);rim.position.set(-5,1,-4);scene.add(rim);
+root=new THREE.Group();scene.add(root);heartGroup=new THREE.Group();root.add(heartGroup);
+const mat=(color,rough=.42,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const red=mat('#bd3e55'),redLight=mat('#e36a75'),blue=mat('#3b83bd'),blueLight=mat('#64b4e5'),muscle=mat('#8f334b'),gold=mat('#d9b76c'),dark=mat('#351c2c');
+function ell(parent,position,scale,material,segments=24){const m=new THREE.Mesh(new THREE.SphereGeometry(1,segments,Math.max(12,segments>>1)),material);m.position.set(...position);m.scale.set(...scale);parent.add(m);baseMeshes.push(m);return m}
+function tube(parent,points,radius,material,segments=36){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,8,false),material);parent.add(mesh);baseMeshes.push(mesh);return mesh}
+function chamber(pos,scale,material,part){const m=ell(heartGroup,pos,scale,material,32);m.userData.part=part;return m}
+chamber([-.73,.68,.05],[.62,.7,.48],blue,'ra');chamber([-.55,-.35,.12],[.63,.95,.55],blueLight,'rv');
+chamber([.58,.7,.0],[.62,.66,.48],red,'la');chamber([.48,-.42,.05],[.73,1.12,.61],redLight,'lv');
+// subtle surface muscle and septum
+ell(heartGroup,[0,-.15,.12],[.22,.95,.46],muscle,28);
+tube(heartGroup,[[-.85,1.0,.0],[-1.02,1.55,.0],[-1.05,2.1,.0]],.18,blueLight);
+tube(heartGroup,[[-.65,-.7,.0],[-.9,-1.1,.0],[-.9,-1.55,.0]],.17,blue);
+tube(heartGroup,[[.6,1.0,0],[.65,1.55,0],[.55,2.0,0]],.17,redLight);
+tube(heartGroup,[[.65,-.45,0],[.8,.0,0],[1.0,.55,0],[1.25,1.15,0],[1.25,1.85,0]],.22,red);
+tube(heartGroup,[[.65,-.45,-.08],[1.15,-.8,-.08],[1.65,-.85,-.08],[1.8,-.35,-.08]],.16,redLight);
+tube(heartGroup,[[-.5,.55,-.12],[-1.0,.1,-.12],[-1.35,-.1,-.12],[-1.5,.35,-.12]],.13,blueLight);
+tube(heartGroup,[[.5,.65,-.12],[.95,.2,-.12],[1.25,.0,-.12]],.12,redLight);
+// valve rings
+for(const [x,y,c] of [[-.48,.18,'#67b8df'],[.48,.18,'#ef8a93'],[-.15,-.1,'#79c8e9'],[.15,-.1,'#f3a0a4']]){const tor=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,24),mat(c));tor.position.set(x,y,.45);heartGroup.add(tor);baseMeshes.push(tor)}
+// animated flow beads on conceptual pathways
+const paths=[[[ -.85,-1.5,.1],[-.9,-.8,.25],[-.65,.1,.35],[-.7,.8,.3],[-1.1,1.4,.1]], [[-.7,.8,.3],[-.3,.2,.4],[.1,-.2,.4],[.55,.6,.3],[.6,1.1,.2]], [[.6,1.1,.2],[.9,.6,.2],[1.1,.1,.25],[.7,-.5,.35],[.5,-1.4,.2]]];
+for(let p=0;p<paths.length;p++){const curve=new THREE.CatmullRomCurve3(paths[p].map(v=>new THREE.Vector3(...v)));for(let i=0;i<7;i++){const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),p===1?redLight:(p===0?blueLight:red));heartGroup.add(bead);particles.push({mesh:bead,curve,t:(i/7),speed:.08+p*.015})}}
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),new THREE.MeshBasicMaterial({color:0x102538,transparent:true,opacity:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;scene.add(floor);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.setPixelRatio(lowPower?Math.min(devicePixelRatio||1,1):Math.min(devicePixelRatio||1,1.5))}
+new ResizeObserver(resize).observe(stage);
+let dragging=false,lastX=0,lastY=0,rotX=0,rotY=0,zoom=1;
+renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.008;rotX+=(e.clientY-lastY)*.006;rotX=Math.max(-.8,Math.min(.8,rotX));lastX=e.clientX;lastY=e.clientY});
+renderer.domElement.addEventListener('pointerup',()=>dragging=false);renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
+renderer.domElement.addEventListener('wheel',e=>{zoom=Math.max(.68,Math.min(1.5,zoom+e.deltaY*.0008));e.preventDefault()},{passive:false});
+function animate(){raf=requestAnimationFrame(animate);const t=performance.now()*.001;heartGroup.rotation.y=rotY+Math.sin(t*.35)*.06;heartGroup.rotation.x=rotX;heartGroup.scale.setScalar(zoom);heartGroup.scale.y*=1+(Math.sin(t*2.2)*.012);if(flowOn)for(const p of particles){p.t=(p.t+p.speed*(lowPower?.45:1)*.008)%1;p.mesh.position.copy(p.curve.getPoint(p.t));p.mesh.visible=true}else particles.forEach(p=>p.mesh.visible=false);renderer.render(scene,camera)}
+animate();hint.remove();document.querySelector('#renderStatus').textContent='WebGL · ready';
+}catch(e){hint.textContent='3D view could not start. Try a browser with WebGL enabled.';document.querySelector('#renderStatus').textContent='3D unavailable';console.error(e)}
+function updateInfo(part){selected=part;const d=data[part];document.querySelector('#infoTitle').textContent=d[0];document.querySelector('#infoText').textContent=d[1];document.querySelector('#infoTag').textContent=d[2];document.querySelector('#viewHeading').textContent=d[0];document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('active',b.dataset.part===part));if(heartGroup){heartGroup.children.forEach(m=>{if(m.userData.part)m.material.emissive=new THREE.Color(m.userData.part===part?'#35101c':'#000000');});}}
+document.querySelector('#parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(b)updateInfo(b.dataset.part)});
+document.querySelector('#flowBtn').onclick=e=>{flowOn=!flowOn;e.currentTarget.classList.toggle('active',flowOn);e.currentTarget.textContent=flowOn?'▶ Blood flow':'Ⅱ Blood flow'};
+document.querySelector('#cutBtn').onclick=e=>{cutaway=!cutaway;e.currentTarget.classList.toggle('active',cutaway);if(heartGroup)heartGroup.children.forEach(m=>{if(m.material&&m.material.transparent===false&&m.geometry.type==='SphereGeometry'&&m.scale.x>.4){m.material.transparent=cutaway;m.material.opacity=cutaway?.42:1}})};
+document.querySelector('#labelsBtn').onclick=e=>{showLabels=!showLabels;e.currentTarget.classList.toggle('active',showLabels);document.querySelector('.legend').style.display=showLabels?'grid':'none'};
+document.querySelector('#resetBtn').onclick=()=>{rotX=rotY=0;zoom=1;updateInfo('overview')};
+document.querySelector('#powerBtn').onclick=e=>{lowPower=!lowPower;e.currentTarget.textContent='Low power: '+(lowPower?'On':'Off');if(renderer){renderer.setPixelRatio(lowPower?1:Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight)}};
+document.querySelector('#quizChoices').onclick=e=>{const b=e.target.closest('[data-answer]');if(!b)return;const ok=b.dataset.answer==='Right ventricle';document.querySelector('#quizFeedback').textContent=ok?'Correct — the right ventricle pumps blood toward the lungs.':'Try again: the right side sends blood to the lungs.'};
+</script></body></html>
