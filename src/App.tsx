@@ -5,14 +5,16 @@ import * as THREE from "three";
 import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
-const MODEL_URL = "https://cdn.jsdelivr.net/gh/organui/heart-3d@c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/heart.glb";
+const MODEL_URL = `${import.meta.env.BASE_URL}models/heart-detailed.glb`;
 const STRUCTURES = Object.values(ANATOMY_CATALOG);
 
 const SYSTEMS: { id: SystemId; label: string; caption: string }[] = [
-  { id: "heart-walls", label: "Heart walls", caption: "Atrial and ventricular tissue" },
-  { id: "ventricular-cavities", label: "Cavities", caption: "Spaces inside the ventricles" },
-  { id: "great-vessels", label: "Great vessels", caption: "Major vessels at the heart" },
-  { id: "coronary-arteries", label: "Coronary arteries", caption: "Blood supply to heart muscle" }
+  { id: "chambers", label: "Chambers", caption: "Right and left atria and ventricles" },
+  { id: "valve-leaflets", label: "Valve leaflets", caption: "Aortic, pulmonary and AV leaflets" },
+  { id: "papillary-muscles", label: "Papillary muscles", caption: "Selected ventricular support muscles" },
+  { id: "great-vessels", label: "Great vessels", caption: "Aorta, venae cavae and pulmonary vessels" },
+  { id: "coronary-arteries", label: "Coronary arteries", caption: "Selected coronary branches" },
+  { id: "cardiac-veins", label: "Cardiac veins", caption: "Selected veins draining the myocardium" }
 ];
 
 function structureIdFor(object: THREE.Object3D): StructureId | null {
@@ -193,7 +195,7 @@ function StructureCard({
       <span className="structure-swatch" style={{ background: structure.color }} />
       <span className="structure-card-copy">
         <strong>{structure.name}</strong>
-        <small>{structure.sourceName}</small>
+        <small>{structure.group}</small>
       </span>
       <span className="structure-indicator" aria-label={hidden ? "Hidden" : "Visible"}>{hidden ? "○" : "●"}</span>
     </button>
@@ -207,7 +209,7 @@ export default function App(): JSX.Element {
     const compactScreen = window.matchMedia("(max-width: 680px)").matches;
     setLowMemory(compactScreen || (typeof deviceMemory === "number" && deviceMemory <= 4));
   }, []);
-  const [system, setSystem] = useState<SystemId>("heart-walls");
+  const [system, setSystem] = useState<SystemId>("chambers");
   const [selectedId, setSelectedId] = useState<StructureId | null>("right-atrium");
   const [hidden, setHidden] = useState<Set<StructureId>>(() => new Set());
   const [preset, setPreset] = useState<CameraPresetId>("anterior");
@@ -217,7 +219,7 @@ export default function App(): JSX.Element {
   const reducedMotion = useReducedMotion();
 
   const structures = useMemo(
-    () => STRUCTURES.filter(item => item.system === system && `${item.name} ${item.sourceName}`.toLowerCase().includes(query.toLowerCase())),
+    () => STRUCTURES.filter(item => item.system === system && `${item.name} ${item.sourceName} ${item.latinName}`.toLowerCase().includes(query.toLowerCase())),
     [system, query]
   );
   const selected = selectedId ? ANATOMY_CATALOG[selectedId] : null;
@@ -268,7 +270,7 @@ export default function App(): JSX.Element {
 
   function resetExplorer() {
     setSelectedId("right-atrium");
-    setSystem("heart-walls");
+    setSystem("chambers");
     setHidden(new Set());
     setPreset("anterior");
     setTourIndex(null);
@@ -300,11 +302,11 @@ export default function App(): JSX.Element {
         <div>
           <span className="eyebrow">A STUDY SPACE FOR HUMAN ANATOMY</span>
           <h1>Explore the heart, layer by layer.</h1>
-          <p>Rotate a real anatomical reference model, select supported structures, and learn how blood moves through the heart.</p>
+          <p>Explore a detailed, licensed heart reference model with selectable chambers, valve leaflets, papillary muscles, great vessels and cardiac vessels.</p>
         </div>
         <div className="intro-stat">
-          <strong>11</strong>
-          <span>mapped anatomical meshes</span>
+          <strong>{STRUCTURES.length}</strong>
+          <span>selectable anatomy structures</span>
         </div>
       </section>
 
@@ -414,7 +416,7 @@ export default function App(): JSX.Element {
               </div>
               <p>{selected.clinicalFunction}</p>
               <div className="detail-note">{selected.note}</div>
-              <div className="detail-meta"><span>{selected.fma}</span><span>{selected.group}</span></div>
+              <div className="detail-meta"><span>{selected.latinName}</span><span>{selected.group}</span></div>
               <div className="detail-actions">
                 <button onClick={() => toggleHidden(selected.id)}>{hidden.has(selected.id) ? "Show structure" : "Hide"}</button>
                 <button onClick={() => isolate(selected.id)}>Isolate</button>
@@ -426,9 +428,9 @@ export default function App(): JSX.Element {
           )}
 
           <section className="tour-card">
-            <div className="tour-topline"><span className="eyebrow">GUIDED EXPLORATION</span><span>{tourIndex === null ? "5 stops" : `${tourIndex + 1} / ${GUIDED_TOUR.length}`}</span></div>
+            <div className="tour-topline"><span className="eyebrow">GUIDED EXPLORATION</span><span>{tourIndex === null ? `${GUIDED_TOUR.length} stops` : `${tourIndex + 1} / ${GUIDED_TOUR.length}`}</span></div>
             <h3>{tourIndex === null ? "Take a short tour" : GUIDED_TOUR[tourIndex].title}</h3>
-            <p>{tourIndex === null ? "Follow a short route through the chambers, major vessel and coronary supply." : GUIDED_TOUR[tourIndex].explanation}</p>
+            <p>{tourIndex === null ? "Follow blood through the chambers, valve leaflets, great vessels and coronary supply." : GUIDED_TOUR[tourIndex].explanation}</p>
             <div className="tour-actions">
               <button className="button primary" onClick={() => applyTourStep(tourIndex === null ? 0 : (tourIndex + 1) % GUIDED_TOUR.length)}>{tourIndex === null ? "Start tour" : tourIndex === GUIDED_TOUR.length - 1 ? "Restart tour" : "Next stop"} <span>→</span></button>
               {tourIndex !== null && <button className="text-button" onClick={() => { setTourIndex(null); restoreAll(); }}>End tour</button>}
@@ -439,12 +441,12 @@ export default function App(): JSX.Element {
 
       <section className="learning-strip">
         <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
-        <div className="flow-note">Some pathway structures are not included in this 3D asset. The flow sequence is a learning guide, not a claim that every step is selectable in the model.</div>
+        <div className="flow-note">This heart-focused subset is not complete: some AV valve leaflets, papillary muscles, peripheral branches, conduction tissue and full septal detail are absent. Blood-flow colouring is illustrative, not natural tissue colour.</div>
       </section>
 
       <footer className="site-footer">
-        <div><strong>Model credit</strong> · BodyParts3D, © The Database Center for Life Science (DBCLS), CC BY 4.0. Curated and converted by OrganUI.</div>
-        <div><a href="https://github.com/organui/heart-3d/blob/c72ce6654ff8e282942f97750d3104f55ef4fc3d/public/models/ATTRIBUTION.md" target="_blank" rel="noreferrer">Model provenance & attribution ↗</a><span>Educational use only · Not for diagnosis or clinical decisions</span></div>
+        <div><strong>Model credit</strong> · BodyParts3D / DBCLS · Z-Anatomy · Anatria3D adaptation. The React model is CC BY-SA 4.0.</div>
+        <div><a href="https://github.com/ram1234598766-dotcom/Heart/blob/main/MODEL_ATTRIBUTION.md" target="_blank" rel="noreferrer">Model provenance & attribution ↗</a><span>Educational use only · Not for diagnosis or clinical decisions</span></div>
       </footer>
     </main>
   );
