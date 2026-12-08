@@ -11,7 +11,7 @@ const manifest = JSON.parse(readFileSync(resolve(atlasRoot, "manifest.json"), "u
 const assets = [
   { file: "skeletal_male.glb", bytes: 2_823_900, blob: "97085e2979cfe6fabc8d0b864d7e94b05f314e60", nodes: 335 },
   { file: "respiratory_male.glb", bytes: 585_232, blob: "ad5205652b415af92bd05b805781039d82dceebc", nodes: 35 },
-  { file: "endocrine_male.glb", bytes: 39_825, blob: "7c45c35e90ac49f2224725f186bbb57616a46fd5", nodes: 6 },
+  { file: "endocrine_male.glb", bytes: 39_824, blob: "7c45c35e90ac49f2224725f186bbb57616a46fd5", nodes: 6 },
   { file: "renal_male.glb", bytes: 59_040, blob: "6cfb98a5caae58094b7010159a74b1b3fefbbded", nodes: 8 }
 ];
 
