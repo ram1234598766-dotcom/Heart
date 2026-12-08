@@ -236,6 +236,7 @@ function MaleSystemViewer({
     if (!query) return catalog;
     return catalog.filter(item => item.name.toLowerCase().includes(query) || item.path.join(" ").toLowerCase().includes(query));
   }, [catalog, search]);
+  const selectedStructure = catalog.find(item => item.node === selectedNode) ?? null;
   return (
     <div className="body-skeletal-layout">
       <div className="body-skeletal-canvas model-stage">
@@ -277,6 +278,10 @@ function MaleSystemViewer({
               <small>{item.path.join(" · ")}</small>
             </button>
           ))}
+        </div>
+        <div className="body-bone-details" aria-live="polite">
+          <strong>{selectedStructure?.name ?? "Select a structure"}</strong>
+          <small>{selectedStructure?.path.join(" · ") ?? "Choose a structure from the list or the 3D model."}</small>
         </div>
       </div>
     </div>
