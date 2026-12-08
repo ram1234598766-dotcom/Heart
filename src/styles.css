@@ -23,3 +23,8 @@
 .body-controls select { min-width: 9rem; padding: .55rem .7rem; color: #e7eef5; background: #101d2a; border: 1px solid #33485b; border-radius: .55rem; }
 .body-disclaimer { max-width: 42rem; margin: 0; color: #aebdca; font-size: .75rem; line-height: 1.5; text-align: center; }
 @media (max-width: 680px) { .body-controls { display: grid; grid-template-columns: 1fr; } .body-controls select { width: 100%; } }
+
+.body-context { width: min(100%, 42rem); padding: .85rem 1rem; border: 1px solid #263b4d; border-radius: .7rem; background: rgba(10, 22, 34, .72); color: #aebdca; font-size: .8rem; line-height: 1.55; }
+.body-context strong { color: #e7eef5; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.body-context p { margin: .25rem 0 .7rem; }
+.body-context p:last-child { margin-bottom: 0; }
