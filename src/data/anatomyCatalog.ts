@@ -1,71 +1,84 @@
-import type { AnatomyStructure, BloodFlowStep, CameraPreset } from "../types/anatomy";
-
-const V = (x: number, y: number, z: number) => [x, y, z] as const;
-const common = { cameraOffset: V(0, 0, 3.2), cameraTarget: V(0, 0, 0), explodeVector: V(0, 0, 0) } as const;
+import type { AnatomyStructure, CameraPreset, GuidedStop, StructureId } from "../types/anatomy";
 
 export const ANATOMY_CATALOG = {
-  right_atrium: { id:"right_atrium", name:"Right Atrium", latinName:"Atrium dextrum", system:"chambers", oxygenation:"deoxygenated", wallThicknessNote:"Thin-walled receiving chamber; substantially thinner than the ventricles.", clinicalFunction:"Receives systemic venous blood from the SVC, IVC, and coronary sinus and directs it through the tricuspid valve.", bloodFlowOrder:1, meshAliases:["right atrium","atrium dextrum","ra"], ...common },
-  left_atrium: { id:"left_atrium", name:"Left Atrium", latinName:"Atrium sinistrum", system:"chambers", oxygenation:"oxygenated", wallThicknessNote:"Thin-walled receiving chamber; its wall is generally thicker than the right atrium.", clinicalFunction:"Receives oxygenated blood from the four pulmonary veins and transfers it through the mitral valve.", bloodFlowOrder:8, meshAliases:["left atrium","atrium sinistrum","la"], ...common },
-  right_ventricle: { id:"right_ventricle", name:"Right Ventricle", latinName:"Ventriculus dexter", system:"chambers", oxygenation:"deoxygenated", wallThicknessNote:"Thinner than the left ventricular wall because it pumps into the low-pressure pulmonary circuit.", clinicalFunction:"Pumps blood through the pulmonary valve into the pulmonary trunk and pulmonary arteries.", bloodFlowOrder:3, meshAliases:["right ventricle","ventriculus dexter","rv"], ...common },
-  left_ventricle: { id:"left_ventricle", name:"Left Ventricle", latinName:"Ventriculus sinister", system:"chambers", oxygenation:"oxygenated", wallThicknessNote:"The thickest myocardial chamber wall; generates systemic arterial pressure.", clinicalFunction:"Pumps oxygenated blood through the aortic valve into the aorta and systemic circulation.", bloodFlowOrder:10, meshAliases:["left ventricle","ventriculus sinister","lv"], ...common },
-  interventricular_septum: { id:"interventricular_septum", name:"Interventricular Septum", latinName:"Septum interventriculare", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Thick muscular partition with a smaller membranous component.", clinicalFunction:"Separates the ventricles and contains the penetrating AV bundle and bundle branches.", bloodFlowOrder:null, meshAliases:["interventricular septum","septum interventriculare"], ...common },
-  sinoatrial_node: { id:"sinoatrial_node", name:"Sinoatrial Node", latinName:"Nodus sinuatrialis", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Specialized cardiac conduction tissue, not a chamber wall.", clinicalFunction:"Normally initiates the electrical impulse that sets the heart's rhythm.", bloodFlowOrder:null, meshAliases:["sinoatrial node","sa node"], ...common },
-  atrioventricular_node: { id:"atrioventricular_node", name:"Atrioventricular Node", latinName:"Nodus atrioventricularis", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Specialized conduction tissue near the interatrial septum.", clinicalFunction:"Delays conduction from atria to ventricles to support coordinated filling and contraction.", bloodFlowOrder:null, meshAliases:["atrioventricular node","av node"], ...common },
-  bundle_of_his: { id:"bundle_of_his", name:"AV Bundle", latinName:"Fasciculus atrioventricularis", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Narrow tract of specialized conducting myocardium.", clinicalFunction:"Carries the impulse from the AV node into the interventricular septum.", bloodFlowOrder:null, meshAliases:["bundle of his","av bundle"], ...common },
-  right_bundle_branch: { id:"right_bundle_branch", name:"Right Bundle Branch", latinName:"Crus dextrum", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Specialized conduction fibers within the septum and toward the right ventricle.", clinicalFunction:"Distributes electrical activation to the right ventricular conduction network.", bloodFlowOrder:null, meshAliases:["right bundle branch"], ...common },
-  left_bundle_branch: { id:"left_bundle_branch", name:"Left Bundle Branch", latinName:"Crus sinistrum", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Specialized conduction fibers that branch within the left side of the septum.", clinicalFunction:"Distributes electrical activation to the left ventricular conduction network.", bloodFlowOrder:null, meshAliases:["left bundle branch"], ...common },
-  purkinje_fibers: { id:"purkinje_fibers", name:"Purkinje Fibers", latinName:"Rami subendocardiales", system:"conduction_septum", oxygenation:"structural", wallThicknessNote:"Fine subendocardial conducting network.", clinicalFunction:"Rapidly distributes activation through ventricular myocardium.", bloodFlowOrder:null, meshAliases:["purkinje fibers","purkinje network"], ...common },
-  superior_vena_cava: { id:"superior_vena_cava", name:"Superior Vena Cava", latinName:"Vena cava superior", system:"great_vessels", oxygenation:"deoxygenated", wallThicknessNote:"Large, thin-walled systemic vein.", clinicalFunction:"Returns blood from the upper body to the superior aspect of the right atrium.", bloodFlowOrder:0, meshAliases:["superior vena cava","vena cava superior","svc"], ...common },
-  inferior_vena_cava: { id:"inferior_vena_cava", name:"Inferior Vena Cava", latinName:"Vena cava inferior", system:"great_vessels", oxygenation:"deoxygenated", wallThicknessNote:"Large systemic vein entering the inferior right atrium.", clinicalFunction:"Returns blood from the lower body to the right atrium.", bloodFlowOrder:0, meshAliases:["inferior vena cava","vena cava inferior","ivc"], ...common },
-  pulmonary_trunk: { id:"pulmonary_trunk", name:"Pulmonary Trunk", latinName:"Truncus pulmonalis", system:"great_vessels", oxygenation:"deoxygenated", wallThicknessNote:"Elastic artery arising from the right ventricular outflow tract.", clinicalFunction:"Carries blood from the right ventricle toward the pulmonary arteries.", bloodFlowOrder:4, meshAliases:["pulmonary trunk","truncus pulmonalis"], ...common },
-  right_pulmonary_artery: { id:"right_pulmonary_artery", name:"Right Pulmonary Artery", latinName:"Arteria pulmonalis dextra", system:"great_vessels", oxygenation:"deoxygenated", wallThicknessNote:"Branch of the pulmonary trunk; passes posterior to the ascending aorta and SVC.", clinicalFunction:"Carries blood to the right lung for gas exchange.", bloodFlowOrder:5, meshAliases:["right pulmonary artery","arteria pulmonalis dextra"], ...common },
-  left_pulmonary_artery: { id:"left_pulmonary_artery", name:"Left Pulmonary Artery", latinName:"Arteria pulmonalis sinistra", system:"great_vessels", oxygenation:"deoxygenated", wallThicknessNote:"Branch of the pulmonary trunk beneath the aortic arch.", clinicalFunction:"Carries blood to the left lung for gas exchange.", bloodFlowOrder:5, meshAliases:["left pulmonary artery","arteria pulmonalis sinistra"], ...common },
-  ascending_aorta: { id:"ascending_aorta", name:"Ascending Aorta", latinName:"Aorta ascendens", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thick elastic arterial wall.", clinicalFunction:"Receives blood from the left ventricle and continues into the aortic arch.", bloodFlowOrder:11, meshAliases:["ascending aorta","aorta ascendens"], ...common },
-  aortic_arch: { id:"aortic_arch", name:"Aortic Arch", latinName:"Arcus aortae", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Elastic arch with three major branches.", clinicalFunction:"Distributes systemic blood through its branches and continues as the descending thoracic aorta.", bloodFlowOrder:12, meshAliases:["aortic arch","arcus aortae"], ...common },
-  brachiocephalic_trunk: { id:"brachiocephalic_trunk", name:"Brachiocephalic Trunk", latinName:"Truncus brachiocephalicus", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"First and typically largest branch of the aortic arch.", clinicalFunction:"Supplies the right head and neck and right upper limb via its branches.", bloodFlowOrder:null, meshAliases:["brachiocephalic trunk","truncus brachiocephalicus"], ...common },
-  left_common_carotid_artery: { id:"left_common_carotid_artery", name:"Left Common Carotid Artery", latinName:"Arteria carotis communis sinistra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Second branch of the aortic arch in the usual pattern.", clinicalFunction:"Supplies the left head and neck through its internal and external branches.", bloodFlowOrder:null, meshAliases:["left common carotid artery"], ...common },
-  left_subclavian_artery: { id:"left_subclavian_artery", name:"Left Subclavian Artery", latinName:"Arteria subclavia sinistra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Third branch of the aortic arch in the usual pattern.", clinicalFunction:"Supplies the left upper limb and contributes branches to the thorax and brain.", bloodFlowOrder:null, meshAliases:["left subclavian artery"], ...common },
-  descending_thoracic_aorta: { id:"descending_thoracic_aorta", name:"Descending Thoracic Aorta", latinName:"Aorta thoracica", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thick-walled systemic artery.", clinicalFunction:"Continues from the arch and supplies the thoracic wall and organs via branches.", bloodFlowOrder:13, meshAliases:["descending thoracic aorta","aorta thoracica"], ...common },
-  left_superior_pulmonary_vein: { id:"left_superior_pulmonary_vein", name:"Left Superior Pulmonary Vein", latinName:"Vena pulmonalis superior sinistra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thin-walled pulmonary vein.", clinicalFunction:"Returns oxygenated blood from the left lung to the posterior left atrium.", bloodFlowOrder:7, meshAliases:["left superior pulmonary vein"], ...common },
-  left_inferior_pulmonary_vein: { id:"left_inferior_pulmonary_vein", name:"Left Inferior Pulmonary Vein", latinName:"Vena pulmonalis inferior sinistra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thin-walled pulmonary vein.", clinicalFunction:"Returns oxygenated blood from the left lung to the posterior left atrium.", bloodFlowOrder:7, meshAliases:["left inferior pulmonary vein"], ...common },
-  right_superior_pulmonary_vein: { id:"right_superior_pulmonary_vein", name:"Right Superior Pulmonary Vein", latinName:"Vena pulmonalis superior dextra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thin-walled pulmonary vein.", clinicalFunction:"Returns oxygenated blood from the right lung to the posterior left atrium.", bloodFlowOrder:7, meshAliases:["right superior pulmonary vein"], ...common },
-  right_inferior_pulmonary_vein: { id:"right_inferior_pulmonary_vein", name:"Right Inferior Pulmonary Vein", latinName:"Vena pulmonalis inferior dextra", system:"great_vessels", oxygenation:"oxygenated", wallThicknessNote:"Thin-walled pulmonary vein.", clinicalFunction:"Returns oxygenated blood from the right lung to the posterior left atrium.", bloodFlowOrder:7, meshAliases:["right inferior pulmonary vein"], ...common },
-  tricuspid_valve: { id:"tricuspid_valve", name:"Tricuspid Valve", latinName:"Valva tricuspidalis", system:"valves", oxygenation:"structural", wallThicknessNote:"Three thin fibrous cusps supported by chordae tendineae and papillary muscles.", clinicalFunction:"Prevents regurgitation from the right ventricle into the right atrium during ventricular systole.", bloodFlowOrder:2, meshAliases:["tricuspid valve","valva tricuspidalis"], ...common },
-  pulmonary_valve: { id:"pulmonary_valve", name:"Pulmonary Valve", latinName:"Valva pulmonalis", system:"valves", oxygenation:"structural", wallThicknessNote:"Three semilunar cusps at the right ventricular outflow.", clinicalFunction:"Prevents backflow from the pulmonary trunk into the right ventricle.", bloodFlowOrder:4, meshAliases:["pulmonary valve","pulmonary semilunar valve"], ...common },
-  mitral_valve: { id:"mitral_valve", name:"Mitral Valve", latinName:"Valva mitralis", system:"valves", oxygenation:"structural", wallThicknessNote:"Two fibrous cusps supported by chordae tendineae and papillary muscles.", clinicalFunction:"Prevents regurgitation from the left ventricle into the left atrium during ventricular systole.", bloodFlowOrder:9, meshAliases:["mitral valve","bicuspid valve","valva mitralis"], ...common },
-  aortic_valve: { id:"aortic_valve", name:"Aortic Valve", latinName:"Valva aortae", system:"valves", oxygenation:"structural", wallThicknessNote:"Three semilunar cusps at the left ventricular outflow.", clinicalFunction:"Prevents backflow from the aorta into the left ventricle.", bloodFlowOrder:10, meshAliases:["aortic valve","aortic semilunar valve"], ...common },
-  left_main_coronary_artery: { id:"left_main_coronary_artery", name:"Left Main Coronary Artery", latinName:"Arteria coronaria sinistra", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Short epicardial artery arising from the left aortic sinus.", clinicalFunction:"Divides typically into the LAD and circumflex arteries.", bloodFlowOrder:null, meshAliases:["left main coronary artery","left coronary artery"], ...common },
-  left_anterior_descending_artery: { id:"left_anterior_descending_artery", name:"Left Anterior Descending Artery", latinName:"Ramus interventricularis anterior", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Epicardial artery in the anterior interventricular sulcus.", clinicalFunction:"Supplies anterior LV, apex, and anterior two-thirds of the interventricular septum in common anatomy.", bloodFlowOrder:null, meshAliases:["left anterior descending artery","lad","anterior interventricular artery"], ...common },
-  left_circumflex_artery: { id:"left_circumflex_artery", name:"Left Circumflex Artery", latinName:"Ramus circumflexus", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Epicardial artery following the left atrioventricular groove.", clinicalFunction:"Supplies lateral left ventricular myocardium; distribution varies with coronary dominance.", bloodFlowOrder:null, meshAliases:["left circumflex artery","lcx","circumflex artery"], ...common },
-  right_coronary_artery: { id:"right_coronary_artery", name:"Right Coronary Artery", latinName:"Arteria coronaria dextra", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Epicardial artery following the right atrioventricular groove.", clinicalFunction:"Supplies much of the right heart and commonly gives rise to the PDA.", bloodFlowOrder:null, meshAliases:["right coronary artery","rca"], ...common },
-  right_marginal_artery: { id:"right_marginal_artery", name:"Right Marginal Artery", latinName:"Ramus marginalis dexter", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Epicardial branch along the acute margin.", clinicalFunction:"Supplies the right ventricular free wall.", bloodFlowOrder:null, meshAliases:["right marginal artery","acute marginal artery"], ...common },
-  posterior_descending_artery: { id:"posterior_descending_artery", name:"Posterior Descending Artery", latinName:"Ramus interventricularis posterior", system:"coronary_system", oxygenation:"oxygenated", wallThicknessNote:"Epicardial artery in the posterior interventricular sulcus.", clinicalFunction:"Supplies the inferior ventricular walls and posterior septum; origin depends on coronary dominance.", bloodFlowOrder:null, meshAliases:["posterior descending artery","pda","posterior interventricular artery"], ...common },
-  great_cardiac_vein: { id:"great_cardiac_vein", name:"Great Cardiac Vein", latinName:"Vena cardiaca magna", system:"coronary_system", oxygenation:"mixed", wallThicknessNote:"Epicardial vein accompanying the LAD before reaching the coronary sinus.", clinicalFunction:"Drains much of the anterior heart into the coronary sinus.", bloodFlowOrder:null, meshAliases:["great cardiac vein","vena cardiaca magna"], ...common },
-  coronary_sinus: { id:"coronary_sinus", name:"Coronary Sinus", latinName:"Sinus coronarius", system:"coronary_system", oxygenation:"mixed", wallThicknessNote:"Wide venous channel in the posterior atrioventricular groove.", clinicalFunction:"Collects most cardiac venous blood and empties into the right atrium.", bloodFlowOrder:null, meshAliases:["coronary sinus","sinus coronarius"], ...common }
-} as const satisfies Record<string, AnatomyStructure>;
+  "right-atrium": {
+    id: "right-atrium", name: "Right atrial wall", sourceName: "Wall of right atrium",
+    fma: "FMA9457", group: "Heart walls", system: "heart-walls", color: "#a96d70",
+    clinicalFunction: "Receives venous blood returning from the body and directs it toward the right ventricle through the tricuspid valve.",
+    note: "This mesh represents the atrial wall. The inner atrial cavity is not a separate selectable surface in this model."
+  },
+  "left-atrium": {
+    id: "left-atrium", name: "Left atrial wall", sourceName: "Wall of left atrium",
+    fma: "FMA9531", group: "Heart walls", system: "heart-walls", color: "#b77c76",
+    clinicalFunction: "Receives oxygen-rich blood from the lungs through the pulmonary veins and transfers it toward the left ventricle through the mitral valve.",
+    note: "The posterior view is useful for this structure. The atrial cavity and pulmonary veins are not included as separately selectable meshes."
+  },
+  "ventricular-wall": {
+    id: "ventricular-wall", name: "Ventricular wall", sourceName: "Wall of ventricle",
+    fma: "FMA13884", group: "Heart walls", system: "heart-walls", color: "#ab6159",
+    clinicalFunction: "Muscular tissue surrounding the two lower pumping chambers. The left ventricular myocardium is substantially thicker than the right.",
+    note: "The source model combines both ventricular walls into one mesh, so right and left ventricular walls cannot be selected separately. Hide this mesh to inspect the cavity surfaces."
+  },
+  "right-ventricle": {
+    id: "right-ventricle", name: "Right ventricular cavity", sourceName: "Cavity of right ventricle",
+    fma: "FMA9291", group: "Ventricular cavities", system: "ventricular-cavities", color: "#b86661",
+    clinicalFunction: "The space inside the right ventricle, which receives blood from the right atrium and pumps it toward the pulmonary trunk.",
+    note: "This is a surface representing the chamber space, not the muscular ventricular wall. Isolate it or hide the ventricular wall to inspect it."
+  },
+  "left-ventricle": {
+    id: "left-ventricle", name: "Left ventricular cavity", sourceName: "Cavity of left ventricle",
+    fma: "FMA9466", group: "Ventricular cavities", system: "ventricular-cavities", color: "#d28b72",
+    clinicalFunction: "The space inside the left ventricle, which receives blood from the left atrium and pumps it into the aorta.",
+    note: "This is a surface representing the chamber space, not the muscular ventricular wall. Isolate it or hide the ventricular wall to inspect it."
+  },
+  "ascending-aorta": {
+    id: "ascending-aorta", name: "Ascending aorta", sourceName: "Ascending aorta",
+    fma: "FMA3736", group: "Great vessels", system: "great-vessels", color: "#c37f6a",
+    clinicalFunction: "The first part of the aorta, receiving oxygenated blood from the left ventricle and continuing into the aortic arch.",
+    note: "Only the ascending segment is part of this model selection."
+  },
+  "aortic-arch": {
+    id: "aortic-arch", name: "Aortic arch", sourceName: "Arch of aorta",
+    fma: "FMA3768", group: "Great vessels", system: "great-vessels", color: "#ca8d78",
+    clinicalFunction: "The curved part of the aorta that gives rise to the major arteries supplying the head, neck and upper limbs.",
+    note: "This mesh contains the arch segment; its major branch vessels and descending thoracic aorta are not included in this selection."
+  },
+  "pulmonary-trunk": {
+    id: "pulmonary-trunk", name: "Pulmonary trunk", sourceName: "Pulmonary trunk",
+    fma: "FMA8612", group: "Great vessels", system: "great-vessels", color: "#789aab",
+    clinicalFunction: "Carries blood from the right ventricle toward the lungs. It divides into the right and left pulmonary arteries.",
+    note: "The pulmonary trunk is included; the right and left pulmonary artery trees are not part of this model selection."
+  },
+  "superior-vena-cava": {
+    id: "superior-vena-cava", name: "Superior vena cava", sourceName: "Superior vena cava",
+    fma: "FMA4720", group: "Great vessels", system: "great-vessels", color: "#8c9fab",
+    clinicalFunction: "A large systemic vein that returns blood from the head, neck, upper limbs and upper chest to the right atrium.",
+    note: "The superior vena cava is included. The inferior vena cava and pulmonary veins are not included as selectable structures."
+  },
+  "left-coronary": {
+    id: "left-coronary", name: "Left coronary artery", sourceName: "Left coronary artery",
+    fma: "FMA50040", group: "Coronary arteries", system: "coronary-arteries", color: "#dfb58a",
+    clinicalFunction: "Supplies oxygenated blood to much of the left heart and parts of the interventricular septum through its branches.",
+    note: "The source-mapped left coronary branches form one selectable tree. Smaller branches are simplified in this curated model."
+  },
+  "right-coronary": {
+    id: "right-coronary", name: "Right coronary artery", sourceName: "Right coronary artery",
+    fma: "FMA50039", group: "Coronary arteries", system: "coronary-arteries", color: "#d4a777",
+    clinicalFunction: "Supplies the right atrium and parts of both ventricles through its branches.",
+    note: "The source-mapped right coronary branches form one selectable tree. Coronary anatomy varies between individuals."
+  }
+} as const satisfies Record<StructureId, AnatomyStructure>;
 
 export const CAMERA_PRESETS: readonly CameraPreset[] = [
-  {id:"anterior",label:"Anterior",position:[0,0.15,3.5],target:[0,0,0]},
-  {id:"posterior",label:"Posterior",position:[0,0.15,-3.5],target:[0,0,0]},
-  {id:"left_lateral",label:"Left Lateral",position:[-3.5,0.1,0],target:[0,0,0]},
-  {id:"right_lateral",label:"Right Lateral",position:[3.5,0.1,0],target:[0,0,0]},
-  {id:"superior_base",label:"Superior Base / Valves",position:[0,3.5,0],target:[0,0,0]},
-  {id:"inferior_apex",label:"Inferior / Apex",position:[0,-3.5,0],target:[0,0,0]},
-  {id:"interior_cutaway",label:"Interior Cutaway",position:[2.5,0.2,2.5],target:[0,0,0]}
+  { id: "anterior", label: "Anterior", position: [0, 0.05, 3.5], target: [0, 0, 0] },
+  { id: "posterior", label: "Posterior", position: [0, 0.05, -3.5], target: [0, 0, 0] },
+  { id: "left-lateral", label: "Left lateral", position: [3.5, 0.05, 0], target: [0, 0, 0] }
 ];
 
-export const BLOOD_FLOW_STEPS: readonly BloodFlowStep[] = [
-  {id:"systemic_return",structureId:"superior_vena_cava",label:"SVC / IVC",explanation:"Systemic venous blood returns to the right atrium through the venae cavae."},
-  {id:"right_atrium",structureId:"right_atrium",label:"Right Atrium",explanation:"The right atrium receives systemic venous return."},
-  {id:"tricuspid",structureId:"tricuspid_valve",label:"Tricuspid Valve",explanation:"Blood passes through the tricuspid valve into the right ventricle."},
-  {id:"right_ventricle",structureId:"right_ventricle",label:"Right Ventricle",explanation:"The right ventricle ejects blood into the pulmonary outflow."},
-  {id:"pulmonary_valve",structureId:"pulmonary_valve",label:"Pulmonary Valve",explanation:"Blood crosses the pulmonary valve into the pulmonary trunk."},
-  {id:"pulmonary_arteries",structureId:"pulmonary_trunk",label:"Pulmonary Trunk / Arteries",explanation:"Pulmonary arteries carry blood toward the lungs for gas exchange."},
-  {id:"lungs",structureId:null,label:"Lungs",explanation:"Gas exchange oxygenates blood in the pulmonary capillaries."},
-  {id:"pulmonary_veins",structureId:"left_superior_pulmonary_vein",label:"Pulmonary Veins",explanation:"Four pulmonary veins return oxygenated blood to the left atrium."},
-  {id:"left_atrium",structureId:"left_atrium",label:"Left Atrium",explanation:"The left atrium transfers blood through the mitral valve."},
-  {id:"mitral",structureId:"mitral_valve",label:"Mitral Valve",explanation:"Blood passes into the left ventricle through the mitral valve."},
-  {id:"left_ventricle",structureId:"left_ventricle",label:"Left Ventricle",explanation:"The left ventricle ejects blood into the systemic arterial circuit."},
-  {id:"aortic_valve",structureId:"aortic_valve",label:"Aortic Valve",explanation:"Blood crosses the aortic valve into the aorta."},
-  {id:"aorta",structureId:"ascending_aorta",label:"Aorta",explanation:"The aorta distributes oxygenated blood to systemic tissues."}
+export const GUIDED_TOUR: readonly GuidedStop[] = [
+  { id: "arrival", title: "Where blood arrives", explanation: "Start at the right atrial wall, which receives venous blood returning from the body.", structureId: "right-atrium", view: "anterior" },
+  { id: "to-lungs", title: "Toward the lungs", explanation: "The pulmonary trunk carries blood away from the right ventricle toward the lungs.", structureId: "pulmonary-trunk", view: "anterior" },
+  { id: "back-of-heart", title: "A view from behind", explanation: "The left atrium sits on the posterior side of the heart and receives blood from the pulmonary veins.", structureId: "left-atrium", view: "posterior" },
+  { id: "inside-the-pump", title: "Inside the left ventricle", explanation: "This isolated surface represents the left ventricular cavity, not the muscle wall.", structureId: "left-ventricle", view: "anterior", isolate: true },
+  { id: "heart-supply", title: "The heart's own blood supply", explanation: "The coronary arteries travel over the heart surface and supply the myocardium.", structureId: "left-coronary", view: "anterior" }
 ];
