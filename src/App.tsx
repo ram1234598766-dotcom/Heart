@@ -522,8 +522,17 @@ export default function App(): JSX.Element {
         </section>
       )}
       <section className="learning-strip">
-        <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
-        <div className="flow-note">This heart-focused subset is not complete: some AV valve leaflets, papillary muscles, peripheral branches, conduction tissue and full septal detail are absent. Blood-flow colouring is illustrative, not natural tissue colour.</div>
+        {labMode === "heart" ? (
+          <>
+            <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
+            <div className="flow-note">This heart-focused subset is not complete: some AV valve leaflets, papillary muscles, peripheral branches, conduction tissue and full septal detail are absent. Blood-flow colouring is illustrative, not natural tissue colour.</div>
+          </>
+        ) : (
+          <>
+            <div><span className="eyebrow">BODY SYSTEMS · OVERVIEW</span><p>Explore the illustrated system categories and body regions using the schematic controls.</p></div>
+            <div className="flow-note">The full-body panel is a navigation schematic. It does not display connected 3D organs or anatomical relationships.</div>
+          </>
+        )}
       </section>
 
       <footer className="site-footer">
