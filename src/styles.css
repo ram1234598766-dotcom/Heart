@@ -18,6 +18,12 @@
 .full-body-lab { margin-top: 1.25rem; }
 .body-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.25rem; }
 .body-schematic { width: min(100%, 360px); max-height: 560px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.22)); }
+.body-legend { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.65rem 1rem; width:100%; color:#aebdca; font-size:.7rem; }
+.body-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.body-legend i { display:inline-block; width:.75rem; height:.75rem; border-radius:50%; }
+.body-legend .legend-system { background:#e35c68; box-shadow:0 0 0 2px rgba(227,92,104,.2); }
+.body-legend .legend-region { border:2px dashed #8de0ff; border-radius:3px; background:transparent; }
+.body-legend .legend-note { color:#8195a6; }
 .body-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; width: 100%; }
 .body-controls label { display: flex; flex-direction: column; gap: .35rem; color: #aebdca; font-size: .75rem; }
 .body-controls select { min-width: 9rem; padding: .55rem .7rem; color: #e7eef5; background: #101d2a; border: 1px solid #33485b; border-radius: .55rem; }
