@@ -9,7 +9,7 @@ function ProgressLabel(): JSX.Element {
 }
 
 function LoadedBody({ url }: { url: string }): JSX.Element {
-  const gltf = useGLTF(url);
+  const gltf = useGLTF(url, "/draco/");
   const scene = useMemo(() => {
     const root = gltf.scene.clone(true);
     const bounds = new THREE.Box3().setFromObject(root);
