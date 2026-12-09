@@ -2,6 +2,7 @@ import { Component, Suspense, useEffect, useMemo, useState, type ReactNode } fro
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
+import WholeBodyAtlas from "./components/WholeBodyAtlas";
 import { ANATOMY_CATALOG, CAMERA_PRESETS, GUIDED_TOUR } from "./data/anatomyCatalog";
 import type { AnatomyStructure, CameraPresetId, StructureId, SystemId } from "./types/anatomy";
 
@@ -439,6 +440,8 @@ export default function App(): JSX.Element {
           </section>
         </aside>
       </section>
+
+      <WholeBodyAtlas />
 
       <section className="learning-strip">
         <div><span className="eyebrow">BLOOD FLOW · IN ONE LINE</span><p>Body → right atrium → right ventricle → pulmonary trunk → lungs → pulmonary veins → left atrium → left ventricle → aorta → body</p></div>
