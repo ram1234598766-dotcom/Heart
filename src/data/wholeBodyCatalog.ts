@@ -126,11 +126,11 @@ export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
   {
     profile: "male",
     source: "Z-Anatomy / BodyParts3D",
-    sourceVersion: "Anatria-3D public asset; exact source build to pin before production",
+    sourceVersion: "Anatria-3D commit 7830e3eb02851a94fb310ed523e3966cb2aab833",
     scope: "The candidate male atlas is system-split; the skeletal file alone is not a complete body atlas.",
     license: "CC-BY-SA-4.0",
     attribution: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; derived from BodyParts3D - The Database Center for Life Science (DBCLS). Adapted/exported as a system GLB.",
-    modelUrl: "https://raw.githubusercontent.com/Nurkan1/Anatria-3D/main/public/anatomy/skeletal_male.glb",
+    modelUrl: "https://raw.githubusercontent.com/Nurkan1/Anatria-3D/7830e3eb02851a94fb310ed523e3966cb2aab833/public/anatomy/skeletal_male.glb",
     status: "verified"
   }
 ];
