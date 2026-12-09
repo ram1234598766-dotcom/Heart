@@ -21,7 +21,7 @@ export default function WholeBodyAtlas(): JSX.Element {
       <div className="body-system-grid">
         <div className="body-model-column">
           {asset?.modelUrl ? <BodyModelCanvas url={asset.modelUrl} /> : <div className="body-model-placeholder">Model asset not configured.</div>}
-          <div className="body-model-credit"><strong>{profile === "female" ? "Female reference atlas" : "Male skeletal atlas"}</strong><span>{asset?.scope}</span><small>{asset?.license} · {asset?.sourceVersion}</small><small>{asset?.attribution}</small></div>
+          <div className="body-model-credit"><strong>{profile === "female" ? "Female reference atlas" : "Male skeletal atlas"}</strong><span>{asset?.scope}</span><small>{asset?.license} · {asset?.sourceVersion}</small><small>{asset?.attribution}</small>{asset?.sourceUrl && <a className="body-model-source" href={asset.sourceUrl} target="_blank" rel="noreferrer">View source and license ↗</a>}</div>
         </div>
         <nav className="body-system-list" aria-label="Body systems">
           {BODY_SYSTEMS.map(item => <button key={item.id} className={systemId === item.id ? "active" : ""} aria-pressed={systemId === item.id} onClick={() => setSystemId(item.id)}>{item.name}<span>›</span></button>)}
