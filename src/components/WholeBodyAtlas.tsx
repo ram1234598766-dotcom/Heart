@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { BODY_MODEL_ASSETS, BODY_SYSTEMS, type BodyModelProfile, type BodySystemId } from "../data/wholeBodyCatalog";\nimport BodyModelCanvas from "./BodyModelCanvas";
+import { BODY_MODEL_ASSETS, BODY_SYSTEMS, type BodyModelProfile, type BodySystemId } from "../data/wholeBodyCatalog";
+import BodyModelCanvas from "./BodyModelCanvas";
 
 export default function WholeBodyAtlas(): JSX.Element {
   const [profile, setProfile] = useState<BodyModelProfile>("female");
