@@ -28,7 +28,8 @@ export interface BodySystem {
 
 export interface BodyModelAsset {
   profile: BodyModelProfile;
-  source: "BodyParts3D" | "Z-Anatomy";
+  source: "Z-Anatomy / BodyParts3D" | "NIH Human Reference Atlas";
+  scope: string;
   sourceVersion: string;
   license: "CC-BY-4.0" | "CC-BY-SA-4.0";
   attribution: string;
@@ -114,38 +115,22 @@ export const BODY_SYSTEMS: readonly BodySystem[] = [
 export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
   {
     profile: "female",
-    source: "BodyParts3D",
-    sourceVersion: "unverified",
+    source: "NIH Human Reference Atlas",
+    sourceVersion: "v1.5",
+    scope: "Reference female trunk: spine, abdominal and pelvic organs, breast and selected vessels; not a complete head-and-limbs atlas.",
     license: "CC-BY-4.0",
-    attribution: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.",
-    modelUrl: null,
-    status: "planned"
+    attribution: "Human Reference Atlas 3D Reference Organ Library, HuBMAP Consortium / NIH (CC BY 4.0), derived from the Visible Human Female dataset of the U.S. National Library of Medicine.",
+    modelUrl: "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb",
+    status: "verified"
   },
   {
     profile: "male",
-    source: "BodyParts3D",
-    sourceVersion: "unverified",
-    license: "CC-BY-4.0",
-    attribution: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.",
-    modelUrl: null,
-    status: "planned"
-  },
-  {
-    profile: "female",
-    source: "Z-Anatomy",
-    sourceVersion: "unverified",
+    source: "Z-Anatomy / BodyParts3D",
+    sourceVersion: "Anatria-3D public asset; exact source build to pin before production",
+    scope: "The candidate male atlas is system-split; the skeletal file alone is not a complete body atlas.",
     license: "CC-BY-SA-4.0",
-    attribution: "Z-Anatomy contributors; attribution and ShareAlike obligations apply to adapted model assets.",
-    modelUrl: null,
-    status: "planned"
-  },
-  {
-    profile: "male",
-    source: "Z-Anatomy",
-    sourceVersion: "unverified",
-    license: "CC-BY-SA-4.0",
-    attribution: "Z-Anatomy contributors; attribution and ShareAlike obligations apply to adapted model assets.",
-    modelUrl: null,
-    status: "planned"
+    attribution: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; derived from BodyParts3D - The Database Center for Life Science (DBCLS). Adapted/exported as a system GLB.",
+    modelUrl: "https://raw.githubusercontent.com/Nurkan1/Anatria-3D/main/public/anatomy/skeletal_male.glb",
+    status: "verified"
   }
 ];
