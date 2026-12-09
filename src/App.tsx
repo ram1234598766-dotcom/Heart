@@ -446,6 +446,7 @@ export default function App(): JSX.Element {
       </section>
 
       <footer className="site-footer">
+        <div className="project-credit">Presented to you by <strong>Mrityunjay</strong></div>
         <div><strong>Model credit</strong> · BodyParts3D / DBCLS · Z-Anatomy · Anatria3D adaptation. The React model is CC BY-SA 4.0.</div>
         <div><a href="https://github.com/ram1234598766-dotcom/Heart/blob/main/MODEL_ATTRIBUTION.md" target="_blank" rel="noreferrer">Model provenance & attribution ↗</a><span>Educational use only · Not for diagnosis or clinical decisions</span></div>
       </footer>
