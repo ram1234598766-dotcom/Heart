@@ -1,9 +1,8 @@
 /**
  * Whole-body anatomy content registry.
  *
- * Model assets are intentionally not declared as available until the exact
- * source files, version, license and attribution are verified and checked in.
- * Keep this registry separate from the heart GLB's structure catalog.
+ * Model asset provenance, coverage and licensing are tracked independently
+ * from the heart GLB. External model URLs are versioned where possible.
  */
 export type BodyModelProfile = "female" | "male";
 export type BodySystemId =
@@ -35,7 +34,7 @@ export interface BodyModelAsset {
   attribution: string;
   /** Set only after an asset is added, validated, and its URL is confirmed. */
   modelUrl: string | null;
-  status: "planned" | "verified" | "integrated";
+  status: "candidate" | "source-verified" | "runtime-verified";
 }
 
 export const BODY_SYSTEMS: readonly BodySystem[] = [
@@ -108,9 +107,9 @@ export const BODY_SYSTEMS: readonly BodySystem[] = [
 ] as const;
 
 /**
- * No downloadable whole-body asset is marked integrated in this initial registry.
- * Update only after checking source provenance, license, completeness, format,
- * and browser performance for each exact model file.
+ * External-source previews: the female source is a trunk atlas and the male
+ * URL currently points only to the skeletal system. Verify network loading,
+ * performance and framing in the deployed browser before production use.
  */
 export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
   {
@@ -121,7 +120,7 @@ export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
     license: "CC-BY-4.0",
     attribution: "Human Reference Atlas 3D Reference Organ Library, HuBMAP Consortium / NIH (CC BY 4.0), derived from the Visible Human Female dataset of the U.S. National Library of Medicine.",
     modelUrl: "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb",
-    status: "verified"
+    status: "source-verified"
   },
   {
     profile: "male",
@@ -131,6 +130,6 @@ export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
     license: "CC-BY-SA-4.0",
     attribution: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; derived from BodyParts3D - The Database Center for Life Science (DBCLS). Adapted/exported as a system GLB.",
     modelUrl: "https://raw.githubusercontent.com/Nurkan1/Anatria-3D/7830e3eb02851a94fb310ed523e3966cb2aab833/public/anatomy/skeletal_male.glb",
-    status: "verified"
+    status: "candidate"
   }
 ];
