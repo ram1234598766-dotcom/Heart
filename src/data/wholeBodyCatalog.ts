@@ -118,7 +118,8 @@ export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
     sourceVersion: "v1.5",
     scope: "Reference female trunk: spine, abdominal and pelvic organs, breast and selected vessels; not a complete head-and-limbs atlas.",
     license: "CC-BY-4.0",
-    attribution: "Human Reference Atlas 3D Reference Organ Library, HuBMAP Consortium / NIH (CC BY 4.0), derived from the Visible Human Female dataset of the U.S. National Library of Medicine.",\n    sourceUrl: "https://humanatlas.io/3d-reference-library",
+    attribution: "Human Reference Atlas 3D Reference Organ Library, HuBMAP Consortium / NIH (CC BY 4.0), derived from the Visible Human Female dataset of the U.S. National Library of Medicine.",
+    sourceUrl: "https://humanatlas.io/3d-reference-library",
     modelUrl: "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb",
     status: "source-verified"
   },
@@ -128,7 +129,8 @@ export const BODY_MODEL_ASSETS: readonly BodyModelAsset[] = [
     sourceVersion: "Anatria-3D commit 7830e3eb02851a94fb310ed523e3966cb2aab833",
     scope: "The candidate male atlas is system-split; the skeletal file alone is not a complete body atlas.",
     license: "CC-BY-SA-4.0",
-    attribution: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; derived from BodyParts3D - The Database Center for Life Science (DBCLS). Adapted/exported as a system GLB.",\n    sourceUrl: "https://github.com/Nurkan1/Anatria-3D/tree/7830e3eb02851a94fb310ed523e3966cb2aab833",
+    attribution: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; derived from BodyParts3D - The Database Center for Life Science (DBCLS). Adapted/exported as a system GLB.",
+    sourceUrl: "https://github.com/Nurkan1/Anatria-3D/tree/7830e3eb02851a94fb310ed523e3966cb2aab833",
     modelUrl: "https://raw.githubusercontent.com/Nurkan1/Anatria-3D/7830e3eb02851a94fb310ed523e3966cb2aab833/public/anatomy/skeletal_male.glb",
     status: "candidate"
   }
