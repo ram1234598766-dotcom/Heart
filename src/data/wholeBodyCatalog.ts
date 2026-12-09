@@ -32,6 +32,7 @@ export interface BodyModelAsset {
   sourceVersion: string;
   license: "CC-BY-4.0" | "CC-BY-SA-4.0";
   attribution: string;
+  sourceUrl: string;
   /** Set only after an asset is added, validated, and its URL is confirmed. */
   modelUrl: string | null;
   status: "candidate" | "source-verified" | "runtime-verified";
