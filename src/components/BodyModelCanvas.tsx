@@ -1,4 +1,4 @@
-import { Suspense, useMemo } from "react";
+import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Html, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
@@ -28,7 +28,7 @@ function LoadedBody({ url }: { url: string }): JSX.Element {
   return <primitive object={scene} dispose={null} />;
 }
 
-export default function BodyModelCanvas({ url }: { url: string }): JSX.Element {
+class BodyLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {\n  state = { failed: false };\n  static getDerivedStateFromError() { return { failed: true }; }\n  render() { return this.state.failed ? <div className="body-model-error" role="alert">This model could not be loaded. Check the connection or try again later; the anatomy study topics remain available.</div> : this.props.children; }\n}\n\nexport default function BodyModelCanvas({ url }: { url: string }): JSX.Element {
   return (
     <div className="body-model-canvas">
       <Canvas camera={{ position: [0, 0.1, 3.8], fov: 38, near: 0.01, far: 100 }} dpr={[1, 1.4]} gl={{ antialias: true, powerPreference: "low-power" }}>
