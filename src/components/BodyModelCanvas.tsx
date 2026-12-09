@@ -28,10 +28,16 @@ function LoadedBody({ url }: { url: string }): JSX.Element {
   return <primitive object={scene} dispose={null} />;
 }
 
-class BodyLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {\n  state = { failed: false };\n  static getDerivedStateFromError() { return { failed: true }; }\n  render() { return this.state.failed ? <div className="body-model-error" role="alert">This model could not be loaded. Check the connection or try again later; the anatomy study topics remain available.</div> : this.props.children; }\n}\n\nexport default function BodyModelCanvas({ url }: { url: string }): JSX.Element {
+class BodyLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <div className="body-model-error" role="alert">This model could not be loaded. Check the connection or try again later; the anatomy study topics remain available.</div> : this.props.children; }
+}
+
+export default function BodyModelCanvas({ url }: { url: string }): JSX.Element {
   return (
     <div className="body-model-canvas">
-      <Canvas camera={{ position: [0, 0.1, 3.8], fov: 38, near: 0.01, far: 100 }} dpr={[1, 1.4]} gl={{ antialias: true, powerPreference: "low-power" }}>
+      <BodyLoadBoundary><Canvas camera={{ position: [0, 0.1, 3.8], fov: 38, near: 0.01, far: 100 }} dpr={[1, 1.4]} gl={{ antialias: true, powerPreference: "low-power" }}>
         <color attach="background" args={["#07121d"]} />
         <hemisphereLight args={["#e3f1f8", "#172231", 1.7]} />
         <ambientLight intensity={0.55} />
@@ -39,7 +45,7 @@ class BodyLoadBoundary extends Component<{ children: ReactNode }, { failed: bool
         <directionalLight position={[-4, 1, -3]} intensity={1.1} color="#7dc9e8" />
         <Suspense fallback={<ProgressLabel />}><LoadedBody url={url} /></Suspense>
         <OrbitControls makeDefault enableDamping dampingFactor={0.08} enablePan={false} minDistance={1.3} maxDistance={9} />
-      </Canvas>
+      </Canvas></BodyLoadBoundary>
     </div>
   );
 }
